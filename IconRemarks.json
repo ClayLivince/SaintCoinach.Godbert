@@ -1,0 +1,114 @@
+{
+  "001000": {
+    "label": "Crafting & Gathering Action"
+  },
+  "004000": {
+    "label": "Mount, Minion"
+  },
+  "008000": {
+    "label": "Fashion Accessory"
+  },
+  "059000": {
+    "label": "Mount, Pet Action"
+  },
+  "062000": {
+    "label": "ClassJob, MapArea,  Achievement"
+  },
+  "065000": {
+    "label": "Currencies"
+  },
+  "066000": {
+    "label": "Macro, Gardening"
+  },
+  "067000": {
+    "label": "Ornament Notebook",
+    "note": "Note book ornament"
+  },
+  "068000": {
+    "label": "Mount Notebook"
+  },
+  "069000": {
+    "label": "Mount Footprints"
+  },
+  "073000": {
+    "label": "Battle Talk Face"
+  },
+  "076000": {
+    "label": "Mahjong"
+  },
+  "078000": {
+    "label": "Fish Imprints"
+  },
+  "079000": {
+    "label": "Fish Imprints II"
+  },
+  "080000": {
+    "label": "Leve, Relics, Other Liver Weapons"
+  },
+  "081000": {
+    "label": "Adventure Notebook"
+  },
+  "083000": {
+    "label": "GC Ranks"
+  },
+  "084000": {
+    "label": "MobHunt"
+  },
+  "087000": {
+    "label": "TripleTriad Cards"
+  },
+  "088000": {
+    "label": "TripleTriad Icon"
+  },
+  "090000": {
+    "label": "Crest"
+  },
+  "100000": {
+    "label": "Quest Image"
+  },
+  "112000": {
+    "label": "Instance Image"
+  },
+  "114000": {
+    "label": "Quest Redo"
+  },
+  "120000": {
+    "label": "Text Titles"
+  },
+  "121000": {
+    "label": "Seasonal Quests Text"
+  },
+  "122000": {
+    "label": "Regions"
+  },
+  "123000": {
+    "label": "Map Titles"
+  },
+  "124000": {
+    "label": "Dungeon Trail Titles"
+  },
+  "130000": {
+    "label": "Chara Make"
+  },
+  "150000": {
+    "label": "How To"
+  },
+  "181000": {
+    "label": "Boss Title"
+  },
+  "190000": {
+    "label": "Banner BG"
+  },
+  "191000": {
+    "label": "Banner Frame"
+  },
+  "192000": {
+    "label": "Banner Deco"
+  },
+  "210000": {
+    "label": "Status Effects"
+  },
+  "246000": {
+    "label": "Emotes"
+  }
+}

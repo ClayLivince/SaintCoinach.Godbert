@@ -1,0 +1,43 @@
+<Application xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="Godbert.App" RequestedThemeVariant="Dark">
+  <Application.Styles>
+    <FluentTheme>
+      <FluentTheme.Palettes>
+        <ColorPaletteResources x:Key="Light" Accent="#996B12"/>
+        <ColorPaletteResources x:Key="Dark" Accent="#E3BE70"/>
+      </FluentTheme.Palettes>
+    </FluentTheme>
+    <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
+    <Style Selector="Button"><Setter Property="CornerRadius" Value="5"/><Setter Property="Padding" Value="12,7"/></Style>
+    <Style Selector="Button.accent"><Setter Property="Background" Value="#F3D995"/><Setter Property="Foreground" Value="#101D26"/></Style>
+    <Style Selector="DataGrid.block DataGridRow /template/ Rectangle#BackgroundRectangle">
+      <Setter Property="IsVisible" Value="False"/>
+    </Style>
+    <Style Selector="ListBox"><Setter Property="Background" Value="Transparent"/></Style>
+    <Style Selector="ListBox.sheets ListBoxItem">
+      <Setter Property="Height" Value="33"/>
+      <Setter Property="MinHeight" Value="33"/>
+      <Setter Property="Margin" Value="0"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="VerticalContentAlignment" Value="Stretch"/>
+    </Style>
+    <Style Selector="ListBox.iconSets ListBoxItem">
+      <Setter Property="Height" Value="46"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="Margin" Value="0"/>
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="VerticalContentAlignment" Value="Stretch"/>
+    </Style>
+    <Style Selector="ItemsControl.icons">
+      <Setter Property="ItemsPanel"><ItemsPanelTemplate><VirtualizingStackPanel/></ItemsPanelTemplate></Setter>
+      <Setter Property="Template">
+        <ControlTemplate>
+          <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" AllowAutoHide="False">
+            <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}"/>
+          </ScrollViewer>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+    <Style Selector="ToolTip"><Setter Property="MaxWidth" Value="600"/></Style>
+  </Application.Styles>
+</Application>
