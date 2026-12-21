@@ -14,6 +14,11 @@ sealed class GitSources
     public bool AutoUpdate { get; set; }
     internal bool NeedsGit =>
         new[] { Definitions, Paths }.Any(s => s.Length > 0 && !Path.IsPathFullyQualified(s));
+    internal bool NeedsPathCheckout =>
+        Paths != ""
+        && !Path.IsPathFullyQualified(Paths)
+        && (VersionRoot == "" || !Directory.Exists(Path.Combine(VersionRoot, "Paths")));
+
     static readonly Lazy<string> Storage = new(() =>
     {
         var fallback = Path.Combine(Settings.Folder, "git");
@@ -54,6 +59,35 @@ sealed class GitSources
             Paths = ProjectPaths,
             AutoUpdate = true,
         };
+
+    internal async Task RestoreMissingDatabase(
+        Settings settings,
+        CancellationToken token,
+        Action<string, int, int> progress
+    )
+    {
+        // A previous checkout can rebuild a missing database even without Git or a network.
+        var checkout = Path.IsPathFullyQualified(Paths) ? Paths : VersionRoot;
+        if (
+            Paths == ""
+            || checkout == ""
+            || File.Exists(HashListDatabase.BundledPath)
+            || !Directory.Exists(Path.Combine(checkout, "Paths"))
+        )
+            return;
+        await Task.Run(
+            () =>
+                HashListDatabase.ImportRepository(
+                    checkout,
+                    HashListDatabase.BundledPath,
+                    token,
+                    (done, total) => progress(UiText.Workspace_PathPacks, done, total)
+                ),
+            token
+        );
+        if (settings.Paths is { } paths)
+            paths.Revision++;
+    }
 
     internal async Task<PathMergeResult> SyncPaths(
         Settings settings,
@@ -119,7 +153,8 @@ sealed class GitSources
     public async Task<string> Sync(
         Settings p,
         CancellationToken ct,
-        Action<string, int, int>? progress = null
+        Action<string, int, int>? progress = null,
+        bool includePaths = true
     )
     {
         var notes = new System.Collections.Concurrent.ConcurrentQueue<string>();
@@ -169,7 +204,7 @@ sealed class GitSources
                     }
                 )
             );
-        if (Paths != "")
+        if (includePaths && Paths != "")
             updates.Add(Update(UiText.Workspace_PublicData, () => SyncPaths(p, ct, progress)));
         await Task.WhenAll(updates);
         ct.ThrowIfCancellationRequested();

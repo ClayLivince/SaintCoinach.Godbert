@@ -136,6 +136,7 @@ sealed partial class Shell : Window
                 try
                 {
                     await StartSession(path, EnsureGit, ChooseFolder);
+                    await StartupSync;
                     if (!closed.IsCancellationRequested)
                         await ImportSavedPaths(closed.Token);
                 }
@@ -195,45 +196,92 @@ sealed partial class Shell : Window
         }
     }
 
+    internal Task StartupSync { get; private set; } = Task.CompletedTask;
+
+    async Task UpdateStartupData(
+        Func<Task<bool>> ensureGit,
+        bool hasClient,
+        TaskCompletionSource backgroundRequested,
+        bool promptForPaths
+    )
+    {
+        var git = Preferences.Git;
+        try
+        {
+            using var progress = TrackProgress(closed.Token, background: true);
+            try
+            {
+                await git.RestoreMissingDatabase(Preferences, closed.Token, progress.ReportStage);
+            }
+            catch (Exception error) when (error is not (OperationCanceledException or OutOfMemoryException))
+            {
+                Settings.Log("Paths cache: " + error.Message);
+            }
+            if (!git.AutoUpdate || closed.IsCancellationRequested)
+                return;
+            progress.Update(0, 0, UiText.Common_UpdatingGitData);
+            if ((git.NeedsGit && !await ensureGit()) || closed.IsCancellationRequested)
+                return;
+            if (promptForPaths && git.NeedsPathCheckout)
+            {
+                await SetUpFirstPaths(progress, backgroundRequested);
+                return;
+            }
+            using var startup = CancellationTokenSource.CreateLinkedTokenSource(closed.Token);
+            bool cached =
+                (git.Definitions == "" || Directory.Exists(git.DefinitionRoot))
+                && (
+                    git.Paths == ""
+                    || (Directory.Exists(git.VersionRoot) && File.Exists(HashListDatabase.BundledPath))
+                );
+            startup.CancelAfter(cached ? TimeSpan.FromSeconds(45) : TimeSpan.FromMinutes(5));
+            var summary = await git.Sync(Preferences, startup.Token, progress.ReportStage);
+            Settings.Log(summary);
+            if (!hasClient)
+                SetStatus(summary);
+        }
+        catch (OperationCanceledException) when (closed.IsCancellationRequested) { }
+        catch (Exception error)
+        {
+            Settings.Log("Git: " + error.Message);
+            if (!hasClient && !backgroundRequested.Task.IsCompleted)
+                SetStatus(error.Message);
+        }
+    }
+
     internal async Task StartSession(
         string? path,
         Func<Task<bool>> ensureGit,
-        Func<string, Task<string?>> chooseFolder
+        Func<string, Task<string?>> chooseFolder,
+        bool promptForPaths = true
     )
     {
         var initialRoot = path ?? Preferences.Root;
-        clients.IsEnabled = nav.IsEnabled = false;
+        bool hasClient = !string.IsNullOrWhiteSpace(initialRoot);
+        if (hasClient)
+        {
+            // Load the current client against the local snapshot. New definitions apply on
+            // the next connection, without replacing a page the user has started editing.
+            await Connect(PageId.Data, initialRoot);
+            if (closed.IsCancellationRequested)
+                return;
+        }
+        else
+        {
+            Navigate(PageId.Workspace);
+            clients.IsEnabled = nav.IsEnabled = Host.IsEnabled = false;
+        }
+        // Keep the full task for shutdown and idle scans. Only the initial picker can proceed early.
+        var backgroundRequested = new TaskCompletionSource(
+            TaskCreationOptions.RunContinuationsAsynchronously
+        );
+        StartupSync = UpdateStartupData(ensureGit, hasClient, backgroundRequested, promptForPaths);
         try
         {
-            if (Preferences.Git.AutoUpdate && (!Preferences.Git.NeedsGit || await ensureGit()))
-            {
-                SetStatus(UiText.Common_UpdatingGitData);
-                try
-                {
-                    using var startup = CancellationTokenSource.CreateLinkedTokenSource(closed.Token);
-                    // Allow a full clone on first use, but keep offline starts with a local checkout short.
-                    startup.CancelAfter(
-                        (
-                            Preferences.Git.Definitions == ""
-                            || Directory.Exists(Preferences.Git.DefinitionRoot)
-                        ) && (Preferences.Git.Paths == "" || Directory.Exists(Preferences.Git.VersionRoot))
-                            ? TimeSpan.FromSeconds(45)
-                            : TimeSpan.FromMinutes(5)
-                    );
-                    var summary = await Preferences.Git.Sync(Preferences, startup.Token);
-                    Settings.Log(summary);
-                    SetStatus(summary);
-                }
-                catch (OperationCanceledException) when (closed.IsCancellationRequested)
-                {
-                    return;
-                }
-                catch (Exception e)
-                {
-                    Settings.Log("Git: " + e.Message);
-                    SetStatus(e.Message);
-                }
-            }
+            if (!hasClient)
+                await Task.WhenAny(StartupSync, backgroundRequested.Task);
+            if (closed.IsCancellationRequested)
+                return;
             if (
                 Preferences.Git.Paths == ""
                 && Preferences.Paths is { } initial
@@ -255,16 +303,14 @@ sealed partial class Shell : Window
             }
             if (closed.IsCancellationRequested)
                 return;
-            if (string.IsNullOrWhiteSpace(initialRoot))
+            if (!hasClient && Preferences.Clients.Count == 0)
             {
-                Navigate(PageId.Workspace);
-                if (Preferences.Clients.Count == 0)
-                    initialRoot = await chooseFolder(UiText.Shell_ChooseGameDirectory);
+                initialRoot = await chooseFolder(UiText.Shell_ChooseGameDirectory);
+                if (closed.IsCancellationRequested)
+                    return;
+                if (!string.IsNullOrWhiteSpace(initialRoot))
+                    await Connect(PageId.Data, initialRoot);
             }
-            if (closed.IsCancellationRequested)
-                return;
-            if (!string.IsNullOrWhiteSpace(initialRoot))
-                await Connect(PageId.Data, initialRoot);
             if (Preferences.Git.Paths == "" && Preferences.Paths is { AutoUpdate: true } paths)
                 RunTask(async () =>
                 {
@@ -281,7 +327,8 @@ sealed partial class Shell : Window
         }
         finally
         {
-            clients.IsEnabled = nav.IsEnabled = true;
+            if (!hasClient)
+                clients.IsEnabled = nav.IsEnabled = Host.IsEnabled = true;
         }
     }
 

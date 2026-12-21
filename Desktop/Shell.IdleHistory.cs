@@ -45,6 +45,7 @@ sealed partial class Shell
                     await Task.Delay(5000, closed.Token);
                     if (
                         Data == null
+                        || !StartupSync.IsCompleted
                         || opening
                         || working
                         || current is VersionPage { Scanning: true }

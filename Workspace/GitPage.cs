@@ -90,6 +90,12 @@ sealed class GitPage : PageBase
         string lastPathSource = git.Paths;
         async Task SaveSources()
         {
+            if (w.SettingUpPaths)
+            {
+                sync.IsVisible = true;
+                sync.Text = UiText.Paths_SetupBusy;
+                return;
+            }
             RefreshPathSource();
             var d = SourceText(defs);
             var c = SourceText(catalog);

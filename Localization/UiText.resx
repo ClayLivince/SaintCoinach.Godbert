@@ -409,6 +409,37 @@ Missing · incomplete outfit or missing base body</value>
   <data name="Workspace_GitDefinitions" xml:space="preserve">
     <value>Git · Definitions</value>
   </data>
+  <data name="Paths_SetupTitle" xml:space="preserve">
+    <value>Set up Paths</value>
+  </data>
+  <data name="Paths_SetupMissing" xml:space="preserve">
+    <value>No local path catalog was found. Download Paths and build the database?</value>
+  </data>
+  <data name="Paths_SetupBundled" xml:space="preserve">
+    <value>The bundled path database is available. Download the Paths repository for updates and version history?</value>
+  </data>
+  <data name="Paths_SetupHint" xml:space="preserve">
+    <value>This can take a few minutes. You can browse tables while it runs in the background.</value>
+  </data>
+  <data name="Paths_SetupYes" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="Paths_SetupBackground" xml:space="preserve">
+    <value>Run in background</value>
+  </data>
+  <data name="Paths_SetupLater" xml:space="preserve">
+    <value>Not now</value>
+  </data>
+  <data name="Paths_SetupComplete" xml:space="preserve">
+    <value>Path catalog ready.</value>
+  </data>
+  <data name="Paths_SetupFailed" xml:space="preserve">
+    <value>Could not set up Paths. Retry from Workspace.
+{0}</value>
+  </data>
+  <data name="Paths_SetupBusy" xml:space="preserve">
+    <value>Paths is already being set up. Check the status bar for progress.</value>
+  </data>
   <data name="Workspace_GitPaths" xml:space="preserve">
     <value>Git · Paths</value>
   </data>

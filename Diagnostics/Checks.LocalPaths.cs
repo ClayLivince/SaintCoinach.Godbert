@@ -367,10 +367,13 @@ sealed partial class Checks
             {
                 bool checkedGit = false,
                     picked = false;
+                var gitReady = new TaskCompletionSource<bool>(
+                    TaskCreationOptions.RunContinuationsAsynchronously
+                );
                 Task<bool> EnsureGit()
                 {
                     checkedGit = true;
-                    return Task.FromResult(allowGit);
+                    return expectPicker ? Task.FromResult(allowGit) : gitReady.Task;
                 }
                 Task<string?> ChooseFolder(string title)
                 {
@@ -385,7 +388,35 @@ sealed partial class Checks
                     );
                     return Task.FromResult(selection);
                 }
-                await window.StartSession(null, EnsureGit, ChooseFolder);
+                await window
+                    .StartSession(null, EnsureGit, ChooseFolder, promptForPaths: false)
+                    .WaitAsync(TimeSpan.FromMinutes(6));
+                if (!expectPicker)
+                {
+                    // Keep Git pending until the local sheet is visibly populated and usable.
+                    try
+                    {
+                        using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+                        while (window.ActiveTables?.CaptureView() is not { ColumnCount: > 0, RowCount: > 0 })
+                            await Task.Delay(50, deadline.Token);
+                        Require(
+                            checkedGit && !window.StartupSync.IsCompleted && window.Host.IsEnabled,
+                            "Local sheet blocked by Git"
+                        );
+                        Require(
+                            window
+                                .GetVisualDescendants()
+                                .OfType<ProgressBar>()
+                                .Any(bar => bar.IsVisible && bar.IsIndeterminate),
+                            "Missing Git status progress"
+                        );
+                    }
+                    finally
+                    {
+                        gitReady.TrySetResult(allowGit);
+                    }
+                }
+                await window.StartupSync;
                 Require(checkedGit && picked == expectPicker, "Startup prompts");
                 if (expectPicker && selection == null)
                     Require(window.Data == null && config.Root == "", "Cancelled picker changed client");
@@ -470,7 +501,7 @@ sealed partial class Checks
                 AutoUpdate = true,
             },
         };
-        var window = new Shell(null, config)
+        var window = new Shell(null, config, true)
         {
             ShowInTaskbar = false,
             ShowActivated = false,
@@ -479,8 +510,9 @@ sealed partial class Checks
         window.Show();
         try
         {
-            for (int attempt = 0; attempt < 600 && window.Data == null; attempt++)
-                await Task.Delay(100);
+            await window.StartSession(null, window.EnsureGit, window.ChooseFolder, promptForPaths: false);
+            Require(window.Data != null, "Client unavailable during sync");
+            await window.StartupSync.WaitAsync(TimeSpan.FromMinutes(6));
             Require(
                 window.Data != null
                     && config.Paths?.Ready == true

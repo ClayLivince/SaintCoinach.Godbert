@@ -201,6 +201,11 @@ sealed class PathsPage : PageBase
 
     async Task UpdateRepository()
     {
+        if (OwnerWindow.SettingUpPaths)
+        {
+            details.Text = UiText.Paths_SetupBusy;
+            return;
+        }
         var settings = OwnerWindow.Preferences;
         if (!Path.IsPathFullyQualified(settings.Git.Paths) && !await OwnerWindow.EnsureGit())
             return;
