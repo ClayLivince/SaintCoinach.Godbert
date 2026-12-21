@@ -55,7 +55,6 @@ try {
     & "$PSScriptRoot/Publish-Portable.ps1" -SkipBuild -Output $stage
     if (!(Test-Path "$stage/Godbert.exe") -or (Test-Path "$stage/settings.json")) { throw 'Unexpected package contents' }
     Get-ChildItem -LiteralPath $stage -Recurse -File -Filter '*.pdb' | Remove-Item -Force
-    Set-Content -LiteralPath "$stage/project-git.enabled" -Value "Use Git for first-run public data updates." -Encoding ASCII
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     [System.IO.Compression.ZipFile]::CreateFromDirectory($stage,$temp)
     # Archive only recognized package names, and only after a complete zip exists.

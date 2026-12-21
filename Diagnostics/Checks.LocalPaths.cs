@@ -260,22 +260,50 @@ sealed partial class Checks
         Directory.CreateDirectory(Path.Combine(checkout, ".git"));
         var folder = Directory.CreateDirectory(Path.Combine(checkout, "Paths")).FullName;
         var database = Path.Combine(work, "sample.db");
-        using var connection = new SqliteConnection("Data Source=" + database + ";Pooling=False");
+        var pack = Path.Combine(folder, "0a0000.txt");
+        File.WriteAllText(pack, "exd/action.exh\nexd/../invalid.exh\n");
+        try
+        {
+            HashListDatabase.ImportRepository(checkout, database, token);
+            throw new InvalidOperationException("Published invalid first import");
+        }
+        catch (InvalidDataException) { }
+        Require(
+            !File.Exists(database) && !Directory.EnumerateFiles(work, "sample.db.*").Any(),
+            "Partial database left behind"
+        );
+        File.WriteAllText(pack, "exd/action.exh\nexd/item.exh\n");
+        using var cancellation = new CancellationTokenSource();
+        try
+        {
+            HashListDatabase.ImportRepository(
+                checkout,
+                database,
+                cancellation.Token,
+                (_, _) => cancellation.Cancel()
+            );
+            throw new InvalidOperationException("Published cancelled first import");
+        }
+        catch (OperationCanceledException) when (cancellation.IsCancellationRequested) { }
+        Require(!File.Exists(database), "Cancelled database left behind");
+        var progress = new List<(int, int)>();
+        Require(
+            HashListDatabase.ImportRepository(
+                checkout,
+                database,
+                token,
+                (done, total) => progress.Add((done, total))
+            ) == new PathMergeResult(2, 1, 0)
+                && progress.SequenceEqual([(0, 1), (1, 1)]),
+            "Git import and pack progress"
+        );
+        using var connection = new SqliteConnection(
+            "Data Source=" + database + ";Mode=ReadOnly;Pooling=False"
+        );
         connection.Open();
         using var query = connection.CreateCommand();
-        query.CommandText = """
-            CREATE TABLE folders(id INTEGER PRIMARY KEY, text TEXT);
-            CREATE TABLE filenames(id INTEGER PRIMARY KEY, text TEXT);
-            CREATE TABLE fullpaths(indexid INTEGER, fullhash INTEGER, folderhash INTEGER, filehash INTEGER,
-                folder INTEGER, file INTEGER, PRIMARY KEY(indexid,fullhash,folderhash,filehash));
-            """;
-        query.ExecuteNonQuery();
-        var pack = Path.Combine(folder, "0a0000.txt");
-        File.WriteAllText(pack, "exd/action.exh\nexd/item.exh\n");
-        Require(
-            HashListDatabase.ImportRepository(checkout, database, token) == new PathMergeResult(2, 1, 0),
-            "Git import"
-        );
+        query.CommandText = "SELECT value FROM dbinfo WHERE key = 'version'";
+        Require(Convert.ToInt32(query.ExecuteScalar()) == 9, "Unexpected hashlist format");
         Require(HashListDatabase.ImportRepository(checkout, database, token).Added == 0, "Git import replay");
         File.WriteAllText(pack, "exd/achievement.exh\n");
         Require(
@@ -313,7 +341,7 @@ sealed partial class Checks
             "Expected packaged defaults"
         );
         Require(profile.Root == "" && profile.Clients.Count == 0, "Expected an empty profile");
-        Require(File.Exists(profile.Database), "No bundled hashlist");
+        Log(File.Exists(profile.Database) ? "Bundled hashlist" : "Starting without hashlist");
         // Inject a disposable local source for the startup test without changing configured remotes.
         var publicData = arguments[^2] == "--first-run" ? "" : arguments[^2];
         profile.Git.Paths = publicData;
@@ -419,7 +447,9 @@ sealed partial class Checks
         await RunStartup(saved, true, false, null, true);
         if (publicData != "")
             Require(
-                saved.Paths?.Ready == true && saved.Git.VersionRoot != "",
+                saved.Paths?.Ready == true
+                    && saved.Git.VersionRoot != ""
+                    && File.Exists(HashListDatabase.BundledPath),
                 "Public checkout was not saved"
             );
         Log("Saved client reopened without prompting and Git sources persisted");

@@ -77,7 +77,8 @@ static partial class HashListDatabase
     internal static PathMergeResult ImportRepository(
         string checkout,
         string database,
-        CancellationToken token
+        CancellationToken token,
+        Action<int, int>? reportProgress = null
     )
     {
         var folder = PathsFolder(checkout);
@@ -92,9 +93,11 @@ static partial class HashListDatabase
             writer =>
             {
                 int added = 0;
-                foreach (var file in files)
+                for (int position = 0; position < files.Length; position++)
                 {
                     token.ThrowIfCancellationRequested();
+                    reportProgress?.Invoke(position, files.Length);
+                    var file = files[position];
                     var pack = Path.GetFileNameWithoutExtension(file);
                     Candidate.ValidatePack(pack);
                     var digest = PackDigest(file);
@@ -124,6 +127,7 @@ static partial class HashListDatabase
                 return added;
             }
         );
+        reportProgress?.Invoke(files.Length, files.Length);
         return new(imported, changed, skipped);
     }
 

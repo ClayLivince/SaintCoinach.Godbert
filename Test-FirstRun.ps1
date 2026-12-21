@@ -13,7 +13,7 @@ $null = New-Item -ItemType Directory -Path $folder
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 [IO.Compression.ZipFile]::ExtractToDirectory($package.FullName, $folder)
 $program = Join-Path $folder 'Godbert.exe'
-foreach ($file in @('Godbert.exe', 'project-git.enabled', 'hashlist.db')) {
+foreach ($file in @('Godbert.exe', 'project-git.enabled')) {
     if (!(Test-Path -LiteralPath (Join-Path $folder $file))) { throw "Incomplete package. Missing $file" }
 }
 # Older builds ignore the marker and would open the normal user profile.

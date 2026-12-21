@@ -26,10 +26,14 @@ if (Test-Path -LiteralPath "$library/hashlist.db") {
         Move-Item -LiteralPath "$library/hashlist.db" -Destination "$Output/hashlist.db"
     }
 }
-if (!(Test-Path -LiteralPath "$Output/hashlist.db")) {
-    Copy-Item -LiteralPath "$PSScriptRoot/hashlist.db" -Destination "$Output/hashlist.db"
+if (Test-Path -LiteralPath "$Output/hashlist.db") {
+    if ((Get-Item -LiteralPath "$Output/hashlist.db").Length -eq 0) { throw 'Empty hashlist.db' }
+} else {
+    Write-Host 'No bundled hashlist.db. Godbert will build it from Paths on first sync.'
 }
-if ((Get-Item -LiteralPath "$Output/hashlist.db").Length -eq 0) { throw 'Empty hashlist.db' }
+if (!$CatalogRoot) {
+    Set-Content -LiteralPath "$Output/project-git.enabled" -Value "Use Git for first-run public data updates." -Encoding ASCII
+}
 if ($CatalogRoot) {
     $dest=Join-Path $Output 'catalog'
     New-Item -ItemType Directory -Force -Path $dest | Out-Null

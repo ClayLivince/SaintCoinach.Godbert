@@ -68,15 +68,69 @@ static partial class HashListDatabase
 
     static int Merge(string database, CancellationToken token, Func<DatabaseWriter, int> merge)
     {
+        token.ThrowIfCancellationRequested();
+        if (File.Exists(database))
+            return WriteDatabase(database, token, merge, create: false);
+
+        // Readers must never see a half-built database, even if import is cancelled.
+        var temporary = database + "." + Guid.NewGuid().ToString("N") + ".tmp";
+        try
+        {
+            int added = WriteDatabase(temporary, token, merge, create: true);
+            token.ThrowIfCancellationRequested();
+            try
+            {
+                File.Move(temporary, database);
+                return added;
+            }
+            catch (IOException) when (File.Exists(database))
+            {
+                // A concurrent scan finished first. Merge into its database without replacing it.
+                return WriteDatabase(database, token, merge, create: false);
+            }
+        }
+        finally
+        {
+            File.Delete(temporary);
+        }
+    }
+
+    static int WriteDatabase(
+        string database,
+        CancellationToken token,
+        Func<DatabaseWriter, int> merge,
+        bool create
+    )
+    {
         using var connection = new SqliteConnection(
             new SqliteConnectionStringBuilder
             {
                 DataSource = database,
-                Mode = SqliteOpenMode.ReadWrite,
+                Mode = create ? SqliteOpenMode.ReadWriteCreate : SqliteOpenMode.ReadWrite,
                 Pooling = false,
             }.ToString()
         );
         connection.Open();
+        if (create)
+        {
+            // The first import inserts millions of names in hash order. Keep their index pages in memory.
+            using var initialize = connection.CreateCommand();
+            initialize.CommandText = """
+                PRAGMA cache_size=-131072;
+                CREATE TABLE dbinfo ("key" STRING PRIMARY KEY NOT NULL, value STRING NOT NULL);
+                INSERT INTO dbinfo VALUES ('version', 9);
+                CREATE TABLE filenames (id INTEGER NOT NULL PRIMARY KEY, text STRING NOT NULL);
+                CREATE TABLE folders (id INTEGER PRIMARY KEY NOT NULL, text STRING NOT NULL);
+                CREATE TABLE fullpaths (
+                    indexid INTEGER NOT NULL, fullhash INTEGER NOT NULL,
+                    folderhash INTEGER NOT NULL, filehash INTEGER NOT NULL,
+                    folder INTEGER REFERENCES folders(id) NOT NULL,
+                    file INTEGER NOT NULL REFERENCES filenames(id),
+                    PRIMARY KEY (indexid,fullhash,folderhash,filehash)
+                );
+                """;
+            initialize.ExecuteNonQuery();
+        }
         using var transaction = connection.BeginTransaction();
         SqliteCommand Prepare(string sql, params string[] parameters)
         {
@@ -91,10 +145,10 @@ static partial class HashListDatabase
             command.Prepare();
             return command;
         }
-        using var create = Prepare(
+        using var createBatchLog = Prepare(
             "CREATE TABLE IF NOT EXISTS godbert_merged(batch TEXT PRIMARY KEY) WITHOUT ROWID"
         );
-        create.ExecuteNonQuery();
+        createBatchLog.ExecuteNonQuery();
         using var remember = Prepare("INSERT OR IGNORE INTO godbert_merged VALUES ($batch)", "$batch");
         using var folders = Prepare(
             "INSERT OR IGNORE INTO folders(id,text) VALUES ($id,$text)",
