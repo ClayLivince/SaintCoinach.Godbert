@@ -1,0 +1,3288 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Character_AllCategories" xml:space="preserve">
+    <value>All categories</value>
+  </data>
+  <data name="Character_AllGenders" xml:space="preserve">
+    <value>All genders</value>
+  </data>
+  <data name="Character_AllRaces" xml:space="preserve">
+    <value>All races</value>
+  </data>
+  <data name="Character_AllTribes" xml:space="preserve">
+    <value>All tribes</value>
+  </data>
+  <data name="Character_AnyGear" xml:space="preserve">
+    <value>Any gear</value>
+  </data>
+  <data name="Character_AssemblingCharacter" xml:space="preserve">
+    <value>Assembling character…</value>
+  </data>
+  <data name="Character_AvailableEquipmentHint" xml:space="preserve">
+    <value>Equipment available for the current model</value>
+  </data>
+  <data name="Character_Body" xml:space="preserve">
+    <value>Body</value>
+  </data>
+  <data name="Character_Bust" xml:space="preserve">
+    <value>Bust</value>
+  </data>
+  <data name="Character_CharaMake" xml:space="preserve">
+    <value>CharaMake</value>
+  </data>
+  <data name="Character_CopyToCharacter" xml:space="preserve">
+    <value>Copy to character</value>
+  </data>
+  <data name="Character_Default" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="Character_Dye1" xml:space="preserve">
+    <value>Dye 1</value>
+  </data>
+  <data name="Character_Dye1None" xml:space="preserve">
+    <value>Dye 1 · None</value>
+  </data>
+  <data name="Character_Dye2" xml:space="preserve">
+    <value>Dye 2</value>
+  </data>
+  <data name="Character_Dye2None" xml:space="preserve">
+    <value>Dye 2 · None</value>
+  </data>
+  <data name="Character_ENPC" xml:space="preserve">
+    <value>ENPC</value>
+  </data>
+  <data name="Character_ENPCNameOrID" xml:space="preserve">
+    <value>ENPC name or ID</value>
+  </data>
+  <data name="Character_ENPCUnavailable" xml:space="preserve">
+    <value>ENPC unavailable</value>
+  </data>
+  <data name="Character_EarLength" xml:space="preserve">
+    <value>Ear length</value>
+  </data>
+  <data name="Character_Emote" xml:space="preserve">
+    <value>Emote {0}</value>
+  </data>
+  <data name="Character_EnterAnUnusedPresetName" xml:space="preserve">
+    <value>Enter an unused preset name</value>
+  </data>
+  <data name="Character_Equipped" xml:space="preserve">
+    <value>Equipped</value>
+  </data>
+  <data name="Character_EyeShape" xml:space="preserve">
+    <value>Eye shape</value>
+  </data>
+  <data name="Character_Eyebrows" xml:space="preserve">
+    <value>Eyebrows</value>
+  </data>
+  <data name="Character_Face" xml:space="preserve">
+    <value>Face</value>
+  </data>
+  <data name="Character_FacePaint" xml:space="preserve">
+    <value>Face paint</value>
+  </data>
+  <data name="Character_FacialFeatures" xml:space="preserve">
+    <value>Facial features</value>
+  </data>
+  <data name="Character_Feature" xml:space="preserve">
+    <value>Feature {0}</value>
+  </data>
+  <data name="Character_Female" xml:space="preserve">
+    <value>Female</value>
+  </data>
+  <data name="Character_Gear" xml:space="preserve">
+    <value>Gear</value>
+  </data>
+  <data name="Character_GearFilterHelp" xml:space="preserve">
+    <value>Equipped · all requested models found
+Unavailable · no requested model found
+Missing · incomplete outfit or missing base body</value>
+  </data>
+  <data name="Character_Hair" xml:space="preserve">
+    <value>Hair</value>
+  </data>
+  <data name="Character_HairAndEyes" xml:space="preserve">
+    <value>Hair and eyes</value>
+  </data>
+  <data name="Character_HairColor" xml:space="preserve">
+    <value>Hair color</value>
+  </data>
+  <data name="Character_Height" xml:space="preserve">
+    <value>Height</value>
+  </data>
+  <data name="Character_HighlightColor" xml:space="preserve">
+    <value>Highlight color</value>
+  </data>
+  <data name="Character_Highlights" xml:space="preserve">
+    <value>Highlights</value>
+  </data>
+  <data name="Character_ImportedParametersHelp" xml:space="preserve">
+    <value>Imported values remain in the original ENPC record</value>
+  </data>
+  <data name="Character_ItemNameOrID" xml:space="preserve">
+    <value>Item name or ID</value>
+  </data>
+  <data name="Character_ItemsUnavailable" xml:space="preserve">
+    <value>Items unavailable</value>
+  </data>
+  <data name="Character_Jaw" xml:space="preserve">
+    <value>Jaw</value>
+  </data>
+  <data name="Character_LeftEye" xml:space="preserve">
+    <value>Left eye</value>
+  </data>
+  <data name="Character_LipColor" xml:space="preserve">
+    <value>Lip color</value>
+  </data>
+  <data name="Character_Lips" xml:space="preserve">
+    <value>Lips</value>
+  </data>
+  <data name="Character_LoadingItems" xml:space="preserve">
+    <value>Loading items…</value>
+  </data>
+  <data name="Character_LoadingResidents" xml:space="preserve">
+    <value>Loading residents…</value>
+  </data>
+  <data name="Character_Look" xml:space="preserve">
+    <value>Look</value>
+  </data>
+  <data name="Character_Male" xml:space="preserve">
+    <value>Male</value>
+  </data>
+  <data name="Character_MirrorFacePaint" xml:space="preserve">
+    <value>Mirror face paint</value>
+  </data>
+  <data name="Character_Missing" xml:space="preserve">
+    <value>Missing</value>
+  </data>
+  <data name="Character_ModelAvailability" xml:space="preserve">
+    <value>{0}   {1}/{2} models
+</value>
+  </data>
+  <data name="Character_ModelMatchHint" xml:space="preserve">
+    <value>≈ closest model match · (+n) additional items sharing this model</value>
+  </data>
+  <data name="Character_ModelNumber" xml:space="preserve">
+    <value>Character model  c{0:D4}</value>
+  </data>
+  <data name="Character_Mouth" xml:space="preserve">
+    <value>Mouth</value>
+  </data>
+  <data name="Character_MuscleTone" xml:space="preserve">
+    <value>Muscle tone</value>
+  </data>
+  <data name="Character_Nose" xml:space="preserve">
+    <value>Nose</value>
+  </data>
+  <data name="Character_NpcName" xml:space="preserve">
+    <value>ENPC {0}  {1}</value>
+  </data>
+  <data name="Character_NpcNumber" xml:space="preserve">
+    <value>ENPC {0}</value>
+  </data>
+  <data name="Character_PaintColor" xml:space="preserve">
+    <value>Paint color</value>
+  </data>
+  <data name="Character_PartsAndBody" xml:space="preserve">
+    <value>{0} parts · c{1:D4}</value>
+  </data>
+  <data name="Character_Pose" xml:space="preserve">
+    <value>Pose</value>
+  </data>
+  <data name="Character_PresetName" xml:space="preserve">
+    <value>Preset name</value>
+  </data>
+  <data name="Character_Race" xml:space="preserve">
+    <value>Race</value>
+  </data>
+  <data name="Character_RaceNumber" xml:space="preserve">
+    <value>Race {0}</value>
+  </data>
+  <data name="Character_RaiseVisor" xml:space="preserve">
+    <value>Raise visor</value>
+  </data>
+  <data name="Character_ReadingCharaMake" xml:space="preserve">
+    <value>Reading CharaMake…</value>
+  </data>
+  <data name="Character_RightEye" xml:space="preserve">
+    <value>Right eye</value>
+  </data>
+  <data name="Character_SavePresetFailed" xml:space="preserve">
+    <value>Could not save preset. Check workspace permissions.</value>
+  </data>
+  <data name="Character_SaveUse" xml:space="preserve">
+    <value>Save &amp; use</value>
+  </data>
+  <data name="Character_Saved" xml:space="preserve">
+    <value>Saved · {0}</value>
+  </data>
+  <data name="Character_Skin" xml:space="preserve">
+    <value>Skin</value>
+  </data>
+  <data name="Character_SmallIrises" xml:space="preserve">
+    <value>Small irises</value>
+  </data>
+  <data name="Character_SourceParameters" xml:space="preserve">
+    <value>Source parameters</value>
+  </data>
+  <data name="Character_TPose" xml:space="preserve">
+    <value>T-pose</value>
+  </data>
+  <data name="Character_TailLength" xml:space="preserve">
+    <value>Tail length</value>
+  </data>
+  <data name="Character_TailOrEars" xml:space="preserve">
+    <value>Tail / ears</value>
+  </data>
+  <data name="Character_Tattoo" xml:space="preserve">
+    <value>Tattoo</value>
+  </data>
+  <data name="Character_ThisNPCHasNoHumanAppearance" xml:space="preserve">
+    <value>This NPC has no human appearance.</value>
+  </data>
+  <data name="Character_Tribe" xml:space="preserve">
+    <value>Tribe {0}</value>
+  </data>
+  <data name="Character_Unavailable" xml:space="preserve">
+    <value>Unavailable</value>
+  </data>
+  <data name="Character_Unequipped" xml:space="preserve">
+    <value>Unequipped</value>
+  </data>
+  <data name="Character_UpdateUse" xml:space="preserve">
+    <value>Update &amp; use</value>
+  </data>
+  <data name="Character_UseThisCharacterForHumanActions" xml:space="preserve">
+    <value>Use this character for human actions</value>
+  </data>
+  <data name="Character_Weapons" xml:space="preserve">
+    <value>Weapons</value>
+  </data>
+  <data name="Common_All" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="Common_AllExVersions" xml:space="preserve">
+    <value>All ExVersions</value>
+  </data>
+  <data name="Common_Apply" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="Common_ApproveLocally" xml:space="preserve">
+    <value>Approve locally</value>
+  </data>
+  <data name="Common_AudioNormalSpeed" xml:space="preserve">
+    <value>Audio (1×)</value>
+  </data>
+  <data name="Common_Browse" xml:space="preserve">
+    <value>Browse</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Common_Cancelled" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="Common_CategoryNumber" xml:space="preserve">
+    <value>Category {0}</value>
+  </data>
+  <data name="Common_Clear" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Common_Collision" xml:space="preserve">
+    <value>Collision</value>
+  </data>
+  <data name="Common_CopyID" xml:space="preserve">
+    <value>Copy ID</value>
+  </data>
+  <data name="Common_Cutscene" xml:space="preserve">
+    <value>Cutscene</value>
+  </data>
+  <data name="Common_Definitions" xml:space="preserve">
+    <value>Definitions</value>
+  </data>
+  <data name="Common_EditSchema" xml:space="preserve">
+    <value>Edit schema</value>
+  </data>
+  <data name="Common_ExVersion" xml:space="preserve">
+    <value>ExVersion {0}</value>
+  </data>
+  <data name="Common_ExpansionName" xml:space="preserve">
+    <value>EX{0}  {1}</value>
+  </data>
+  <data name="Common_Export" xml:space="preserve">
+    <value>Export</value>
+  </data>
+  <data name="Common_FileExceedsPreviewLimit" xml:space="preserve">
+    <value>File exceeds preview limit</value>
+  </data>
+  <data name="Common_FileSaved" xml:space="preserve">
+    <value>Saved {0}</value>
+  </data>
+  <data name="Common_ForkCreatePR" xml:space="preserve">
+    <value>Fork &amp; create PR</value>
+  </data>
+  <data name="Common_GitData" xml:space="preserve">
+    <value>Git data</value>
+  </data>
+  <data name="Common_Green" xml:space="preserve">
+    <value>Green</value>
+  </data>
+  <data name="Common_Hide" xml:space="preserve">
+    <value>Hide {0}</value>
+  </data>
+  <data name="Common_IconNumber" xml:space="preserve">
+    <value>Icon {0}</value>
+  </data>
+  <data name="Common_Icons" xml:space="preserve">
+    <value>Icons</value>
+  </data>
+  <data name="Common_Idle" xml:space="preserve">
+    <value>Idle</value>
+  </data>
+  <data name="Common_Loading" xml:space="preserve">
+    <value>Loading…</value>
+  </data>
+  <data name="Common_LoadingItem" xml:space="preserve">
+    <value>Loading {0}</value>
+  </data>
+  <data name="Common_Maps" xml:space="preserve">
+    <value>Maps</value>
+  </data>
+  <data name="Common_New" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="Common_OpenSheet" xml:space="preserve">
+    <value>Open sheet</value>
+  </data>
+  <data name="Common_Pause" xml:space="preserve">
+    <value>Pause</value>
+  </data>
+  <data name="Common_Play" xml:space="preserve">
+    <value>Play</value>
+  </data>
+  <data name="Common_Preview" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="Common_Ready" xml:space="preserve">
+    <value>Ready</value>
+  </data>
+  <data name="Common_Refresh" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="Common_RejectLocally" xml:space="preserve">
+    <value>Reject locally</value>
+  </data>
+  <data name="Common_Remove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="Common_Restart" xml:space="preserve">
+    <value>Restart</value>
+  </data>
+  <data name="Common_Rollback" xml:space="preserve">
+    <value>Rollback</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Common_SavePNG" xml:space="preserve">
+    <value>Save PNG</value>
+  </data>
+  <data name="Common_Search" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="Common_SelectAPublicPEMKey" xml:space="preserve">
+    <value>Select a public PEM key.</value>
+  </data>
+  <data name="Common_Table" xml:space="preserve">
+    <value>Table</value>
+  </data>
+  <data name="Common_UnknownExVersion" xml:space="preserve">
+    <value>Unknown ExVersion</value>
+  </data>
+  <data name="Common_UpdatingGitData" xml:space="preserve">
+    <value>Updating Git data…</value>
+  </data>
+  <data name="Common_Verify" xml:space="preserve">
+    <value>Verify</value>
+  </data>
+  <data name="Common_Versions" xml:space="preserve">
+    <value>Versions</value>
+  </data>
+  <data name="Common_WindowTitle" xml:space="preserve">
+    <value>Godbert  /  {0}</value>
+  </data>
+  <data name="Cutscene_AudioPreviewLimitReached" xml:space="preserve">
+    <value>
+Audio preview limit reached</value>
+  </data>
+  <data name="Cutscene_CameraFieldOfView" xml:space="preserve">
+    <value>{0}   FOV {1:F2}°    {2:F2}</value>
+  </data>
+  <data name="Cutscene_CastModels" xml:space="preserve">
+    <value>   ·   {0} cast models   ·   </value>
+  </data>
+  <data name="Cutscene_CommandDetails" xml:space="preserve">
+    <value>Node {0}   @ 0x{1:X}   {2}   {3}   {4}/{5} conditional</value>
+  </data>
+  <data name="Cutscene_MissingActor" xml:space="preserve">
+    <value>Missing actor</value>
+  </data>
+  <data name="Cutscene_NoActiveCamera" xml:space="preserve">
+    <value>No active camera</value>
+  </data>
+  <data name="Cutscene_NoDrawableMapOrCast" xml:space="preserve">
+    <value>   No drawable map or cast. </value>
+  </data>
+  <data name="Cutscene_NoLevel" xml:space="preserve">
+    <value>No level</value>
+  </data>
+  <data name="Cutscene_NoPlaybackHandler" xml:space="preserve">
+    <value>No playback handler</value>
+  </data>
+  <data name="Cutscene_NodeTiming" xml:space="preserve">
+    <value>Node {0}   {1}f + {2}f</value>
+  </data>
+  <data name="Cutscene_Origin" xml:space="preserve">
+    <value>{0}   Origin {1}   {2}
+</value>
+  </data>
+  <data name="Cutscene_OverSceneBudget" xml:space="preserve">
+    <value>{0}   over scene budget</value>
+  </data>
+  <data name="Cutscene_PlaybackFrame" xml:space="preserve">
+    <value>{0:F1} / {1}f    </value>
+  </data>
+  <data name="Cutscene_Replay" xml:space="preserve">
+    <value>Replay</value>
+  </data>
+  <data name="Cutscene_SegmentsShotsParticipantsResources" xml:space="preserve">
+    <value>{0} segments · {1} shots · {2} participants · {3} resources</value>
+  </data>
+  <data name="Cutscene_ShotFrame" xml:space="preserve">
+    <value>{0}f   {1}</value>
+  </data>
+  <data name="Cutscene_Shots" xml:space="preserve">
+    <value>Shots</value>
+  </data>
+  <data name="Cutscene_Subtitles" xml:space="preserve">
+    <value>Subtitles</value>
+  </data>
+  <data name="Cutscene_UnknownLayout" xml:space="preserve">
+    <value>Unknown layout</value>
+  </data>
+  <data name="Cutscene_ConditionPending" xml:space="preserve">
+    <value>Unresolved condition</value>
+  </data>
+  <data name="Cutscene_SceneTrack" xml:space="preserve">
+    <value>Scene track</value>
+  </data>
+  <data name="Cutscene_PlacementTrack" xml:space="preserve">
+    <value>Placement / visibility</value>
+  </data>
+  <data name="Cutscene_ResourceTrack" xml:space="preserve">
+    <value>Resource track</value>
+  </data>
+  <data name="Cutscene_InvalidTimeline" xml:space="preserve">
+    <value>Node {0} at 0x{1:X}   Skipped invalid timeline. {2}</value>
+  </data>
+  <data name="Cutscene_ConditionalPreview" xml:space="preserve">
+    <value>   Conditional camera preview</value>
+  </data>
+  <data name="Cutscene_Unreachable" xml:space="preserve">
+    <value>Unreachable</value>
+  </data>
+  <data name="Data_AllData" xml:space="preserve">
+    <value>All data</value>
+  </data>
+  <data name="Data_ByOffset" xml:space="preserve">
+    <value>By offset</value>
+  </data>
+  <data name="Data_CancelHiding" xml:space="preserve">
+    <value>Cancel hiding</value>
+  </data>
+  <data name="Data_ChooseColumnsToDisplayAndSearch" xml:space="preserve">
+    <value>Choose columns to display and search</value>
+  </data>
+  <data name="Data_ClearVisible" xml:space="preserve">
+    <value>Clear visible</value>
+  </data>
+  <data name="Data_ColumnAndOffset" xml:space="preserve">
+    <value>Column / Hex</value>
+  </data>
+  <data name="Data_ColumnsTitle" xml:space="preserve">
+    <value>{0}  /  Columns</value>
+  </data>
+  <data name="Data_CopyCellValue" xml:space="preserve">
+    <value>Copy cell value</value>
+  </data>
+  <data name="Data_CopyJSON" xml:space="preserve">
+    <value>Copy JSON</value>
+  </data>
+  <data name="Data_CopyRaw" xml:space="preserve">
+    <value>Copy raw</value>
+  </data>
+  <data name="Data_CopyResolved" xml:space="preserve">
+    <value>Copy resolved</value>
+  </data>
+  <data name="Data_CopyRowAsJSON" xml:space="preserve">
+    <value>Copy row as JSON</value>
+  </data>
+  <data name="Data_CountingNewRows" xml:space="preserve">
+    <value>Counting new rows...</value>
+  </data>
+  <data name="Data_CtrlOrHoldToToggleShiftOr" xml:space="preserve">
+    <value>Ctrl or hold to toggle, Shift or drag for a range. Right-click to hide.</value>
+  </data>
+  <data name="Data_ExportAllCSV" xml:space="preserve">
+    <value>Export all CSV…</value>
+  </data>
+  <data name="Data_ExportAllJSON" xml:space="preserve">
+    <value>Export all JSON…</value>
+  </data>
+  <data name="Data_ExportCsv" xml:space="preserve">
+    <value>Export all CSV</value>
+  </data>
+  <data name="Data_ExportFilteredCsv" xml:space="preserve">
+    <value>Export CSV (filtered)</value>
+  </data>
+  <data name="Data_ExportJson" xml:space="preserve">
+    <value>Export all JSON</value>
+  </data>
+  <data name="Data_ExportingCSV" xml:space="preserve">
+    <value>Exporting CSV</value>
+  </data>
+  <data name="Data_ExportingFilteredRowsAndFields" xml:space="preserve">
+    <value>Exporting filtered rows and fields…</value>
+  </data>
+  <data name="Data_ExportingJSON" xml:space="preserve">
+    <value>Exporting JSON</value>
+  </data>
+  <data name="Data_Field" xml:space="preserve">
+    <value>Field</value>
+  </data>
+  <data name="Data_FieldDetails" xml:space="preserve">
+    <value>{0}   {1}   #{2}   +{3:X}
+Raw   {4}
+Resolved   {5}</value>
+  </data>
+  <data name="Data_Fields" xml:space="preserve">
+    <value>{0:N0} fields</value>
+  </data>
+  <data name="Data_FilterByFieldRawValueOrResolved" xml:space="preserve">
+    <value>Filter by field, raw value or resolved text</value>
+  </data>
+  <data name="Data_FindColumn" xml:space="preserve">
+    <value>Find column</value>
+  </data>
+  <data name="Data_FindSheet" xml:space="preserve">
+    <value>Find sheet</value>
+  </data>
+  <data name="Data_FindValueOrRow" xml:space="preserve">
+    <value>Find value or #row</value>
+  </data>
+  <data name="Data_Freeze" xml:space="preserve">
+    <value>Freeze {0}</value>
+  </data>
+  <data name="Data_FreezeSelectedColumns" xml:space="preserve">
+    <value>Freeze selected columns</value>
+  </data>
+  <data name="Data_FreezeThroughThisColumn" xml:space="preserve">
+    <value>Freeze through this column</value>
+  </data>
+  <data name="Data_HideOnLeavingHeader" xml:space="preserve">
+    <value>Hide on leaving header</value>
+  </data>
+  <data name="Data_HideSelectedColumns" xml:space="preserve">
+    <value>Hide selected columns ({0})</value>
+  </data>
+  <data name="Data_InspectRow" xml:space="preserve">
+    <value>Inspect row</value>
+  </data>
+  <data name="Data_JsonTitle" xml:space="preserve">
+    <value>{0}  #{1}   /   JSON</value>
+  </data>
+  <data name="Data_KeepAtLeastOneColumnVisible" xml:space="preserve">
+    <value>Keep at least one column visible</value>
+  </data>
+  <data name="Data_Key" xml:space="preserve">
+    <value>Key</value>
+  </data>
+  <data name="Data_NewRowCount" xml:space="preserve">
+    <value> · +{0:N0} rows</value>
+  </data>
+  <data name="Data_NewRows" xml:space="preserve">
+    <value>New rows</value>
+  </data>
+  <data name="Data_NewSheet" xml:space="preserve">
+    <value> · New sheet</value>
+  </data>
+  <data name="Data_NewSheets" xml:space="preserve">
+    <value>New sheets</value>
+  </data>
+  <data name="Data_Offsets" xml:space="preserve">
+    <value>Offsets</value>
+  </data>
+  <data name="Data_Opening" xml:space="preserve">
+    <value>Opening {0}</value>
+  </data>
+  <data name="Data_PartialEXDPages" xml:space="preserve">
+    <value> · Partial ({0}/{1} EXD pages)</value>
+  </data>
+  <data name="Data_Raw" xml:space="preserve">
+    <value>Raw</value>
+  </data>
+  <data name="Data_RemoveStar" xml:space="preserve">
+    <value>Remove star</value>
+  </data>
+  <data name="Data_Resolved" xml:space="preserve">
+    <value>Resolved</value>
+  </data>
+  <data name="Data_ResolvingAllFields" xml:space="preserve">
+    <value>Resolving all fields…</value>
+  </data>
+  <data name="Data_RowFieldCount" xml:space="preserve">
+    <value>{0}   #{1}   /   {2} fields</value>
+  </data>
+  <data name="Data_Rows" xml:space="preserve">
+    <value>{0:N0} rows</value>
+  </data>
+  <data name="Data_SaveRowAsJSON" xml:space="preserve">
+    <value>Save row as JSON…</value>
+  </data>
+  <data name="Data_SearchValuesInTheDisplayedColumnsOr" xml:space="preserve">
+    <value>Search values in the displayed columns, or jump to #row or #row.subrow</value>
+  </data>
+  <data name="Data_Searching" xml:space="preserve">
+    <value>Searching {0}</value>
+  </data>
+  <data name="Data_SelectARowFirst" xml:space="preserve">
+    <value>Select a row first.</value>
+  </data>
+  <data name="Data_SelectVisible" xml:space="preserve">
+    <value>Select visible</value>
+  </data>
+  <data name="Data_Show" xml:space="preserve">
+    <value>Show {0}</value>
+  </data>
+  <data name="Data_ShowAllColumns" xml:space="preserve">
+    <value>Show all columns</value>
+  </data>
+  <data name="Data_ShowAllSheets" xml:space="preserve">
+    <value>Show all sheets</value>
+  </data>
+  <data name="Data_ShowStarredSheets" xml:space="preserve">
+    <value>Show starred sheets</value>
+  </data>
+  <data name="Data_StarSheet" xml:space="preserve">
+    <value>Star sheet</value>
+  </data>
+  <data name="Data_Unfreeze" xml:space="preserve">
+    <value>Unfreeze {0}</value>
+  </data>
+  <data name="Data_UnfreezeAll" xml:space="preserve">
+    <value>Unfreeze all</value>
+  </data>
+  <data name="Data_UnfreezeColumns" xml:space="preserve">
+    <value>Unfreeze columns</value>
+  </data>
+  <data name="Data_UnfreezeSelectedColumns" xml:space="preserve">
+    <value>Unfreeze selected columns</value>
+  </data>
+  <data name="Data_UnfreezeThisColumn" xml:space="preserve">
+    <value>Unfreeze this column</value>
+  </data>
+  <data name="Data_ViewAsJSON" xml:space="preserve">
+    <value>View as JSON</value>
+  </data>
+  <data name="Data_VisibleAndFrozenColumns" xml:space="preserve">
+    <value>{0} / {1} visible   {2} frozen</value>
+  </data>
+  <data name="Definitions_AbsoluteReleasePathRequired" xml:space="preserve">
+    <value>Local release directory must be absolute</value>
+  </data>
+  <data name="Definitions_AllRows" xml:space="preserve">
+    <value>All rows</value>
+  </data>
+  <data name="Definitions_CannotSamplePreviousClient" xml:space="preserve">
+    <value>Cannot sample previous client: {0}</value>
+  </data>
+  <data name="Definitions_CheckingEXHAgainstDefinitions" xml:space="preserve">
+    <value>Checking EXH against definitions…</value>
+  </data>
+  <data name="Definitions_ConfigureATrustedSigningKeyFirst" xml:space="preserve">
+    <value>Configure a trusted signing key first</value>
+  </data>
+  <data name="Definitions_CopyingDefinitions" xml:space="preserve">
+    <value>Copying definitions…</value>
+  </data>
+  <data name="Definitions_Definitions" xml:space="preserve">
+    <value>Definitions: {0}</value>
+  </data>
+  <data name="Definitions_Diagnostics" xml:space="preserve">
+    <value>Diagnostics</value>
+  </data>
+  <data name="Definitions_EXHChanges" xml:space="preserve">
+    <value>EXH changes</value>
+  </data>
+  <data name="Definitions_EXHVariantColumns" xml:space="preserve">
+    <value>EXH variant {0}    {1} columns
+</value>
+  </data>
+  <data name="Definitions_ExportReport" xml:space="preserve">
+    <value>Export report</value>
+  </data>
+  <data name="Definitions_FallingBackToBundledDefinitions" xml:space="preserve">
+    <value>Falling back to bundled definitions: {0}</value>
+  </data>
+  <data name="Definitions_FirstRowPerCompatibleSheet" xml:space="preserve">
+    <value>First row per compatible sheet</value>
+  </data>
+  <data name="Definitions_IncompatibleSheets" xml:space="preserve">
+    <value>Incompatible sheets: {0}. </value>
+  </data>
+  <data name="Definitions_InferredNamesHint" xml:space="preserve">
+    <value>Names marked ~ in Data are suggestions. Migrate to new copy preserves the source. Save writes to the folder shown above.</value>
+  </data>
+  <data name="Definitions_InvalidDefinitionBundle" xml:space="preserve">
+    <value>Invalid definition bundle.</value>
+  </data>
+  <data name="Definitions_LayoutCheckHint" xml:space="preserve">
+    <value>Layout checks use each sheet’s physical header.</value>
+  </data>
+  <data name="Definitions_LayoutSummary" xml:space="preserve">
+    <value>{0:N0} compatible    /    {1:N0} differences    ·    {2}</value>
+  </data>
+  <data name="Definitions_MigrateToNewCopy" xml:space="preserve">
+    <value>Migrate</value>
+  </data>
+  <data name="Definitions_MigratedNewUnresolved" xml:space="preserve">
+    <value>{0} migrated · {1} new · {2} unresolved</value>
+  </data>
+  <data name="Definitions_MigratedUnresolvedNew" xml:space="preserve">
+    <value>Migrated {0}, {1} unresolved, {2} new. {3}</value>
+  </data>
+  <data name="Definitions_Migrating" xml:space="preserve">
+    <value>Migrating {0}</value>
+  </data>
+  <data name="Definitions_MigrationBaselineRequired" xml:space="preserve">
+    <value>No matching baseline. Supply the previous client under Old data.</value>
+  </data>
+  <data name="Definitions_MigrationDestinationHint" xml:space="preserve">
+    <value>Source: {0}
+Create an independent folder under {1}. Only this client will switch.</value>
+  </data>
+  <data name="Definitions_MigrationHint" xml:space="preserve">
+    <value>Copy the current definitions and migrate changed sheets. Only this client will use the new folder.</value>
+  </data>
+  <data name="Definitions_MigrationInProgress" xml:space="preserve">
+    <value>Wait for the current operation or cancel migration first.</value>
+  </data>
+  <data name="Definitions_MigrationReportHint" xml:space="preserve">
+    <value>Review migrated fields before use. Report: {0}</value>
+  </data>
+  <data name="Definitions_MigrationSummary" xml:space="preserve">
+    <value>Migrated from EXH {0}. {1} shared rows, {2} fields kept, {3} removed. Review before publishing.</value>
+  </data>
+  <data name="Definitions_MissingBundle" xml:space="preserve">
+    <value>Missing bundle</value>
+  </data>
+  <data name="Definitions_MissingDefinitionBundle" xml:space="preserve">
+    <value>Missing definition bundle.</value>
+  </data>
+  <data name="Definitions_NoFieldsCouldBeAligned" xml:space="preserve">
+    <value>No fields could be aligned.</value>
+  </data>
+  <data name="Definitions_OnlyDifferences" xml:space="preserve">
+    <value>Only differences</value>
+  </data>
+  <data name="Definitions_OpenData" xml:space="preserve">
+    <value>Open data</value>
+  </data>
+  <data name="Definitions_ReadingClientHeaders" xml:space="preserve">
+    <value>Reading client headers and definitions…</value>
+  </data>
+  <data name="Definitions_SaveOrUndoEditsBeforeCreatingA" xml:space="preserve">
+    <value>Save or undo edits before creating a migration copy.</value>
+  </data>
+  <data name="Definitions_ScanLayouts" xml:space="preserve">
+    <value>Scan layouts</value>
+  </data>
+  <data name="Definitions_SheetName" xml:space="preserve">
+    <value>Sheet name</value>
+  </data>
+  <data name="Definitions_TestValues" xml:space="preserve">
+    <value>Test values</value>
+  </data>
+  <data name="Definitions_Testing" xml:space="preserve">
+    <value>Testing {0}…</value>
+  </data>
+  <data name="Definitions_TestingValues" xml:space="preserve">
+    <value>Testing values…</value>
+  </data>
+  <data name="Definitions_UsingCheckoutFallback" xml:space="preserve">
+    <value>No matching definition release. Using checkout: {0}</value>
+  </data>
+  <data name="Definitions_ValuesErrors" xml:space="preserve">
+    <value>{0}   ·   {1:N0} values   ·   {2} errors
+</value>
+  </data>
+  <data name="Explorer_Alpha" xml:space="preserve">
+    <value>Alpha</value>
+  </data>
+  <data name="Explorer_ArchiveEntryDetails" xml:space="preserve">
+    <value>{0}    ·    DAT {1}    ·    0x{2:X}    ·    CRC {3:X8}</value>
+  </data>
+  <data name="Explorer_Layout" xml:space="preserve">
+    <value>Layout</value>
+  </data>
+  <data name="Explorer_SelectElement" xml:space="preserve">
+    <value>Select an element</value>
+  </data>
+  <data name="Explorer_LayoutTooLarge" xml:space="preserve">
+    <value>The selected layout is too large to export.</value>
+  </data>
+  <data name="Explorer_Atlas" xml:space="preserve">
+    <value>Atlas</value>
+  </data>
+  <data name="Explorer_Audio" xml:space="preserve">
+    <value>Audio</value>
+  </data>
+  <data name="Explorer_AudioOutputFailed" xml:space="preserve">
+    <value>Windows audio output failed ({0}). Check the playback device.</value>
+  </data>
+  <data name="Explorer_AuxiliaryFlags0x" xml:space="preserve">
+    <value>Auxiliary flags   0x{0:X8}</value>
+  </data>
+  <data name="Explorer_Blue" xml:space="preserve">
+    <value>Blue</value>
+  </data>
+  <data name="Explorer_ByteCount" xml:space="preserve">
+    <value>{0:N0} bytes</value>
+  </data>
+  <data name="Explorer_CannotReadSection" xml:space="preserve">
+    <value>Cannot read section: {0}</value>
+  </data>
+  <data name="Explorer_ClearSelection" xml:space="preserve">
+    <value>Clear selection</value>
+  </data>
+  <data name="Explorer_CollapseAll" xml:space="preserve">
+    <value>Collapse all</value>
+  </data>
+  <data name="Explorer_Columns" xml:space="preserve">
+    <value>Columns</value>
+  </data>
+  <data name="Explorer_CopyLua" xml:space="preserve">
+    <value>Copy Lua</value>
+  </data>
+  <data name="Explorer_CopyPath" xml:space="preserve">
+    <value>Copy path</value>
+  </data>
+  <data name="Explorer_Cursor" xml:space="preserve">
+    <value>Cursor</value>
+  </data>
+  <data name="Explorer_DDS" xml:space="preserve">
+    <value>DDS</value>
+  </data>
+  <data name="Explorer_DataBytesOffset" xml:space="preserve">
+    <value>Data   {0:N0} bytes     ·     Offset   {1:N0}</value>
+  </data>
+  <data name="Explorer_DecodedBytes" xml:space="preserve">
+    <value>
+Decoded   {0:N0} bytes</value>
+  </data>
+  <data name="Explorer_Decoding" xml:space="preserve">
+    <value>Decoding…</value>
+  </data>
+  <data name="Explorer_Details" xml:space="preserve">
+    <value>Details   ·   {0}</value>
+  </data>
+  <data name="Explorer_DoubleClickToEnlargeRightClickFor" xml:space="preserve">
+    <value>Double-click to enlarge   ·   Right-click for PNG or details</value>
+  </data>
+  <data name="Explorer_EXHVariantColumnsBytesPerRow" xml:space="preserve">
+    <value>EXH variant {0}   ·   {1} columns   ·   {2} bytes per row
+</value>
+  </data>
+  <data name="Explorer_Empty" xml:space="preserve">
+    <value>Empty</value>
+  </data>
+  <data name="Explorer_EnterAFullPathInTheSearch" xml:space="preserve">
+    <value>Enter a full path in the search field.</value>
+  </data>
+  <data name="Explorer_EnterTextOrHexadecimalBytes" xml:space="preserve">
+    <value>Enter text or hexadecimal bytes.</value>
+  </data>
+  <data name="Explorer_ExactTextOrHexBytesInMatching" xml:space="preserve">
+    <value>Exact text or hex bytes in matching files</value>
+  </data>
+  <data name="Explorer_ExpandFoldersOnDemandSelectAFolder" xml:space="preserve">
+    <value>Expand folders on demand. Select a folder to extract its contents. Switch off for multi-select.</value>
+  </data>
+  <data name="Explorer_ExportAudio" xml:space="preserve">
+    <value>Export audio</value>
+  </data>
+  <data name="Explorer_ExportOnly" xml:space="preserve">
+    <value>Export only</value>
+  </data>
+  <data name="Explorer_ExportPNG" xml:space="preserve">
+    <value>Export PNG…</value>
+  </data>
+  <data name="Explorer_ExportProposal" xml:space="preserve">
+    <value>Export proposal</value>
+  </data>
+  <data name="Explorer_ExportSliceAsPNG" xml:space="preserve">
+    <value>Export slice as PNG…</value>
+  </data>
+  <data name="Explorer_Extract" xml:space="preserve">
+    <value>Extract</value>
+  </data>
+  <data name="Explorer_ExtractSavesTheFilesInThisFolder" xml:space="preserve">
+    <value>{0}   ·   Extract saves the {1:N0} files in this folder.</value>
+  </data>
+  <data name="Explorer_ExtractToNewFolder" xml:space="preserve">
+    <value>Extract to new folder</value>
+  </data>
+  <data name="Explorer_ExtractedInto" xml:space="preserve">
+    <value>Extracted into {0}</value>
+  </data>
+  <data name="Explorer_ExtractingFiles" xml:space="preserve">
+    <value>Extracting {0} files…</value>
+  </data>
+  <data name="Explorer_FileIsOverThe256MiBExtraction" xml:space="preserve">
+    <value>File is over the 256 MiB extraction limit.</value>
+  </data>
+  <data name="Explorer_FileMetadata" xml:space="preserve">
+    <value>{0}
+
+DAT   {1}
+Offset   0x{2:X}
+File key   {3:X8}</value>
+  </data>
+  <data name="Explorer_Files" xml:space="preserve">
+    <value>{0:N0} / {1:N0} files</value>
+  </data>
+  <data name="Explorer_FilesNamed" xml:space="preserve">
+    <value>{0:N0} files   ·   {1:N0} named   ·   </value>
+  </data>
+  <data name="Explorer_Find" xml:space="preserve">
+    <value>Find</value>
+  </data>
+  <data name="Explorer_FolderHash" xml:space="preserve">
+    <value>
+Folder hash   {0:X8}</value>
+  </data>
+  <data name="Explorer_Grouping" xml:space="preserve">
+    <value>Group files</value>
+  </data>
+  <data name="Explorer_Ungrouped" xml:space="preserve">
+    <value>No grouping</value>
+  </data>
+  <data name="Explorer_ByFolder" xml:space="preserve">
+    <value>By folder</value>
+  </data>
+  <data name="Explorer_ByType" xml:space="preserve">
+    <value>By file type</value>
+  </data>
+  <data name="Explorer_Sort" xml:space="preserve">
+    <value>Sort files</value>
+  </data>
+  <data name="Explorer_Ascending" xml:space="preserve">
+    <value>Name A – Z</value>
+  </data>
+  <data name="Explorer_Descending" xml:space="preserve">
+    <value>Name Z – A</value>
+  </data>
+  <data name="Explorer_CheckingTypes" xml:space="preserve">
+    <value>Identifying file types…</value>
+  </data>
+  <data name="Explorer_NoExtension" xml:space="preserve">
+    <value>No extension</value>
+  </data>
+  <data name="Explorer_TypeProgress" xml:space="preserve">
+    <value>{0:N0} / {1:N0} · {2:N0} remaining</value>
+  </data>
+  <data name="Explorer_Folders" xml:space="preserve">
+    <value>Folders</value>
+  </data>
+  <data name="Explorer_Format" xml:space="preserve">
+    <value>
+Format   {0}</value>
+  </data>
+  <data name="Explorer_Hash" xml:space="preserve">
+    <value>Hash {0}</value>
+  </data>
+  <data name="Explorer_Hex" xml:space="preserve">
+    <value>Hex</value>
+  </data>
+  <data name="Explorer_HexOffset" xml:space="preserve">
+    <value>Hex offset</value>
+  </data>
+  <data name="Explorer_HexTab" xml:space="preserve">
+    <value>HEX</value>
+  </data>
+  <data name="Explorer_HitsSkipped" xml:space="preserve">
+    <value>{0:N0} hits   /   {1:N0} skipped</value>
+  </data>
+  <data name="Explorer_Image" xml:space="preserve">
+    <value>Image</value>
+  </data>
+  <data name="Explorer_InvalidArchivePath" xml:space="preserve">
+    <value>Invalid archive path</value>
+  </data>
+  <data name="Explorer_InvalidAudioOffset" xml:space="preserve">
+    <value>Invalid audio offset</value>
+  </data>
+  <data name="Explorer_InvalidItemCount" xml:space="preserve">
+    <value>Invalid item count</value>
+  </data>
+  <data name="Explorer_LargeSCDUseExtract" xml:space="preserve">
+    <value>Large SCD. Use Extract.</value>
+  </data>
+  <data name="Explorer_Layer" xml:space="preserve">
+    <value>Layer {0}</value>
+  </data>
+  <data name="Explorer_LookingUpPath" xml:space="preserve">
+    <value>Looking up path…</value>
+  </data>
+  <data name="Explorer_LoopSamples" xml:space="preserve">
+    <value>Loop   {0:N0} – {1:N0} samples</value>
+  </data>
+  <data name="Explorer_Lua" xml:space="preserve">
+    <value>Lua</value>
+  </data>
+  <data name="Explorer_LuaPreviewSummary" xml:space="preserve">
+    <value>Reconstructed Lua    ·    {0} functions    ·    {1} assembly fallbacks</value>
+  </data>
+  <data name="Explorer_LuaRecoveryFailed" xml:space="preserve">
+    <value>Lua recovery failed. See Structure for bytecode.
+{0}</value>
+  </data>
+  <data name="Explorer_LuaSavedSummary" xml:space="preserve">
+    <value>Saved reconstructed Lua with {0} assembly fallbacks   ·   {1}</value>
+  </data>
+  <data name="Explorer_Meta" xml:space="preserve">
+    <value>Meta</value>
+  </data>
+  <data name="Explorer_Mip" xml:space="preserve">
+    <value>Mip {0}</value>
+  </data>
+  <data name="Explorer_Model3D" xml:space="preserve">
+    <value>3D</value>
+  </data>
+  <data name="Explorer_OpenPath" xml:space="preserve">
+    <value>Open path</value>
+  </data>
+  <data name="Explorer_OutsideTexture" xml:space="preserve">
+    <value>   ·   {0} outside texture</value>
+  </data>
+  <data name="Explorer_PackDetails" xml:space="preserve">
+    <value>
+Pack   {0:x2}{1:x2}{2:x2}
+SqPack type   {3}
+Allocated   {4:N0} bytes
+Header   {5:N0} bytes</value>
+  </data>
+  <data name="Explorer_PathHash" xml:space="preserve">
+    <value>
+Path hash   {0:X8}</value>
+  </data>
+  <data name="Explorer_PathHashDetails" xml:space="preserve">
+    <value>{0}
+
+Folder    {1:X8}
+File      {2:X8}
+Full      {3:X8}</value>
+  </data>
+  <data name="Explorer_PathHashes" xml:space="preserve">
+    <value>Path hashes</value>
+  </data>
+  <data name="Explorer_PathLookupFailedUsingExplorerDB" xml:space="preserve">
+    <value>Path lookup failed, using Explorer DB: {0}</value>
+  </data>
+  <data name="Explorer_Preview" xml:space="preserve">
+    <value>
+
+Preview   {0}</value>
+  </data>
+  <data name="Explorer_PreviewTruncated" xml:space="preserve">
+    <value>… preview truncated</value>
+  </data>
+  <data name="Explorer_RGB" xml:space="preserve">
+    <value>RGB</value>
+  </data>
+  <data name="Explorer_RGBA" xml:space="preserve">
+    <value>RGBA</value>
+  </data>
+  <data name="Explorer_ReadingIndex" xml:space="preserve">
+    <value>Reading index…</value>
+  </data>
+  <data name="Explorer_ReadingLua" xml:space="preserve">
+    <value>Reading Lua…</value>
+  </data>
+  <data name="Explorer_Red" xml:space="preserve">
+    <value>Red</value>
+  </data>
+  <data name="Explorer_ResetFilters" xml:space="preserve">
+    <value>Reset filters</value>
+  </data>
+  <data name="Explorer_ResolvingNamesForFiles" xml:space="preserve">
+    <value>Resolving names for {0:N0} files…</value>
+  </data>
+  <data name="Explorer_SaveDecodedAudio" xml:space="preserve">
+    <value>Save decoded audio</value>
+  </data>
+  <data name="Explorer_SaveLua" xml:space="preserve">
+    <value>Save Lua</value>
+  </data>
+  <data name="Explorer_SaveOriginalPng" xml:space="preserve">
+    <value>Save original PNG</value>
+  </data>
+  <data name="Explorer_SavedAudioTracks" xml:space="preserve">
+    <value>Saved {0} audio tracks</value>
+  </data>
+  <data name="Explorer_SavedLocalProposalNoDataSent" xml:space="preserve">
+    <value>Saved local proposal ({0}). No data sent.</value>
+  </data>
+  <data name="Explorer_SavingMesh" xml:space="preserve">
+    <value>Saving mesh…</value>
+  </data>
+  <data name="Explorer_SavingPng" xml:space="preserve">
+    <value>Saving PNG…</value>
+  </data>
+  <data name="Explorer_ScannedMatchingFiles" xml:space="preserve">
+    <value>Scanned {0:N0} matching files…</value>
+  </data>
+  <data name="Explorer_ScanningFileContents" xml:space="preserve">
+    <value>Scanning file contents…</value>
+  </data>
+  <data name="Explorer_SearchFileContents" xml:space="preserve">
+    <value>Search file contents</value>
+  </data>
+  <data name="Explorer_SearchPathOrPasteAGamePath" xml:space="preserve">
+    <value>Search path or paste a game path</value>
+  </data>
+  <data name="Explorer_SearchToRefreshNames" xml:space="preserve">
+    <value>Search to refresh names</value>
+  </data>
+  <data name="Explorer_SelectAFile" xml:space="preserve">
+    <value>Select a file</value>
+  </data>
+  <data name="Explorer_SelectAFileAndEnterItsProposed" xml:space="preserve">
+    <value>Select a file and enter its proposed game path above.</value>
+  </data>
+  <data name="Explorer_SelectASignedFeedOrHashlistDb" xml:space="preserve">
+    <value>Select a signed feed or hashlist.db to resolve paths.</value>
+  </data>
+  <data name="Explorer_SelectATexture" xml:space="preserve">
+    <value>Select a texture.</value>
+  </data>
+  <data name="Explorer_SelectAll" xml:space="preserve">
+    <value>Select all</value>
+  </data>
+  <data name="Explorer_SelectAnEXHOrEXDFileWith" xml:space="preserve">
+    <value>Select an EXH or EXD file with a known name.</value>
+  </data>
+  <data name="Explorer_ShowingIndexHashes" xml:space="preserve">
+    <value>Showing index hashes. {0}</value>
+  </data>
+  <data name="Explorer_SingleTrack" xml:space="preserve">
+    <value>1 track</value>
+  </data>
+  <data name="Explorer_SkipsFilesOver48MiBAndUnreadable" xml:space="preserve">
+    <value>{0}   ·   Skips files over 48 MiB and unreadable entries.</value>
+  </data>
+  <data name="Explorer_SliceDetails" xml:space="preserve">
+    <value>{0} px    ·    ULD ({1}, {2}) {3} × {4}</value>
+  </data>
+  <data name="Explorer_Stop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="Explorer_Structure" xml:space="preserve">
+    <value>Structure</value>
+  </data>
+  <data name="Explorer_SupportedConversions" xml:space="preserve">
+    <value>Convert supports textures, models, Lua scripts and SCD audio.</value>
+  </data>
+  <data name="Explorer_Text" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="Explorer_Texture" xml:space="preserve">
+    <value>Texture   {0}   {1} × {2}</value>
+  </data>
+  <data name="Explorer_TextureDetails" xml:space="preserve">
+    <value>Texture #{0}   {1}   ({2}×)</value>
+  </data>
+  <data name="Explorer_Tools" xml:space="preserve">
+    <value>Tools</value>
+  </data>
+  <data name="Explorer_Track" xml:space="preserve">
+    <value>Track {0}   ·   {1}</value>
+  </data>
+  <data name="Explorer_TrackCount" xml:space="preserve">
+    <value>{0} tracks</value>
+  </data>
+  <data name="Explorer_TrackDetails" xml:space="preserve">
+    <value>Track {0}    ·    {1}    ·    {2:N0} Hz    ·    {3} ch</value>
+  </data>
+  <data name="Explorer_Tracks" xml:space="preserve">
+    <value>
+Tracks   {0}</value>
+  </data>
+  <data name="Explorer_UTF8" xml:space="preserve">
+    <value>UTF-8</value>
+  </data>
+  <data name="Explorer_UnknownFolders" xml:space="preserve">
+    <value>Unknown folders   ({0:N0})</value>
+  </data>
+  <data name="Explorer_UsePairsOfHexDigitsForExample" xml:space="preserve">
+    <value>Use pairs of hex digits, for example 45 58 48 46.</value>
+  </data>
+  <data name="Explorer_VerifyingPathAgainstTheArchive" xml:space="preserve">
+    <value>Verifying path against the archive…</value>
+  </data>
+  <data name="Explorer_WaitForThePackToLoad" xml:space="preserve">
+    <value>Wait for the pack to load.</value>
+  </data>
+  <data name="Explorer_WritingTexture" xml:space="preserve">
+    <value>Writing texture…</value>
+  </data>
+  <data name="Icons_AllIcons" xml:space="preserve">
+    <value>All icons</value>
+  </data>
+  <data name="Icons_AllSets" xml:space="preserve">
+    <value>All sets</value>
+  </data>
+  <data name="Icons_AllVersions" xml:space="preserve">
+    <value>All versions</value>
+  </data>
+  <data name="Icons_Copied" xml:space="preserve">
+    <value>Copied   {0}</value>
+  </data>
+  <data name="Icons_CopiedIconToClipboard" xml:space="preserve">
+    <value>Copied icon {0} to clipboard.</value>
+  </data>
+  <data name="Icons_CopyImage" xml:space="preserve">
+    <value>Copy image</value>
+  </data>
+  <data name="Icons_ExportAllIcons" xml:space="preserve">
+    <value>Export all icons</value>
+  </data>
+  <data name="Icons_ExportAllIconsHr1" xml:space="preserve">
+    <value>Export all icons (Hr1)</value>
+  </data>
+  <data name="Icons_ExportFiltered" xml:space="preserve">
+    <value>Export filtered</value>
+  </data>
+  <data name="Icons_ExportIconsIntoANewFolder" xml:space="preserve">
+    <value>Export icons into a new folder</value>
+  </data>
+  <data name="Icons_ExportPNG" xml:space="preserve">
+    <value>Export PNG</value>
+  </data>
+  <data name="Icons_ExportSelected" xml:space="preserve">
+    <value>Export selected</value>
+  </data>
+  <data name="Icons_ExportSelectedHR1PNGs" xml:space="preserve">
+    <value>Export selected HR1 PNGs</value>
+  </data>
+  <data name="Icons_ExportSelectedPNGsCurrent" xml:space="preserve">
+    <value>Export selected PNGs (current)</value>
+  </data>
+  <data name="Icons_ExportThisSet" xml:space="preserve">
+    <value>Export this set</value>
+  </data>
+  <data name="Icons_ExportThisSetHr1" xml:space="preserve">
+    <value>Export this set (Hr1)</value>
+  </data>
+  <data name="Icons_Exported" xml:space="preserve">
+    <value>Exported {0} / {1}</value>
+  </data>
+  <data name="Icons_ExportingTextures" xml:space="preserve">
+    <value>Exporting textures…</value>
+  </data>
+  <data name="Icons_HQ" xml:space="preserve">
+    <value>HQ</value>
+  </data>
+  <data name="Icons_HighResolution" xml:space="preserve">
+    <value>HR1</value>
+  </data>
+  <data name="Icons_Hr1" xml:space="preserve">
+    <value>Hr1</value>
+  </data>
+  <data name="Icons_ICONSETS" xml:space="preserve">
+    <value>ICON SETS</value>
+  </data>
+  <data name="Icons_IconLanguageUsesTheSharedTextureWhen" xml:space="preserve">
+    <value>Icon language · uses the shared texture when no translation exists</value>
+  </data>
+  <data name="Icons_IconNumber" xml:space="preserve">
+    <value>Icon  {0}</value>
+  </data>
+  <data name="Icons_IconSearchHint" xml:space="preserve">
+    <value>ID, range, comma-separated IDs or remark</value>
+  </data>
+  <data name="Icons_IconsTotalCtrlToToggleShiftFor" xml:space="preserve">
+    <value>{0:N0} icons    /    {1:N0} total    ·    Ctrl to toggle, Shift for range    ·    {2} selected</value>
+  </data>
+  <data name="Icons_IndexedIconsHR1AndHQFallBack" xml:space="preserve">
+    <value>Indexed {0:N0} icons. HR1 and HQ fall back to the standard texture when unavailable.</value>
+  </data>
+  <data name="Icons_IndexingUIIconFolders" xml:space="preserve">
+    <value>Indexing UI icon folders…</value>
+  </data>
+  <data name="Icons_LocalizedOnly" xml:space="preserve">
+    <value>Localized only</value>
+  </data>
+  <data name="Icons_NewIcons" xml:space="preserve">
+    <value>New icons</value>
+  </data>
+  <data name="Icons_NewSets" xml:space="preserve">
+    <value>New sets</value>
+  </data>
+  <data name="Icons_NextIcon" xml:space="preserve">
+    <value>Next icon</value>
+  </data>
+  <data name="Icons_NoMatchingIcons" xml:space="preserve">
+    <value>No matching icons.</value>
+  </data>
+  <data name="Icons_OnlyIDsWithATextureInThis" xml:space="preserve">
+    <value>Only IDs with a texture in this language folder</value>
+  </data>
+  <data name="Icons_PreviousIcon" xml:space="preserve">
+    <value>Previous icon</value>
+  </data>
+  <data name="Icons_SavedIconsFailures" xml:space="preserve">
+    <value>Saved {0} icons · {1} failures · {2}</value>
+  </data>
+  <data name="Icons_SelectAnIcon" xml:space="preserve">
+    <value>Select an icon</value>
+  </data>
+  <data name="Icons_SetIDOrRemark" xml:space="preserve">
+    <value>Set ID or remark</value>
+  </data>
+  <data name="Icons_SetRemark" xml:space="preserve">
+    <value>Set remark</value>
+  </data>
+  <data name="Icons_SetRemarkTitle" xml:space="preserve">
+    <value>Set remark · {0}</value>
+  </data>
+  <data name="Icons_ShowAllSets" xml:space="preserve">
+    <value>Show all sets</value>
+  </data>
+  <data name="Icons_ShowStarredSets" xml:space="preserve">
+    <value>Show starred sets</value>
+  </data>
+  <data name="Icons_StarSet" xml:space="preserve">
+    <value>Star set</value>
+  </data>
+  <data name="Icons_UnstarSet" xml:space="preserve">
+    <value>Unstar set</value>
+  </data>
+  <data name="Image_ClipboardUnavailable" xml:space="preserve">
+    <value>Clipboard unavailable.</value>
+  </data>
+  <data name="Image_Fit" xml:space="preserve">
+    <value>Fit</value>
+  </data>
+  <data name="Image_InvalidPixels" xml:space="preserve">
+    <value>Invalid pixels</value>
+  </data>
+  <data name="Maps_ApplyMask" xml:space="preserve">
+    <value>Apply mask</value>
+  </data>
+  <data name="Maps_FilterByExVersion" xml:space="preserve">
+    <value>Filter by ExVersion</value>
+  </data>
+  <data name="Maps_IDRegionOrPlace" xml:space="preserve">
+    <value>ID, region or place</value>
+  </data>
+  <data name="Maps_IndexingMaps" xml:space="preserve">
+    <value>Indexing maps…</value>
+  </data>
+  <data name="Maps_LoadingMap" xml:space="preserve">
+    <value>Loading map…</value>
+  </data>
+  <data name="Maps_MapExceedsPreviewBudget" xml:space="preserve">
+    <value>Map exceeds preview budget.</value>
+  </data>
+  <data name="Maps_MapTextureUnavailable" xml:space="preserve">
+    <value>Map texture unavailable.</value>
+  </data>
+  <data name="Maps_Terrain" xml:space="preserve">
+    <value>Terrain</value>
+  </data>
+  <data name="Paths_AllPathsConfirmedOnThisClient" xml:space="preserve">
+    <value>All paths confirmed on this client.</value>
+  </data>
+  <data name="Paths_Approved" xml:space="preserve">
+    <value>Approved · </value>
+  </data>
+  <data name="Paths_ApprovedBatchHint" xml:space="preserve">
+    <value>Approved locally. Turn on Show approved to view or contribute this batch.</value>
+  </data>
+  <data name="Paths_CheckingLanguageVariants" xml:space="preserve">
+    <value>Checking language variants against the active client...</value>
+  </data>
+  <data name="Paths_CheckingPathsAgainstClientIndexes" xml:space="preserve">
+    <value>Checking paths against client indexes…</value>
+  </data>
+  <data name="Paths_CheckingPreviousRelease" xml:space="preserve">
+    <value>Checking previous release…</value>
+  </data>
+  <data name="Paths_CheckingSignedFeed" xml:space="preserve">
+    <value>Checking signed feed…</value>
+  </data>
+  <data name="Paths_ChooseAProposal" xml:space="preserve">
+    <value>Choose a proposal.</value>
+  </data>
+  <data name="Paths_ChooseAScanBatchFirst" xml:space="preserve">
+    <value>Choose a scan batch first.</value>
+  </data>
+  <data name="Paths_ChooseAScanBatchToVerifyExport" xml:space="preserve">
+    <value>Choose a scan batch to verify, export or contribute. Local approvals stay on this device.</value>
+  </data>
+  <data name="Paths_ChooseTheTrustedPublicKeyFirst" xml:space="preserve">
+    <value>Choose the trusted public key first.</value>
+  </data>
+  <data name="Paths_DownloadingResLogger2Paths" xml:space="preserve">
+    <value>Downloading ResLogger2 paths…</value>
+  </data>
+  <data name="Paths_ExportToGit" xml:space="preserve">
+    <value>Export to Git</value>
+  </data>
+  <data name="Paths_FetchResLogger2" xml:space="preserve">
+    <value>Fetch ResLogger2</value>
+  </data>
+  <data name="Paths_Git" xml:space="preserve">
+    <value>Git · {0}</value>
+  </data>
+  <data name="Paths_GitPathsUpdated" xml:space="preserve">
+    <value>Git paths updated</value>
+  </data>
+  <data name="Paths_ImportTxtGz" xml:space="preserve">
+    <value>Import .txt / .gz</value>
+  </data>
+  <data name="Paths_InstallAPathBaselineFirst" xml:space="preserve">
+    <value>Install a path baseline first.</value>
+  </data>
+  <data name="Paths_InstallAReleaseBeforeScanning" xml:space="preserve">
+    <value>Install a release before scanning.</value>
+  </data>
+  <data name="Paths_InvalidProposalsFolder" xml:space="preserve">
+    <value>Invalid proposals folder.</value>
+  </data>
+  <data name="Paths_LOCALREVIEWOfBatches" xml:space="preserve">
+    <value>LOCAL REVIEW   /   {0:N0} of {1:N0} batches</value>
+  </data>
+  <data name="Paths_LanguageScanSummary" xml:space="preserve">
+    <value>Language scan: {0:N0} new paths approved locally, {1:N0} pending.</value>
+  </data>
+  <data name="Paths_LoadJSON" xml:space="preserve">
+    <value>Load JSON</value>
+  </data>
+  <data name="Paths_LoadedVerifyAgainstTheActiveGameBefore" xml:space="preserve">
+    <value>Loaded. Verify against the active game before approving.</value>
+  </data>
+  <data name="Paths_LocalMaintainersOnlyALocalFeedSeed" xml:space="preserve">
+    <value>Local maintainers only. A local feed, seed and approved folder are required.</value>
+  </data>
+  <data name="Paths_NoInstalledRelease" xml:space="preserve">
+    <value>No installed release</value>
+  </data>
+  <data name="Paths_NothingUploaded" xml:space="preserve">
+    <value>{0} Nothing uploaded.</value>
+  </data>
+  <data name="Paths_OpenAPathProposal" xml:space="preserve">
+    <value>Open a path proposal</value>
+  </data>
+  <data name="Paths_PathApprovalSummary" xml:space="preserve">
+    <value>{0:N0} new paths approved locally, {1:N0} pending. Nothing uploaded.</value>
+  </data>
+  <data name="Paths_Paths" xml:space="preserve">
+    <value>{0} paths   ·   {1}
+</value>
+  </data>
+  <data name="Paths_Pending" xml:space="preserve">
+    <value>Pending · </value>
+  </data>
+  <data name="Paths_ProposalExceeds1MiB" xml:space="preserve">
+    <value>Proposal exceeds 1 MiB</value>
+  </data>
+  <data name="Paths_PublishLocal" xml:space="preserve">
+    <value>Publish local…</value>
+  </data>
+  <data name="Paths_QueueLocally" xml:space="preserve">
+    <value>Queue locally</value>
+  </data>
+  <data name="Paths_QueueLocallyFirst" xml:space="preserve">
+    <value>Queue locally first.</value>
+  </data>
+  <data name="Paths_RejectedLocally" xml:space="preserve">
+    <value>Rejected locally.</value>
+  </data>
+  <data name="Paths_ReleaseInstalled" xml:space="preserve">
+    <value>Installed release {0}. Reopen Explorer to load the new names.</value>
+  </data>
+  <data name="Paths_ReleasePacksPaths" xml:space="preserve">
+    <value>Release {0}   ·   {1:N0} packs   ·   {2:N0} paths</value>
+  </data>
+  <data name="Paths_ResLoggerUnavailable" xml:space="preserve">
+    <value>ResLogger2 unavailable. Retry or import a local .gz / .txt list. {0}</value>
+  </data>
+  <data name="Paths_RestoredReleaseStartupUpdatesPaused" xml:space="preserve">
+    <value>Restored release {0}. Startup updates paused.</value>
+  </data>
+  <data name="Paths_ReviewExport" xml:space="preserve">
+    <value>Review {0} and open a PR. Nothing staged or sent.</value>
+  </data>
+  <data name="Paths_ReviewNote" xml:space="preserve">
+    <value>Review note (optional)</value>
+  </data>
+  <data name="Paths_ReviewObservedPaths" xml:space="preserve">
+    <value>Review observed paths</value>
+  </data>
+  <data name="Paths_SaveAGitHubRepositoryBeforeSubmitting" xml:space="preserve">
+    <value>Save a GitHub repository before submitting.</value>
+  </data>
+  <data name="Paths_ScanApprovalSummary" xml:space="preserve">
+    <value>{0:N0} paths approved locally, {1:N0} pending. Nothing uploaded.</value>
+  </data>
+  <data name="Paths_ScanBatchFilter" xml:space="preserve">
+    <value>Pack, source, client or batch ID</value>
+  </data>
+  <data name="Paths_ScanClientScope" xml:space="preserve">
+    <value>Scan tables, icons, UI layouts and resource references, including CUTB dialogue, AVFX effects and PAP animations. Check each path against the installed client.</value>
+  </data>
+  <data name="Paths_ScanClient" xml:space="preserve">
+    <value>Scan client</value>
+  </data>
+  <data name="Paths_ScanOtherLanguages" xml:space="preserve">
+    <value>Scan other languages</value>
+  </data>
+  <data name="Paths_ScanResults" xml:space="preserve">
+    <value>Approved locally   {0:N0}   ·   Pending   {1:N0}
+Scan results   {2}</value>
+  </data>
+  <data name="Paths_ScanningSheetsAndClientIndexes" xml:space="preserve">
+    <value>Scanning sheets and client indexes…</value>
+  </data>
+  <data name="Paths_SelectAGitCheckout" xml:space="preserve">
+    <value>Select a Git checkout.</value>
+  </data>
+  <data name="Paths_SelectAPathListTxtOrGz" xml:space="preserve">
+    <value>Select a path list (.txt or .gz)</value>
+  </data>
+  <data name="Paths_SelectAPreviousCheckoutInGitData" xml:space="preserve">
+    <value>Select a previous checkout in Git data.</value>
+  </data>
+  <data name="Paths_SelectSigningKey" xml:space="preserve">
+    <value>Publish local release {0} · select matching private PEM</value>
+  </data>
+  <data name="Paths_SelectYourPathsForkCheckout" xml:space="preserve">
+    <value>Select your Paths fork checkout</value>
+  </data>
+  <data name="Paths_SigningLocalRelease" xml:space="preserve">
+    <value>Signing local release {0}…</value>
+  </data>
+  <data name="Paths_SubmittingPRTo" xml:space="preserve">
+    <value>Submitting PR to {0}</value>
+  </data>
+  <data name="Paths_TheSigningKeyDoesNotMatchThe" xml:space="preserve">
+    <value>The signing key does not match the saved public key.</value>
+  </data>
+  <data name="Paths_Update" xml:space="preserve">
+    <value>Update</value>
+  </data>
+  <data name="Paths_VerifyThisProposalFirst" xml:space="preserve">
+    <value>Verify this proposal first.</value>
+  </data>
+  <data name="Paths_VerifyingHashesAndDataLocations" xml:space="preserve">
+    <value>Verifying hashes and data locations…</value>
+  </data>
+  <data name="Playback_AllTimelineEffects" xml:space="preserve">
+    <value>All timeline effects</value>
+  </data>
+  <data name="Playback_AudioFrame" xml:space="preserve">
+    <value>{0}f  {1}  #{2}</value>
+  </data>
+  <data name="Playback_Driver" xml:space="preserve">
+    <value>Driver</value>
+  </data>
+  <data name="Playback_EffectFrame" xml:space="preserve">
+    <value>{0:+0;-0;0}f   {1}</value>
+  </data>
+  <data name="Playback_Effects" xml:space="preserve">
+    <value>{0}/{1} effects · </value>
+  </data>
+  <data name="Playback_EmitterCurvesAndTextures" xml:space="preserve">
+    <value>Reading emitter curves and textures…</value>
+  </data>
+  <data name="Playback_EmptyPAPClipList" xml:space="preserve">
+    <value>Empty PAP clip list</value>
+  </data>
+  <data name="Playback_ExpectedPAPOrAVFX" xml:space="preserve">
+    <value>Expected PAP or AVFX</value>
+  </data>
+  <data name="Playback_FrameRate30" xml:space="preserve">
+    <value>30 fps</value>
+  </data>
+  <data name="Playback_FrameRate60" xml:space="preserve">
+    <value>60 fps</value>
+  </data>
+  <data name="Playback_Load" xml:space="preserve">
+    <value>Load</value>
+  </data>
+  <data name="Playback_LoadAModelInStudioFirst" xml:space="preserve">
+    <value>Load a model in Studio first.</value>
+  </data>
+  <data name="Playback_Loop" xml:space="preserve">
+    <value>Loop</value>
+  </data>
+  <data name="Playback_MDLGamePathsSeparatedBy" xml:space="preserve">
+    <value>MDL game paths separated by +</value>
+  </data>
+  <data name="Playback_Monster" xml:space="preserve">
+    <value>Monster · {0}</value>
+  </data>
+  <data name="Playback_MonsterNumber" xml:space="preserve">
+    <value>Monster {0}</value>
+  </data>
+  <data name="Playback_NoAnimationBoundToThisClip" xml:space="preserve">
+    <value>No animation bound to this clip.</value>
+  </data>
+  <data name="Playback_NoReadableEffects" xml:space="preserve">
+    <value>No readable effects</value>
+  </data>
+  <data name="Playback_NoRider" xml:space="preserve">
+    <value>No rider</value>
+  </data>
+  <data name="Playback_PlayFX" xml:space="preserve">
+    <value>Play FX</value>
+  </data>
+  <data name="Playback_PlaybackSeconds" xml:space="preserve">
+    <value>{0:0.00} / {1:0.00} s</value>
+  </data>
+  <data name="Playback_PointOnly" xml:space="preserve">
+    <value>Point only</value>
+  </data>
+  <data name="Playback_Preset" xml:space="preserve">
+    <value>Preset · {0}</value>
+  </data>
+  <data name="Playback_PresetModelCharaIDOrMonsterModel" xml:space="preserve">
+    <value>Preset, ModelChara ID or monster model</value>
+  </data>
+  <data name="Playback_Rider" xml:space="preserve">
+    <value>Rider · {0}</value>
+  </data>
+  <data name="Playback_SceneSpacePreviewHint" xml:space="preserve">
+    <value>Scene-space preview. Select the TMB timing rate.</value>
+  </data>
+  <data name="Playback_Seat" xml:space="preserve">
+    <value>Seat {0} · {1}</value>
+  </data>
+  <data name="Playback_SeatNumber" xml:space="preserve">
+    <value>Seat {0}</value>
+  </data>
+  <data name="Playback_SelectAnMDLOrSKLBInExplorer" xml:space="preserve">
+    <value>Select an MDL or SKLB in Explorer, then click Use selection.</value>
+  </data>
+  <data name="Playback_Self" xml:space="preserve">
+    <value>Self</value>
+  </data>
+  <data name="Playback_SkeletonPath" xml:space="preserve">
+    <value>Skeleton path</value>
+  </data>
+  <data name="Playback_SkeletonTracksAndMeshes" xml:space="preserve">
+    <value>Reading skeleton, tracks and meshes…</value>
+  </data>
+  <data name="Playback_Skipped" xml:space="preserve">
+    <value> · {0} skipped</value>
+  </data>
+  <data name="Playback_Target10Meters" xml:space="preserve">
+    <value>Target 10m</value>
+  </data>
+  <data name="Playback_Target2Meters" xml:space="preserve">
+    <value>Target 2m</value>
+  </data>
+  <data name="Playback_Target5Meters" xml:space="preserve">
+    <value>Target 5m</value>
+  </data>
+  <data name="Playback_TargetDistanceInFrontOfTheActor" xml:space="preserve">
+    <value>Target distance in front of the actor.</value>
+  </data>
+  <data name="Playback_TargetModel" xml:space="preserve">
+    <value>Target model</value>
+  </data>
+  <data name="Playback_TargetModelUnavailable" xml:space="preserve">
+    <value>Target model unavailable</value>
+  </data>
+  <data name="Playback_UnknownTarget" xml:space="preserve">
+    <value>Unknown target</value>
+  </data>
+  <data name="Playback_UseSelection" xml:space="preserve">
+    <value>Use selection</value>
+  </data>
+  <data name="Review_AllActiveClientLayoutsVerified" xml:space="preserve">
+    <value>All active client layouts verified</value>
+  </data>
+  <data name="Review_ApprovePR" xml:space="preserve">
+    <value>Approve PR</value>
+  </data>
+  <data name="Review_Approved" xml:space="preserve">
+    <value>Approved</value>
+  </data>
+  <data name="Review_ApprovedLocally" xml:space="preserve">
+    <value>Approved locally</value>
+  </data>
+  <data name="Review_Branch" xml:space="preserve">
+    <value>Branch</value>
+  </data>
+  <data name="Review_Branches" xml:space="preserve">
+    <value>Branches</value>
+  </data>
+  <data name="Review_BundledLocal" xml:space="preserve">
+    <value>bundled / local</value>
+  </data>
+  <data name="Review_CachedV" xml:space="preserve">
+    <value>cached v{0}</value>
+  </data>
+  <data name="Review_ChooseMatchingPrivateSigningPEM" xml:space="preserve">
+    <value>Choose matching private signing PEM</value>
+  </data>
+  <data name="Review_DifferenceLimitHint" xml:space="preserve">
+    <value>Showing first 400 differences. Export for full review.</value>
+  </data>
+  <data name="Review_Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="Review_EnterATitleOrReason" xml:space="preserve">
+    <value>Enter a title or reason</value>
+  </data>
+  <data name="Review_Files" xml:space="preserve">
+    <value>{0}   /   {1}   /   {2} files</value>
+  </data>
+  <data name="Review_FirstFourRowsUpTo512Columns" xml:space="preserve">
+    <value>First four rows, up to 512 columns. Reselect the file for JSON differences.</value>
+  </data>
+  <data name="Review_FormattingOnly" xml:space="preserve">
+    <value>Formatting only</value>
+  </data>
+  <data name="Review_GitHub" xml:space="preserve">
+    <value>GitHub  ·  {0}</value>
+  </data>
+  <data name="Review_GitHubReview" xml:space="preserve">
+    <value>GitHub review</value>
+  </data>
+  <data name="Review_History" xml:space="preserve">
+    <value>History</value>
+  </data>
+  <data name="Review_Import" xml:space="preserve">
+    <value>Import</value>
+  </data>
+  <data name="Review_ImportDefinitionSubmission" xml:space="preserve">
+    <value>Import definition submission</value>
+  </data>
+  <data name="Review_InstallLatest" xml:space="preserve">
+    <value>Install latest</value>
+  </data>
+  <data name="Review_LoadPR" xml:space="preserve">
+    <value>Load PR</value>
+  </data>
+  <data name="Review_LoadTheGitHubPRFirst" xml:space="preserve">
+    <value>Load the GitHub PR first</value>
+  </data>
+  <data name="Review_Missing" xml:space="preserve">
+    <value>(missing)</value>
+  </data>
+  <data name="Review_NoReviewsYet" xml:space="preserve">
+    <value>No reviews yet</value>
+  </data>
+  <data name="Review_OpenCreate" xml:space="preserve">
+    <value>Open / create</value>
+  </data>
+  <data name="Review_PENDINGREVIEWS" xml:space="preserve">
+    <value>PENDING REVIEWS</value>
+  </data>
+  <data name="Review_PR" xml:space="preserve">
+    <value>PR #</value>
+  </data>
+  <data name="Review_Paths" xml:space="preserve">
+    <value>Paths</value>
+  </data>
+  <data name="Review_PendingActive" xml:space="preserve">
+    <value>{0} pending    /    {1}    /    active: {2}</value>
+  </data>
+  <data name="Review_PreparingTheDefinitionReviewWorkspace" xml:space="preserve">
+    <value>Preparing the definition review workspace…</value>
+  </data>
+  <data name="Review_Proposed" xml:space="preserve">
+    <value>Proposed</value>
+  </data>
+  <data name="Review_PublishLocally" xml:space="preserve">
+    <value>Publish locally</value>
+  </data>
+  <data name="Review_PublishedVAtUseInstallLatestTo" xml:space="preserve">
+    <value>Published v{0} at {1}. Use Install latest to activate.</value>
+  </data>
+  <data name="Review_RejectedLocally" xml:space="preserve">
+    <value>Rejected locally</value>
+  </data>
+  <data name="Review_Releases" xml:space="preserve">
+    <value>Releases</value>
+  </data>
+  <data name="Review_RequestChanges" xml:space="preserve">
+    <value>Request changes</value>
+  </data>
+  <data name="Review_ReviewHistory" xml:space="preserve">
+    <value>Review history / {0}</value>
+  </data>
+  <data name="Review_Samples" xml:space="preserve">
+    <value>Samples</value>
+  </data>
+  <data name="Review_SelectAPendingSubmission" xml:space="preserve">
+    <value>Select a pending submission</value>
+  </data>
+  <data name="Review_SelectASheetDefinition" xml:space="preserve">
+    <value>Select a sheet definition</value>
+  </data>
+  <data name="Review_SendPRReview" xml:space="preserve">
+    <value>Send PR review</value>
+  </data>
+  <data name="Review_SubmissionTitleOrReviewReason" xml:space="preserve">
+    <value>Submission title or review reason</value>
+  </data>
+  <data name="Review_SubmitLocally" xml:space="preserve">
+    <value>Submit locally</value>
+  </data>
+  <data name="Review_Sync" xml:space="preserve">
+    <value>Sync</value>
+  </data>
+  <data name="Review_SyncComplete" xml:space="preserve">
+    <value>Synced with approved versions. Local edits retained.</value>
+  </data>
+  <data name="Review_TooLarge" xml:space="preserve">
+    <value>Too large</value>
+  </data>
+  <data name="Review_UseBundled" xml:space="preserve">
+    <value>Use bundled</value>
+  </data>
+  <data name="Review_ValidatingAndReadingSamples" xml:space="preserve">
+    <value>Validating and reading samples</value>
+  </data>
+  <data name="Shell_AddAndConnect" xml:space="preserve">
+    <value>Add and connect</value>
+  </data>
+  <data name="Shell_AddInWorkspace" xml:space="preserve">
+    <value>Add in Workspace</value>
+  </data>
+  <data name="Shell_ApplicationLog" xml:space="preserve">
+    <value>Application log   /   {0}</value>
+  </data>
+  <data name="Shell_ApplySettings" xml:space="preserve">
+    <value>Apply settings</value>
+  </data>
+  <data name="Shell_BackAltLeft" xml:space="preserve">
+    <value>Back (Alt+Left)</value>
+  </data>
+  <data name="Shell_BuildTimestamp" xml:space="preserve">
+    <value>Built 20{0}-{1}-{2} {3}:{4}</value>
+  </data>
+  <data name="Shell_CancelTask" xml:space="preserve">
+    <value>Cancel task</value>
+  </data>
+  <data name="Shell_ChooseAGameDirectory" xml:space="preserve">
+    <value>Choose a game directory.</value>
+  </data>
+  <data name="Shell_ChooseGameDirectory" xml:space="preserve">
+    <value>Choose game directory</value>
+  </data>
+  <data name="Shell_ClearVersionFilter" xml:space="preserve">
+    <value>Clear version filter</value>
+  </data>
+  <data name="Shell_ClientSummary" xml:space="preserve">
+    <value>{0}   ·   {1}   ·   {2} warnings</value>
+  </data>
+  <data name="Shell_CollapseSidebar" xml:space="preserve">
+    <value>Collapse sidebar</value>
+  </data>
+  <data name="Shell_Connected" xml:space="preserve">
+    <value>Connected</value>
+  </data>
+  <data name="Shell_DEFINITIONSDIRECTORYFORTHISCLIENT" xml:space="preserve">
+    <value>DEFINITIONS DIRECTORY FOR THIS CLIENT</value>
+  </data>
+  <data name="Shell_Data" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="Shell_DefinitionDiagnostics" xml:space="preserve">
+    <value>Definition diagnostics</value>
+  </data>
+  <data name="Shell_EXDOnly" xml:space="preserve">
+    <value>EXD only</value>
+  </data>
+  <data name="Shell_EmptyUsesConfiguredGitReleaseOrBundled" xml:space="preserve">
+    <value>Empty uses configured Git, release or bundled definitions</value>
+  </data>
+  <data name="Shell_ExpandSidebar" xml:space="preserve">
+    <value>Expand sidebar</value>
+  </data>
+  <data name="Shell_Explorer" xml:space="preserve">
+    <value>Explorer</value>
+  </data>
+  <data name="Shell_FollowWindowsTheme" xml:space="preserve">
+    <value>Follow Windows theme</value>
+  </data>
+  <data name="Shell_ForwardAltRight" xml:space="preserve">
+    <value>Forward (Alt+Right)</value>
+  </data>
+  <data name="Shell_GAMECLIENT" xml:space="preserve">
+    <value>GAME CLIENT</value>
+  </data>
+  <data name="Shell_GAMECLIENTS" xml:space="preserve">
+    <value>GAME CLIENTS</value>
+  </data>
+  <data name="Shell_GameClientsTab" xml:space="preserve">
+    <value>Game clients</value>
+  </data>
+  <data name="Shell_GameFolderGameOrSqpack" xml:space="preserve">
+    <value>Game folder, game or sqpack</value>
+  </data>
+  <data name="Shell_GitHubPRs" xml:space="preserve">
+    <value>GitHub PRs</value>
+  </data>
+  <data name="Shell_Godbert" xml:space="preserve">
+    <value>Godbert</value>
+  </data>
+  <data name="Shell_GodbertSaintCoinachV2" xml:space="preserve">
+    <value>Godbert   /   SaintCoinach V2</value>
+  </data>
+  <data name="Shell_LANGUAGE" xml:space="preserve">
+    <value>LANGUAGE</value>
+  </data>
+  <data name="Shell_NewWindow" xml:space="preserve">
+    <value>New window</value>
+  </data>
+  <data name="Shell_NoClientConnected" xml:space="preserve">
+    <value>No client connected</value>
+  </data>
+  <data name="Shell_NoErrorsRecorded" xml:space="preserve">
+    <value>No errors recorded.</value>
+  </data>
+  <data name="Shell_OPTIONALHASHDATABASE" xml:space="preserve">
+    <value>OPTIONAL HASH DATABASE</value>
+  </data>
+  <data name="Shell_OptionalLegacyHashlistDb" xml:space="preserve">
+    <value>Optional legacy hashlist.db</value>
+  </data>
+  <data name="Shell_PartialClient" xml:space="preserve">
+    <value>Partial client</value>
+  </data>
+  <data name="Shell_PathUpdateFailedUsingLocalCache" xml:space="preserve">
+    <value>Path update failed. Using local cache. {0}</value>
+  </data>
+  <data name="Shell_PreparingBundledPathCatalog" xml:space="preserve">
+    <value>Preparing bundled path catalog</value>
+  </data>
+  <data name="Shell_ReadingClientAndDefinitions" xml:space="preserve">
+    <value>Reading client and definitions…</value>
+  </data>
+  <data name="Shell_RefreshLog" xml:space="preserve">
+    <value>Refresh log</value>
+  </data>
+  <data name="Shell_RemovedFromWorkspaceNoFilesWereDeleted" xml:space="preserve">
+    <value>Removed from Workspace. No files were deleted.</value>
+  </data>
+  <data name="Shell_ReviewCenter" xml:space="preserve">
+    <value>Review Center</value>
+  </data>
+  <data name="Shell_Sources" xml:space="preserve">
+    <value>Sources</value>
+  </data>
+  <data name="Shell_Studio" xml:space="preserve">
+    <value>3D studio</value>
+  </data>
+  <data name="Shell_Switch" xml:space="preserve">
+    <value>Switch</value>
+  </data>
+  <data name="Shell_SwitchToDarkTheme" xml:space="preserve">
+    <value>Switch to dark theme</value>
+  </data>
+  <data name="Shell_SwitchToLightTheme" xml:space="preserve">
+    <value>Switch to light theme</value>
+  </data>
+  <data name="Shell_ThisClientContainsOnlyEXDFiles" xml:space="preserve">
+    <value>This client contains only EXD files.</value>
+  </data>
+  <data name="Shell_ThisClientHasOnlyEXDFilesChoose" xml:space="preserve">
+    <value>This client has only EXD files. Choose a full client for images and models.</value>
+  </data>
+  <data name="Shell_UseDefaultTheme" xml:space="preserve">
+    <value>Use default theme</value>
+  </data>
+  <data name="Shell_VersionHistory" xml:space="preserve">
+    <value>Version history</value>
+  </data>
+  <data name="Shell_Workspace" xml:space="preserve">
+    <value>Workspace</value>
+  </data>
+  <data name="Studio_AVFXFiles" xml:space="preserve">
+    <value>AVFX files</value>
+  </data>
+  <data name="Studio_All" xml:space="preserve">
+    <value> · All</value>
+  </data>
+  <data name="Studio_AllActions" xml:space="preserve">
+    <value>All actions</value>
+  </data>
+  <data name="Studio_AllEquipment" xml:space="preserve">
+    <value>All equipment</value>
+  </data>
+  <data name="Studio_AllFurniture" xml:space="preserve">
+    <value>All furniture</value>
+  </data>
+  <data name="Studio_AllKinds" xml:space="preserve">
+    <value>All kinds</value>
+  </data>
+  <data name="Studio_AllLayers" xml:space="preserve">
+    <value>All layers</value>
+  </data>
+  <data name="Studio_AllMonsters" xml:space="preserve">
+    <value>All monsters</value>
+  </data>
+  <data name="Studio_AllProjects" xml:space="preserve">
+    <value>All projects</value>
+  </data>
+  <data name="Studio_AnimationCount" xml:space="preserve">
+    <value>Animations · {0:N0}   /   {1}{2:D4}</value>
+  </data>
+  <data name="Studio_AnimationExceedsPreviewLimit" xml:space="preserve">
+    <value>Animation exceeds preview limit</value>
+  </data>
+  <data name="Studio_AnimationIndexProgress" xml:space="preserve">
+    <value>Indexing animations · {0}%</value>
+  </data>
+  <data name="Studio_Animations" xml:space="preserve">
+    <value>Animations</value>
+  </data>
+  <data name="Studio_Attack" xml:space="preserve">
+    <value>Attack</value>
+  </data>
+  <data name="Studio_AvailableEntries" xml:space="preserve">
+    <value>{0:N0} available entries</value>
+  </data>
+  <data name="Studio_Back" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="Studio_BackToModel" xml:space="preserve">
+    <value>Back to model</value>
+  </data>
+  <data name="Studio_BackToStudio" xml:space="preserve">
+    <value>Back to Studio</value>
+  </data>
+  <data name="Studio_BackgroundColor" xml:space="preserve">
+    <value>Background color</value>
+  </data>
+  <data name="Studio_Base" xml:space="preserve">
+    <value>Base</value>
+  </data>
+  <data name="Studio_BaseLayers" xml:space="preserve">
+    <value>Base layers</value>
+  </data>
+  <data name="Studio_Black" xml:space="preserve">
+    <value>Black</value>
+  </data>
+  <data name="Studio_Body" xml:space="preserve">
+    <value>Body</value>
+  </data>
+  <data name="Studio_Character" xml:space="preserve">
+    <value>Character</value>
+  </data>
+  <data name="Studio_Charcoal" xml:space="preserve">
+    <value>Charcoal</value>
+  </data>
+  <data name="Studio_Composite" xml:space="preserve">
+    <value> · Composite</value>
+  </data>
+  <data name="Studio_CompositeMode" xml:space="preserve">
+    <value>Composite</value>
+  </data>
+  <data name="Studio_CutsceneIsMissingFromThisClient" xml:space="preserve">
+    <value>Cutscene is missing from this client: {0}</value>
+  </data>
+  <data name="Studio_DefaultActor" xml:space="preserve">
+    <value>Default actor</value>
+  </data>
+  <data name="Studio_DefaultActorName" xml:space="preserve">
+    <value>Default actor · {0}</value>
+  </data>
+  <data name="Studio_DemiHumanPrefix" xml:space="preserve">
+    <value>Demi-human d</value>
+  </data>
+  <data name="Studio_DemiHumans" xml:space="preserve">
+    <value>Demi-humans</value>
+  </data>
+  <data name="Studio_DragToOrbitClickAFaceFor" xml:space="preserve">
+    <value>Drag to orbit, click a face for an axis view, double-click to reset</value>
+  </data>
+  <data name="Studio_ENPCLayers" xml:space="preserve">
+    <value>ENPC layers</value>
+  </data>
+  <data name="Studio_EditGamePath" xml:space="preserve">
+    <value>Edit game path</value>
+  </data>
+  <data name="Studio_Equipment" xml:space="preserve">
+    <value>Equipment</value>
+  </data>
+  <data name="Studio_ExpectedAModelOrSceneFor" xml:space="preserve">
+    <value>Expected a model or scene for {0}.</value>
+  </data>
+  <data name="Studio_FX" xml:space="preserve">
+    <value>  · FX</value>
+  </data>
+  <data name="Studio_Feet" xml:space="preserve">
+    <value>Feet</value>
+  </data>
+  <data name="Studio_Festivals" xml:space="preserve">
+    <value>{0} festivals</value>
+  </data>
+  <data name="Studio_FilterLayers" xml:space="preserve">
+    <value>Filter layers</value>
+  </data>
+  <data name="Studio_FindAnimation" xml:space="preserve">
+    <value>Find animation</value>
+  </data>
+  <data name="Studio_Furniture" xml:space="preserve">
+    <value>Furniture</value>
+  </data>
+  <data name="Studio_GamePath" xml:space="preserve">
+    <value>Game path…</value>
+  </data>
+  <data name="Studio_GamePathMDLPAPAVFXTMB" xml:space="preserve">
+    <value>Game path · MDL / PAP / AVFX / TMB</value>
+  </data>
+  <data name="Studio_Grey" xml:space="preserve">
+    <value>Grey</value>
+  </data>
+  <data name="Studio_GridOff" xml:space="preserve">
+    <value>Grid off</value>
+  </data>
+  <data name="Studio_GroundY0" xml:space="preserve">
+    <value>Ground (Y=0)</value>
+  </data>
+  <data name="Studio_Hands" xml:space="preserve">
+    <value>Hands</value>
+  </data>
+  <data name="Studio_Head" xml:space="preserve">
+    <value>Head</value>
+  </data>
+  <data name="Studio_HighModelsNearbyOnly" xml:space="preserve">
+    <value>High models nearby only</value>
+  </data>
+  <data name="Studio_IDModelOrName" xml:space="preserve">
+    <value>ID, model or name</value>
+  </data>
+  <data name="Studio_IDNameOrModel" xml:space="preserve">
+    <value>ID, name or model</value>
+  </data>
+  <data name="Studio_IDOrName" xml:space="preserve">
+    <value>ID or name</value>
+  </data>
+  <data name="Studio_IdleReaction" xml:space="preserve">
+    <value>Idle reaction</value>
+  </data>
+  <data name="Studio_IndexingAnimations" xml:space="preserve">
+    <value>Indexing animations…</value>
+  </data>
+  <data name="Studio_IndexingModels" xml:space="preserve">
+    <value>Indexing models…</value>
+  </data>
+  <data name="Studio_Ivory" xml:space="preserve">
+    <value>Ivory</value>
+  </data>
+  <data name="Studio_Layers" xml:space="preserve">
+    <value>Layers</value>
+  </data>
+  <data name="Studio_Legs" xml:space="preserve">
+    <value>Legs</value>
+  </data>
+  <data name="Studio_LightsGoldEffectsPinkNPCsGreenEvent" xml:space="preserve">
+    <value>Lights (gold), effects (pink), NPCs (green), event objects (cyan)</value>
+  </data>
+  <data name="Studio_LoadedSkipped" xml:space="preserve">
+    <value>{0} models / {1} markers</value>
+  </data>
+  <data name="Studio_LookingUpModelFolders" xml:space="preserve">
+    <value>Looking up model folders</value>
+  </data>
+  <data name="Studio_MDLFilesFound" xml:space="preserve">
+    <value>{0} MDL files found</value>
+  </data>
+  <data name="Studio_MainHand" xml:space="preserve">
+    <value>Main hand</value>
+  </data>
+  <data name="Studio_Markers" xml:space="preserve">
+    <value>Markers</value>
+  </data>
+  <data name="Studio_MatchingActions" xml:space="preserve">
+    <value>Matching actions…</value>
+  </data>
+  <data name="Studio_MeshSummary" xml:space="preserve">
+    <value>{0}   {1} meshes   {2}</value>
+  </data>
+  <data name="Studio_Midnight" xml:space="preserve">
+    <value>Midnight</value>
+  </data>
+  <data name="Studio_MissingClip" xml:space="preserve">
+    <value>No matching PAP or AVFX for {0}. Check the model, path catalog and game version.</value>
+  </data>
+  <data name="Studio_MissingDemiHumanModel" xml:space="preserve">
+    <value>Missing demi-human model</value>
+  </data>
+  <data name="Studio_MissingMonsterModel" xml:space="preserve">
+    <value>Missing monster model: {0}</value>
+  </data>
+  <data name="Studio_ModelPathHint" xml:space="preserve">
+    <value>Game path · chara/… .mdl</value>
+  </data>
+  <data name="Studio_ModelsWithoutAnItem" xml:space="preserve">
+    <value>Models without an Item</value>
+  </data>
+  <data name="Studio_Monster" xml:space="preserve">
+    <value>Monster</value>
+  </data>
+  <data name="Studio_MonsterPrefix" xml:space="preserve">
+    <value>Monster m</value>
+  </data>
+  <data name="Studio_Monsters" xml:space="preserve">
+    <value>Monsters</value>
+  </data>
+  <data name="Studio_Mount" xml:space="preserve">
+    <value>Mount</value>
+  </data>
+  <data name="Studio_MountsAllSeats" xml:space="preserve">
+    <value>Mounts · all seats</value>
+  </data>
+  <data name="Studio_MountsMissingPose" xml:space="preserve">
+    <value>Mounts · missing pose</value>
+  </data>
+  <data name="Studio_MountsMultiSeat" xml:space="preserve">
+    <value>Mounts · multi-seat</value>
+  </data>
+  <data name="Studio_MountsWithRiderPose" xml:space="preserve">
+    <value>Mounts · with rider pose</value>
+  </data>
+  <data name="Studio_NewEntries" xml:space="preserve">
+    <value>{0:N0} new · {1}</value>
+  </data>
+  <data name="Studio_NewOnly" xml:space="preserve">
+    <value>New only</value>
+  </data>
+  <data name="Studio_NoGeometryForCheckTheSelectedBody" xml:space="preserve">
+    <value>No geometry for {0}. Check the selected body, slot or file.</value>
+  </data>
+  <data name="Studio_NoInstalledModelFor" xml:space="preserve">
+    <value>No installed model for {0:D4}</value>
+  </data>
+  <data name="Studio_NoTerritoryPaths" xml:space="preserve">
+    <value>No readable TerritoryType.Bg paths or installed level scenes.</value>
+  </data>
+  <data name="Studio_OffHand" xml:space="preserve">
+    <value>Off hand</value>
+  </data>
+  <data name="Studio_OffKeepsTheHighestAvailableModelLOD" xml:space="preserve">
+    <value>Off keeps the highest available model LOD at all distances. Textures stream separately.</value>
+  </data>
+  <data name="Studio_OpenActor" xml:space="preserve">
+    <value>Open {0}{1:D4}</value>
+  </data>
+  <data name="Studio_OpenCasterModel" xml:space="preserve">
+    <value>Open caster model</value>
+  </data>
+  <data name="Studio_Other" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="Studio_OtherMonsters" xml:space="preserve">
+    <value>Other monsters</value>
+  </data>
+  <data name="Studio_PAPFiles" xml:space="preserve">
+    <value>PAP files</value>
+  </data>
+  <data name="Studio_PetsMinions" xml:space="preserve">
+    <value>Pets / minions</value>
+  </data>
+  <data name="Studio_Player" xml:space="preserve">
+    <value>Player</value>
+  </data>
+  <data name="Studio_Points" xml:space="preserve">
+    <value>Points</value>
+  </data>
+  <data name="Studio_ResidentLayersHint" xml:space="preserve">
+    <value>Select ENPC layers. The four nearest visible residents within 30 units load in 3D. Diamonds mark the others.</value>
+  </data>
+  <data name="Studio_ResolvingTimelinesAndClipsFor" xml:space="preserve">
+    <value>Resolving timelines and clips for {0}</value>
+  </data>
+  <data name="Studio_Resources" xml:space="preserve">
+    <value>{0} resources   ·   {1}</value>
+  </data>
+  <data name="Studio_RotateLeft90Degrees" xml:space="preserve">
+    <value>Rotate left 90 degrees</value>
+  </data>
+  <data name="Studio_RotateRight90Degrees" xml:space="preserve">
+    <value>Rotate right 90 degrees</value>
+  </data>
+  <data name="Studio_ScanModelIDInGameFiles" xml:space="preserve">
+    <value>Scan model ID in game files</value>
+  </data>
+  <data name="Studio_SceneLayers" xml:space="preserve">
+    <value>Scene layers</value>
+  </data>
+  <data name="Studio_SpecialIdle" xml:space="preserve">
+    <value>Special idle</value>
+  </data>
+  <data name="Studio_SubjectUnavailable" xml:space="preserve">
+    <value>Subject not available with the current definitions or path catalog.</value>
+  </data>
+  <data name="Studio_Talk" xml:space="preserve">
+    <value>Talk</value>
+  </data>
+  <data name="Studio_Territories" xml:space="preserve">
+    <value>Territories</value>
+  </data>
+  <data name="Studio_Try" xml:space="preserve">
+    <value>Try</value>
+  </data>
+  <data name="Studio_TryOnHint" xml:space="preserve">
+    <value>Preview on the selected character without changing the preset</value>
+  </data>
+  <data name="Studio_UpdatingPlayerCharacter" xml:space="preserve">
+    <value>Updating player character</value>
+  </data>
+  <data name="Studio_UsingInferredColumns" xml:space="preserve">
+    <value> · Using inferred columns</value>
+  </data>
+  <data name="Studio_White" xml:space="preserve">
+    <value>White</value>
+  </data>
+  <data name="Studio_WorldGridPlane" xml:space="preserve">
+    <value>World grid plane</value>
+  </data>
+  <data name="Studio_Z0" xml:space="preserve">
+    <value>Z=0</value>
+  </data>
+  <data name="Versions_AllGroups" xml:space="preserve">
+    <value>All groups</value>
+  </data>
+  <data name="Versions_AllInTarget" xml:space="preserve">
+    <value>All in target</value>
+  </data>
+  <data name="Versions_Baseline" xml:space="preserve">
+    <value>Baseline</value>
+  </data>
+  <data name="Versions_BaselineHint" xml:space="preserve">
+    <value>Scan a baseline in Versions before updating</value>
+  </data>
+  <data name="Versions_BaselineOnly" xml:space="preserve">
+    <value>Baseline only (−)</value>
+  </data>
+  <data name="Versions_CategoryAbsentFromThisScan" xml:space="preserve">
+    <value>Category absent from this scan.</value>
+  </data>
+  <data name="Versions_Checking" xml:space="preserve">
+    <value>Checking {0}</value>
+  </data>
+  <data name="Versions_ChooseALocalScan" xml:space="preserve">
+    <value>Choose a local scan.</value>
+  </data>
+  <data name="Versions_ClientChanged" xml:space="preserve">
+    <value>Client changed during capture. Scan again after patching.</value>
+  </data>
+  <data name="Versions_ComparingSnapshots" xml:space="preserve">
+    <value>Comparing snapshots…</value>
+  </data>
+  <data name="Versions_ComparisonHint" xml:space="preserve">
+    <value>Membership difference between the two selected builds. The first scan is a baseline.</value>
+  </data>
+  <data name="Versions_ComparisonIncomplete" xml:space="preserve">
+    <value>Comparison incomplete: {0}</value>
+  </data>
+  <data name="Versions_ComparisonSummary" xml:space="preserve">
+    <value>{0} · {1} · counts follow the comparison before text search. Double-click a result to open it.</value>
+  </data>
+  <data name="Versions_CountingDifferences" xml:space="preserve">
+    <value>Counting differences…</value>
+  </data>
+  <data name="Versions_CurrentBuildHasNoSnapshotYetScan" xml:space="preserve">
+    <value>Current build has no snapshot yet. Scan current client to compare it.  </value>
+  </data>
+  <data name="Versions_EXD" xml:space="preserve">
+    <value> · EXD</value>
+  </data>
+  <data name="Versions_EnterAVersionLabel" xml:space="preserve">
+    <value>Enter a version label.</value>
+  </data>
+  <data name="Versions_EnterTheBuildOrPatchName" xml:space="preserve">
+    <value>Enter the build or patch name.</value>
+  </data>
+  <data name="Versions_EntriesPresenceInOneSnapshotDoesNot" xml:space="preserve">
+    <value>{0:N0} entries · Presence in one snapshot does not establish a release date.</value>
+  </data>
+  <data name="Versions_ExactID" xml:space="preserve">
+    <value>Exact ID</value>
+  </data>
+  <data name="Versions_ExactIdHint" xml:space="preserve">
+    <value>Match the entire ID. Studio examples: Action:9, ModelChara:4819.</value>
+  </data>
+  <data name="Versions_ExportCSV" xml:space="preserve">
+    <value>Export CSV</value>
+  </data>
+  <data name="Versions_ExportingAllMatches" xml:space="preserve">
+    <value>Exporting all matches…</value>
+  </data>
+  <data name="Versions_Fallback" xml:space="preserve">
+    <value>Fallback: {0}</value>
+  </data>
+  <data name="Versions_Files" xml:space="preserve">
+    <value>Files</value>
+  </data>
+  <data name="Versions_FilterCategories" xml:space="preserve">
+    <value>Filter categories</value>
+  </data>
+  <data name="Versions_FilterPage" xml:space="preserve">
+    <value>Filter page</value>
+  </data>
+  <data name="Versions_FirstObserved" xml:space="preserve">
+    <value>First observed  {0}</value>
+  </data>
+  <data name="Versions_GitInventoryDatesAreObservations" xml:space="preserve">
+    <value>  ·  Git inventory. Dates are observations.</value>
+  </data>
+  <data name="Versions_GroupsNotices" xml:space="preserve">
+    <value>{0} groups · {1} notices</value>
+  </data>
+  <data name="Versions_IDNameOrPath" xml:space="preserve">
+    <value>ID, name or path</value>
+  </data>
+  <data name="Versions_IconSets" xml:space="preserve">
+    <value>Icon sets</value>
+  </data>
+  <data name="Versions_IconsUnavailable" xml:space="preserve">
+    <value>Icons unavailable</value>
+  </data>
+  <data name="Versions_IncompleteDataHint" xml:space="preserve">
+    <value>
+Partial comparison. Missing entries may reflect incomplete data.</value>
+  </data>
+  <data name="Versions_IncompleteOnContributorClient" xml:space="preserve">
+    <value>Incomplete on contributor client</value>
+  </data>
+  <data name="Versions_IndexingIconsAndSets" xml:space="preserve">
+    <value>Indexing icons and sets…</value>
+  </data>
+  <data name="Versions_InvalidExhLayout" xml:space="preserve">
+    <value>Invalid EXH layout</value>
+  </data>
+  <data name="Versions_InvalidLayout" xml:space="preserve">
+    <value>Invalid layout</value>
+  </data>
+  <data name="Versions_InventoriesFolderRequired" xml:space="preserve">
+    <value>Select a Versions checkout containing inventories.</value>
+  </data>
+  <data name="Versions_InventoryChecksumFailed" xml:space="preserve">
+    <value>Inventory checksum failed</value>
+  </data>
+  <data name="Versions_InventoryMetadataMismatch" xml:space="preserve">
+    <value>Inventory metadata mismatch</value>
+  </data>
+  <data name="Versions_InventorySummary" xml:space="preserve">
+    <value>{0} · {1} · {2} · {3:N0} IDs</value>
+  </data>
+  <data name="Versions_LocalNewFailed" xml:space="preserve">
+    <value>Local · {0} new · {1} failed</value>
+  </data>
+  <data name="Versions_MissingEXDPages" xml:space="preserve">
+    <value>{0} missing EXD pages</value>
+  </data>
+  <data name="Versions_More" xml:space="preserve">
+    <value>   ·   more</value>
+  </data>
+  <data name="Versions_NoComparison" xml:space="preserve">
+    <value>No comparison</value>
+  </data>
+  <data name="Versions_NoMatches" xml:space="preserve">
+    <value>No matches</value>
+  </data>
+  <data name="Versions_NoMatchingCategories" xml:space="preserve">
+    <value>No matching categories</value>
+  </data>
+  <data name="Versions_NoOtherSnapshot" xml:space="preserve">
+    <value>No other snapshot</value>
+  </data>
+  <data name="Versions_NoSnapshotsYetScanABaselineBefore" xml:space="preserve">
+    <value>No snapshots yet. Scan a baseline before patching, then scan again after updating.</value>
+  </data>
+  <data name="Versions_NotListed" xml:space="preserve">
+    <value>Not listed</value>
+  </data>
+  <data name="Versions_NotObservedIncomplete" xml:space="preserve">
+    <value>Not observed / incomplete</value>
+  </data>
+  <data name="Versions_OBSERVATIONSSCANORDER" xml:space="preserve">
+    <value>OBSERVATIONS  /  SCAN ORDER</value>
+  </data>
+  <data name="Versions_Open" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="Versions_OpenThisCategoryWithAllMatchesFrom" xml:space="preserve">
+    <value>Open this category with all matches from the selected snapshot comparison.</value>
+  </data>
+  <data name="Versions_Partial" xml:space="preserve">
+    <value> · partial</value>
+  </data>
+  <data name="Versions_PartialClientOnlyEnumerableSubjects" xml:space="preserve">
+    <value>Partial client: only enumerable subjects</value>
+  </data>
+  <data name="Versions_PartialComparisonHint" xml:space="preserve">
+    <value>Different clients or incomplete data. Differences are observations, not confirmed additions or removals.</value>
+  </data>
+  <data name="Versions_PatchNameOrBuild" xml:space="preserve">
+    <value>Patch name or build</value>
+  </data>
+  <data name="Versions_PreparingPageFilter" xml:space="preserve">
+    <value>Preparing page filter…</value>
+  </data>
+  <data name="Versions_Present" xml:space="preserve">
+    <value>Present  {0}</value>
+  </data>
+  <data name="Versions_Reading" xml:space="preserve">
+    <value>Reading…</value>
+  </data>
+  <data name="Versions_RefreshHistoryHint" xml:space="preserve">
+    <value>History updated. Reopen Versions to refresh the snapshot list.</value>
+  </data>
+  <data name="Versions_ResolvedPathsOnly" xml:space="preserve">
+    <value>Resolved paths only</value>
+  </data>
+  <data name="Versions_RetryPending" xml:space="preserve">
+    <value>Retry pending · {0}</value>
+  </data>
+  <data name="Versions_Rows" xml:space="preserve">
+    <value>Rows</value>
+  </data>
+  <data name="Versions_ScanCurrentClient" xml:space="preserve">
+    <value>Scan current client</value>
+  </data>
+  <data name="Versions_ScanProgress" xml:space="preserve">
+    <value>Tables {0}/{1} · {2} · {3:N0} entries</value>
+  </data>
+  <data name="Versions_ScanToStart" xml:space="preserve">
+    <value>Scan to start</value>
+  </data>
+  <data name="Versions_ScanningCurrentClient" xml:space="preserve">
+    <value>Scanning current client…</value>
+  </data>
+  <data name="Versions_ScansStayLocalUseWorkspaceGitData" xml:space="preserve">
+    <value>Scans stay local. Use Workspace &gt; Git data to export a contribution or index history.</value>
+  </data>
+  <data name="Versions_SelectTheRootOfAGitCheckout" xml:space="preserve">
+    <value>Select the root of a Git checkout.</value>
+  </data>
+  <data name="Versions_Sheets" xml:space="preserve">
+    <value>Sheets</value>
+  </data>
+  <data name="Versions_SqPackEntries" xml:space="preserve">
+    <value>SqPack · {0} · {1:N0} entries</value>
+  </data>
+  <data name="Versions_Studio" xml:space="preserve">
+    <value>Studio · {0}</value>
+  </data>
+  <data name="Versions_StudioCategory" xml:space="preserve">
+    <value>Studio</value>
+  </data>
+  <data name="Versions_SwitchToTheMatchingClientToOpen" xml:space="preserve">
+    <value>  ·  Switch to the matching client to open results.</value>
+  </data>
+  <data name="Versions_Target" xml:space="preserve">
+    <value>Target</value>
+  </data>
+  <data name="Versions_TargetOnly" xml:space="preserve">
+    <value>Target only (+)</value>
+  </data>
+  <data name="Versions_UnresolvedNames" xml:space="preserve">
+    <value>Unresolved names: {0}</value>
+  </data>
+  <data name="Versions_UseAPublicPatchLabelWithLetters" xml:space="preserve">
+    <value>Use a public patch label with letters, numbers, dots, underscores or hyphens.</value>
+  </data>
+  <data name="Versions_VersionAlreadyExistsExportToANew" xml:space="preserve">
+    <value>Version already exists. Export to a new label or a separate checkout.</value>
+  </data>
+  <data name="Versions_WaitingForClient" xml:space="preserve">
+    <value>Waiting for client</value>
+  </data>
+  <data name="Viewport_AdapterUnavailableOrOutsideLastDraw" xml:space="preserve">
+    <value>Adapter unavailable or outside last draw</value>
+  </data>
+  <data name="Viewport_Ambience" xml:space="preserve">
+    <value>Ambience</value>
+  </data>
+  <data name="Viewport_Animate" xml:space="preserve">
+    <value>Animate</value>
+  </data>
+  <data name="Viewport_CPU" xml:space="preserve">
+    <value>CPU   ·   {0}</value>
+  </data>
+  <data name="Viewport_ChooseAModel" xml:space="preserve">
+    <value>Choose a model.</value>
+  </data>
+  <data name="Viewport_DX11SHPKPSPreviewVertexShader" xml:space="preserve">
+    <value>DX11 SHPK PS · preview vertex shader</value>
+  </data>
+  <data name="Viewport_DX11SHPKVSPSGBuffer" xml:space="preserve">
+    <value>DX11 SHPK VS + PS · G-buffer</value>
+  </data>
+  <data name="Viewport_DX11SHPKVSPSWaterNormals" xml:space="preserve">
+    <value>DX11 SHPK VS + PS · water normals</value>
+  </data>
+  <data name="Viewport_DepthBufferUnavailable" xml:space="preserve">
+    <value>Depth buffer unavailable</value>
+  </data>
+  <data name="Viewport_Detail" xml:space="preserve">
+    <value>Detail</value>
+  </data>
+  <data name="Viewport_DetailDisabled" xml:space="preserve">
+    <value>Detail disabled</value>
+  </data>
+  <data name="Viewport_Direct3D11Fallback" xml:space="preserve">
+    <value>Direct3D 11 fallback: {0}</value>
+  </data>
+  <data name="Viewport_DragToLookWASDToFlySpace" xml:space="preserve">
+    <value>Drag to look · WASD to fly · Space / Ctrl up / down · Esc to exit</value>
+  </data>
+  <data name="Viewport_EstimatedPrecipitation" xml:space="preserve">
+    <value>Estimated precipitation · </value>
+  </data>
+  <data name="Viewport_Exposure" xml:space="preserve">
+    <value>Exposure</value>
+  </data>
+  <data name="Viewport_FlightSpeed" xml:space="preserve">
+    <value>{0:0.#} m/s</value>
+  </data>
+  <data name="Viewport_Fly" xml:space="preserve">
+    <value>Fly</value>
+  </data>
+  <data name="Viewport_FramebufferCopyUnavailable" xml:space="preserve">
+    <value>Framebuffer copy unavailable</value>
+  </data>
+  <data name="Viewport_GPU" xml:space="preserve">
+    <value>GPU   ·   {0}</value>
+  </data>
+  <data name="Viewport_GraphicsContextLost" xml:space="preserve">
+    <value>Graphics context lost</value>
+  </data>
+  <data name="Viewport_Hidden" xml:space="preserve">
+    <value>Hidden</value>
+  </data>
+  <data name="Viewport_HideMaterial" xml:space="preserve">
+    <value>Hide material</value>
+  </data>
+  <data name="Viewport_InitializingGraphics" xml:space="preserve">
+    <value>Initializing graphics…</value>
+  </data>
+  <data name="Viewport_Light" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="Viewport_MaterialReport" xml:space="preserve">
+    <value>Material report</value>
+  </data>
+  <data name="Viewport_MeshesWithoutSourceMaterials" xml:space="preserve">
+    <value>  ·  {0} meshes without source materials</value>
+  </data>
+  <data name="Viewport_MissingGlGetIntegerv" xml:space="preserve">
+    <value>Missing glGetIntegerv</value>
+  </data>
+  <data name="Viewport_MissingMaterial" xml:space="preserve">
+    <value>Missing material</value>
+  </data>
+  <data name="Viewport_NoCompatibleAdapter" xml:space="preserve">
+    <value>No compatible adapter</value>
+  </data>
+  <data name="Viewport_NoMatchingSHPKPass" xml:space="preserve">
+    <value>No matching SHPK pass</value>
+  </data>
+  <data name="Viewport_Noon" xml:space="preserve">
+    <value>Noon</value>
+  </data>
+  <data name="Viewport_OneGameMinutePerRealSecond" xml:space="preserve">
+    <value>One game minute per real second</value>
+  </data>
+  <data name="Viewport_OpenGLInitializationUnavailable" xml:space="preserve">
+    <value>OpenGL initialization unavailable</value>
+  </data>
+  <data name="Viewport_Preview" xml:space="preserve">
+    <value>{0} preview</value>
+  </data>
+  <data name="Viewport_RenderingPNG" xml:space="preserve">
+    <value>Rendering PNG…</value>
+  </data>
+  <data name="Viewport_ResidentBatchMismatch" xml:space="preserve">
+    <value>Resident batch mismatch</value>
+  </data>
+  <data name="Viewport_RunClock" xml:space="preserve">
+    <value>Run clock</value>
+  </data>
+  <data name="Viewport_SavedMeshRecordsTo" xml:space="preserve">
+    <value>Saved {0} mesh records to {1}</value>
+  </data>
+  <data name="Viewport_ShowAll" xml:space="preserve">
+    <value>Show all</value>
+  </data>
+  <data name="Viewport_ShowTriangleEdgesWireframe" xml:space="preserve">
+    <value>Show triangle edges (wireframe)</value>
+  </data>
+  <data name="Viewport_Slice" xml:space="preserve">
+    <value>Slice</value>
+  </data>
+  <data name="Viewport_SliceHint" xml:space="preserve">
+    <value>Slice away surfaces facing the camera. Drag back to the left to restore.</value>
+  </data>
+  <data name="Viewport_Software" xml:space="preserve">
+    <value>Software</value>
+  </data>
+  <data name="Viewport_StudioLighting" xml:space="preserve">
+    <value>Studio lighting</value>
+  </data>
+  <data name="Viewport_TimeOfDayDragForMinutesOr" xml:space="preserve">
+    <value>Time of day · drag for minutes or pick an hour</value>
+  </data>
+  <data name="Viewport_TransparentPreview" xml:space="preserve">
+    <value>Transparent preview</value>
+  </data>
+  <data name="Viewport_Weather" xml:space="preserve">
+    <value>{0}Weather #{1} · {2}</value>
+  </data>
+  <data name="Viewport_WeatherLabel" xml:space="preserve">
+    <value>Weather</value>
+  </data>
+  <data name="Viewport_Wire" xml:space="preserve">
+    <value>Wire</value>
+  </data>
+  <data name="Viewport_WritingGeometry" xml:space="preserve">
+    <value>Writing geometry…</value>
+  </data>
+  <data name="Workspace_AutoUpdateDefinitions" xml:space="preserve">
+    <value>Update active definition releases on startup</value>
+  </data>
+  <data name="Workspace_BuildingLocalSQLiteIndex" xml:space="preserve">
+    <value>Building local SQLite index…</value>
+  </data>
+  <data name="Workspace_CONTRIBUTEASCAN" xml:space="preserve">
+    <value>CONTRIBUTE A SCAN</value>
+  </data>
+  <data name="Workspace_CheckoutRoot" xml:space="preserve">
+    <value>{0} checkout root</value>
+  </data>
+  <data name="Workspace_ChooseAGitVersion" xml:space="preserve">
+    <value>Choose a Git version</value>
+  </data>
+  <data name="Workspace_ChooseALocalScan" xml:space="preserve">
+    <value>Choose a local scan</value>
+  </data>
+  <data name="Workspace_ChooseALocalScanAndItsRegion" xml:space="preserve">
+    <value>Choose a local scan and its region.</value>
+  </data>
+  <data name="Workspace_ContributionHint" xml:space="preserve">
+    <value>Exports public IDs, layout data, build, region, date and patch label. No settings, local names or game assets.</value>
+  </data>
+  <data name="Workspace_CopyHistoryPath" xml:space="preserve">
+    <value>Copy history path</value>
+  </data>
+  <data name="Workspace_DEFINITIONS" xml:space="preserve">
+    <value>DEFINITIONS</value>
+  </data>
+  <data name="Workspace_DefinitionsToken" xml:space="preserve">
+    <value>Definitions token</value>
+  </data>
+  <data name="Workspace_DownloadGitPrompt" xml:space="preserve">
+    <value>Git is needed for online updates. Download MinGit from Git for Windows (53 MB) for this account, install Git yourself, or continue with local data.</value>
+  </data>
+  <data name="Workspace_DownloadMinGit" xml:space="preserve">
+    <value>Download MinGit</value>
+  </data>
+  <data name="Workspace_DownloadingAndVerifyingMinGit" xml:space="preserve">
+    <value>Downloading and verifying MinGit…</value>
+  </data>
+  <data name="Workspace_EnterAPublicPatchLabel" xml:space="preserve">
+    <value>Enter a public patch label.</value>
+  </data>
+  <data name="Workspace_EnterAnAbsoluteDefinitionFolder" xml:space="preserve">
+    <value>Enter an absolute definition folder.</value>
+  </data>
+  <data name="Workspace_ExportToCheckout" xml:space="preserve">
+    <value>Export to checkout</value>
+  </data>
+  <data name="Workspace_Failed" xml:space="preserve">
+    <value>{0} failed: {1}</value>
+  </data>
+  <data name="Workspace_GITHUB" xml:space="preserve">
+    <value>GITHUB</value>
+  </data>
+  <data name="Workspace_GITSOURCES" xml:space="preserve">
+    <value>GIT SOURCES</value>
+  </data>
+  <data name="Workspace_GitForGodbert" xml:space="preserve">
+    <value>Git for Godbert</value>
+  </data>
+  <data name="Workspace_GitVersionRequired" xml:space="preserve">
+    <value>Choose a Git version.</value>
+  </data>
+  <data name="Workspace_GitWasNotFoundInstallGitAnd" xml:space="preserve">
+    <value>Git was not found. Install Git and restart Godbert or retry.</value>
+  </data>
+  <data name="Workspace_GitWebsite" xml:space="preserve">
+    <value>Git website</value>
+  </data>
+  <data name="Workspace_HTTPSCloneURLOrCheckoutRoot" xml:space="preserve">
+    <value>HTTPS clone URL or checkout root</value>
+  </data>
+  <data name="Workspace_HistoryDirectory" xml:space="preserve">
+    <value>History directory</value>
+  </data>
+  <data name="Workspace_IconSetRemarks" xml:space="preserve">
+    <value>Icon set remarks</value>
+  </data>
+  <data name="Workspace_ImportIconRemarksJson" xml:space="preserve">
+    <value>Import IconRemarks.json</value>
+  </data>
+  <data name="Workspace_IndexHint" xml:space="preserve">
+    <value>Only selected inventories are expanded into local SQLite files.</value>
+  </data>
+  <data name="Workspace_IndexLocally" xml:space="preserve">
+    <value>Index locally</value>
+  </data>
+  <data name="Workspace_InventoryIndexed" xml:space="preserve">
+    <value>Indexed {0}. Open Versions to compare.</value>
+  </data>
+  <data name="Workspace_LegacyIconRemarksJson" xml:space="preserve">
+    <value>Legacy IconRemarks.json</value>
+  </data>
+  <data name="Workspace_LocalDefinitionOverrideActive" xml:space="preserve">
+    <value> · Custom definitions are active for this client.</value>
+  </data>
+  <data name="Workspace_LocalFolderBlankForGitHub" xml:space="preserve">
+    <value>Local folder · blank for GitHub</value>
+  </data>
+  <data name="Workspace_NoGitSourcesConfigured" xml:space="preserve">
+    <value>No Git sources configured.</value>
+  </data>
+  <data name="Workspace_OK" xml:space="preserve">
+    <value>{0} OK</value>
+  </data>
+  <data name="Workspace_OptionalToken" xml:space="preserve">
+    <value>Optional token</value>
+  </data>
+  <data name="Workspace_OwnerRepository" xml:space="preserve">
+    <value>owner/repository</value>
+  </data>
+  <data name="Workspace_PATHS" xml:space="preserve">
+    <value>PATHS</value>
+  </data>
+  <data name="Workspace_PathsToken" xml:space="preserve">
+    <value>Paths token</value>
+  </data>
+  <data name="Workspace_ProjectSources" xml:space="preserve">
+    <value>Use project defaults</value>
+  </data>
+  <data name="Workspace_PublicData" xml:space="preserve">
+    <value>Public data</value>
+  </data>
+  <data name="Workspace_PublicPEMFile" xml:space="preserve">
+    <value>Public PEM file</value>
+  </data>
+  <data name="Workspace_PublicPatchLabelEG759" xml:space="preserve">
+    <value>Public patch label, e.g. 7.59</value>
+  </data>
+  <data name="Workspace_PullOnStartup" xml:space="preserve">
+    <value>Sync Git on startup</value>
+  </data>
+  <data name="Workspace_ReadingGitSources" xml:space="preserve">
+    <value>Reading Git sources…</value>
+  </data>
+  <data name="Workspace_Region" xml:space="preserve">
+    <value>Region</value>
+  </data>
+  <data name="Workspace_ReleaseFeed" xml:space="preserve">
+    <value>Release feed</value>
+  </data>
+  <data name="Workspace_RemarksImported" xml:space="preserve">
+    <value>Imported {0} icon set remarks. Existing remarks were preserved.</value>
+  </data>
+  <data name="Workspace_Retry" xml:space="preserve">
+    <value>Retry</value>
+  </data>
+  <data name="Workspace_ReviewDirectory" xml:space="preserve">
+    <value>Review directory</value>
+  </data>
+  <data name="Workspace_ReviewExport" xml:space="preserve">
+    <value>Review {0} in your Git client, then submit a PR. Nothing staged or sent.</value>
+  </data>
+  <data name="Workspace_SaveConnections" xml:space="preserve">
+    <value>Save connections</value>
+  </data>
+  <data name="Workspace_SaveSources" xml:space="preserve">
+    <value>Save sources</value>
+  </data>
+  <data name="Workspace_SaveSync" xml:space="preserve">
+    <value>Save &amp; sync</value>
+  </data>
+  <data name="Workspace_Saved" xml:space="preserve">
+    <value>Saved</value>
+  </data>
+  <data name="Workspace_SavedEnterToReplace" xml:space="preserve">
+    <value>Saved · enter to replace</value>
+  </data>
+  <data name="Workspace_ScanNewBuildsLocally" xml:space="preserve">
+    <value>Scan new builds locally</value>
+  </data>
+  <data name="Workspace_SelectYourPublicDataForkCheckout" xml:space="preserve">
+    <value>Select your public data fork checkout</value>
+  </data>
+  <data name="Workspace_SignedFeedURLOrFolder" xml:space="preserve">
+    <value>Signed feed URL or folder</value>
+  </data>
+  <data name="Workspace_SourceDescription" xml:space="preserve">
+    <value>Git URLs are cloned and updated on startup when enabled. Local folders are read as-is.</value>
+  </data>
+  <data name="Workspace_SourcesSaved" xml:space="preserve">
+    <value>Sources saved</value>
+  </data>
+  <data name="Workspace_StoredWithYourWindowsAccount" xml:space="preserve">
+    <value>Optional for GitHub pull requests. Tokens are protected by your Windows account.</value>
+  </data>
+  <data name="Workspace_TrustedKey" xml:space="preserve">
+    <value>Trusted key</value>
+  </data>
+  <data name="Workspace_TrustedKeyInstalledChooseAFileTo" xml:space="preserve">
+    <value>Trusted key installed · choose a file to replace</value>
+  </data>
+  <data name="Workspace_UpdatePathReleasesOnStartup" xml:space="preserve">
+    <value>Update path releases on startup</value>
+  </data>
+  <data name="Workspace_UseALocalCheckoutOrAnHTTPS" xml:space="preserve">
+    <value>Use a local checkout or an HTTPS URL without credentials.</value>
+  </data>
+  <data name="Workspace_UseAbsoluteDirectoryPaths" xml:space="preserve">
+    <value>Use absolute directory paths.</value>
+  </data>
+  <data name="Workspace_VERSIONHISTORY" xml:space="preserve">
+    <value>VERSION HISTORY</value>
+  </data>
+  <data name="Workspace_VERSIONS" xml:space="preserve">
+    <value>VERSIONS</value>
+  </data>
+  <data name="Workspace_WindowsAccountProtectionRequired" xml:space="preserve">
+    <value>Windows account protection required.</value>
+  </data>
+  <data name="Workspace_WorkOffline" xml:space="preserve">
+    <value>Work offline</value>
+  </data>
+  <data name="Workspace_WorkingOffline" xml:space="preserve">
+    <value>Working offline.</value>
+  </data>
+  <data name="Workspace_WritingGitTextFiles" xml:space="preserve">
+    <value>Writing Git text files…</value>
+  </data>
+  <data name="Data_InferredFieldsCount" xml:space="preserve">
+    <value>{0} inferred fields (~)</value>
+  </data>
+  <data name="Data_RawColumnsError" xml:space="preserve">
+    <value>Raw columns · {0}</value>
+  </data>
+  <data name="Data_LanguageFallback" xml:space="preserve">
+    <value>{0} fallback</value>
+  </data>
+  <data name="Playback_Particles" xml:space="preserve">
+    <value>Particles</value>
+  </data>
+  <data name="Playback_PreviousFrame" xml:space="preserve">
+    <value>−1/60 s</value>
+  </data>
+  <data name="Playback_NextFrame" xml:space="preserve">
+    <value>+1/60 s</value>
+  </data>
+  <data name="Playback_Solo" xml:space="preserve">
+    <value>Solo particle</value>
+  </data>
+  <data name="Playback_HideParticle" xml:space="preserve">
+    <value>Hide particle</value>
+  </data>
+  <data name="Playback_ShowAll" xml:space="preserve">
+    <value>Show all</value>
+  </data>
+  <data name="Playback_NoParticles" xml:space="preserve">
+    <value>No visible timeline particles at this frame.</value>
+  </data>
+  <data name="Playback_InspectingParticles" xml:space="preserve">
+    <value>Reading particle frame…</value>
+  </data>
+  <data name="Playback_ParticleLabel" xml:space="preserve">
+    <value>Layer {0} · #{1} · {2} · 0x{3:X}</value>
+  </data>
+  <data name="Playback_ParticleDetails" xml:space="preserve">
+    <value>{0}
+Emitter 0x{1:X} · Particle 0x{2:X}
+Birth {3:F2} · Local frame {4:F2} · Lifetime {5:F2}
+Position {6} · Determinant {7:G4}
+UV {8} → {9}
+{10}
+Color {11}
+Secondary {12}
+Distortion {13}
+Mode {14} · Depth test {15} · Depth write {16} · Vertices {17}</value>
+  </data>
+  <data name="Explorer_RelatedFiles" xml:space="preserve">
+    <value>Related Files ({0})</value>
+  </data>
+  <data name="Cutscene_RelatedQuests" xml:space="preserve">
+    <value>Related quests ({0}) and characters ({1})</value>
+  </data>
+  <data name="Cutscene_LookupFailed" xml:space="preserve">
+    <value>Quest lookup unavailable</value>
+  </data>
+  <data name="Data_QuestCutscenes" xml:space="preserve">
+    <value>Quest cutscenes</value>
+  </data>
+  <data name="Data_NoQuestCutscenes" xml:space="preserve">
+    <value>No linked cutscenes in this client.</value>
+  </data>
+  <data name="Data_Replayable" xml:space="preserve">
+    <value>In journal</value>
+  </data>
+  <data name="Cutscene_LookupPartial" xml:space="preserve">
+    <value>Skipped {0} unreadable rows.</value>
+  </data>
+  <data name="Cutscene_Player" xml:space="preserve"><value>Player</value></data>
+  <data name="Cutscene_StandIn" xml:space="preserve"><value>Stand-in</value></data>
+  <data name="Viewport_MissingAttributes" xml:space="preserve"><value>Missing vertex attributes</value></data>
+  <data name="Viewport_ConstantSize" xml:space="preserve"><value>Material constants require {0} bytes, available {1}</value></data>
+  <data name="Viewport_GBufferMismatch" xml:space="preserve"><value>Unsupported G-buffer layout (adapter {0}, inputs {1})</value></data>
+  <data name="Viewport_NoShaderPack" xml:space="preserve"><value>SHPK unavailable</value></data>
+  <data name="Cutscene_MusicOff" xml:space="preserve"><value>No background music</value></data>
+  <data name="Cutscene_QuestMusic" xml:space="preserve"><value>Quest music (preview)</value></data>
+  <data name="Cutscene_DefaultBranch" xml:space="preserve"><value>Automatic camera · unconditional tracks</value></data>
+  <data name="Cutscene_Branch" xml:space="preserve"><value>Node {0} · track #{1} · {2} matching tracks</value></data>
+  <data name="Cutscene_BranchPreview" xml:space="preserve"><value>Preview condition</value></data>
+  <data name="Studio_Mute" xml:space="preserve"><value>Mute</value></data>
+  <data name="Studio_Unmute" xml:space="preserve"><value>Unmute</value></data>
+  <data name="Studio_Volume" xml:space="preserve"><value>Volume (1×)</value></data>
+  <data name="Viewport_Settings" xml:space="preserve"><value>Viewer settings</value></data>
+  <data name="Viewport_Viewer" xml:space="preserve"><value>Viewer</value></data>
+  <data name="Viewport_Time" xml:space="preserve"><value>Time</value></data>
+  <data name="Viewport_Layers" xml:space="preserve"><value>Layers</value></data>
+  <data name="Viewport_Residents" xml:space="preserve"><value>ENPCs</value></data>
+  <data name="Viewport_Objects" xml:space="preserve"><value>Scene options</value></data>
+  <data name="Character_EmptySlot" xml:space="preserve"><value>Empty</value></data>
+  <data name="Common_None" xml:space="preserve"><value>None</value></data>
+  <data name="Sounds_Title" xml:space="preserve"><value>Sounds</value></data>
+  <data name="Sounds_All" xml:space="preserve"><value>All sounds</value></data>
+  <data name="Sounds_New" xml:space="preserve"><value>New sounds</value></data>
+  <data name="Sounds_Bgm" xml:space="preserve"><value>BGM</value></data>
+  <data name="Sounds_Orchestrion" xml:space="preserve"><value>Orchestrion</value></data>
+  <data name="Sounds_Voice" xml:space="preserve"><value>Voice lines</value></data>
+  <data name="Sounds_Effects" xml:space="preserve"><value>Other sounds</value></data>
+  <data name="Sounds_Search" xml:space="preserve"><value>Search ID, name, speaker, dialogue or path</value></data>
+  <data name="Sounds_Scan" xml:space="preserve"><value>Scan sounds</value></data>
+  <data name="Sounds_Scanning" xml:space="preserve"><value>Scanning {0}</value></data>
+  <data name="Sounds_Count" xml:space="preserve"><value>{0:N0} sounds</value></data>
+  <data name="Sounds_Seen" xml:space="preserve"><value>First seen in available snapshots</value></data>
+  <data name="Sounds_AllLanguages" xml:space="preserve"><value>All languages</value></data>
+  <data name="Sounds_AllVoices" xml:space="preserve"><value>All voices</value></data>
+  <data name="Sounds_Line" xml:space="preserve"><value>Dialogue</value></data>
+  <data name="Sounds_Emote" xml:space="preserve"><value>Emote</value></data>
+  <data name="Sounds_Battle" xml:space="preserve"><value>Battle</value></data>
+  <data name="Sounds_Dawn" xml:space="preserve"><value>Dawn</value></data>
+  <data name="Sounds_Dusk" xml:space="preserve"><value>Dusk</value></data>
+  <data name="Sounds_Day" xml:space="preserve"><value>Day</value></data>
+  <data name="Sounds_Night" xml:space="preserve"><value>Night</value></data>
+  <data name="Sounds_Unknown" xml:space="preserve"><value>Unknown</value></data>
+  <data name="Sounds_Inferred" xml:space="preserve"><value>Likely orchestrion roll based on matching audio length</value></data>
+  <data name="Definitions_EditorFilterSheets" xml:space="preserve"><value>Filter sheets</value></data>
+  <data name="Definitions_EditorEXHChangesAndNewSheets" xml:space="preserve"><value>EXH changes and new sheets</value></data>
+  <data name="Definitions_EditorOnlySheetsNeedingAttention" xml:space="preserve"><value>Only sheets needing attention</value></data>
+  <data name="Definitions_EditorMarkedUnknown" xml:space="preserve"><value>Marked unknown</value></data>
+  <data name="Definitions_EditorShowOnlySheetsAndColumnsMarked" xml:space="preserve"><value>Show only sheets and columns marked unknown</value></data>
+  <data name="Definitions_EditorUnknownFields" xml:space="preserve"><value>Unknown fields</value></data>
+  <data name="Definitions_EditorObjectPlaceholders" xml:space="preserve"><value>Object placeholders</value></data>
+  <data name="Definitions_EditorUnsaved" xml:space="preserve"><value>unsaved</value></data>
+  <data name="Definitions_EditorDismissError" xml:space="preserve"><value>×</value></data>
+  <data name="Definitions_EditorChangedColumnsAndOffsets" xml:space="preserve"><value>Changed columns and offsets</value></data>
+  <data name="Definitions_EditorMigrateFromEarlierVersion" xml:space="preserve"><value>Migrate from earlier version</value></data>
+  <data name="Definitions_EditorBuildThisClientSVersionFrom" xml:space="preserve"><value>Build this client's version from an earlier one: columns are aligned by type and, with Old data, by values on the same rows.</value></data>
+  <data name="Definitions_EditorClearReviewNotes" xml:space="preserve"><value>Clear review notes</value></data>
+  <data name="Definitions_EditorClearsMigrationNotesOnlyUseThe" xml:space="preserve"><value>Clears migration notes only. Use the column context menu to review name differences.</value></data>
+  <data name="Definitions_EditorUndo" xml:space="preserve"><value>Undo</value></data>
+  <data name="Definitions_EditorRedo" xml:space="preserve"><value>Redo</value></data>
+  <data name="Definitions_EditorSaveSheet" xml:space="preserve"><value>Save sheet</value></data>
+  <data name="Definitions_EditorSaveAll" xml:space="preserve"><value>Save all</value></data>
+  <data name="Definitions_EditorAutoDetect" xml:space="preserve"><value>Auto-detect</value></data>
+  <data name="Definitions_EditorGroupParallelArraysIntoArraysOf" xml:space="preserve"><value>Group parallel arrays into arrays of objects: in the selected rows, or the whole sheet if none is selected</value></data>
+  <data name="Definitions_EditorGoToRow" xml:space="preserve"><value>Go to row</value></data>
+  <data name="Definitions_EditorRowIdEnter" xml:space="preserve"><value>row id, Enter</value></data>
+  <data name="Definitions_EditorRowAsObjectBy" xml:space="preserve"><value>Row as object, by</value></data>
+  <data name="Definitions_EditorOursThisDefinitionExdschemaLegacyHow" xml:space="preserve"><value>ours = this definition; exdschema / legacy = how those name the same columns</value></data>
+  <data name="Definitions_EditorUnnamed" xml:space="preserve"><value>unnamed</value></data>
+  <data name="Definitions_EditorAlsoShowColumnsWithoutAName" xml:space="preserve"><value>also show columns without a name, as #column</value></data>
+  <data name="Definitions_EditorCloseTheEditPanel" xml:space="preserve"><value>close the edit panel</value></data>
+  <data name="Definitions_EditorField" xml:space="preserve"><value>Field</value></data>
+  <data name="Definitions_EditorNameEnterApplies" xml:space="preserve"><value>Name (Enter applies)</value></data>
+  <data name="Definitions_EditorApply" xml:space="preserve"><value>Apply</value></data>
+  <data name="Definitions_EditorConverter" xml:space="preserve"><value>Converter</value></data>
+  <data name="Definitions_EditorEdit" xml:space="preserve"><value>Edit…</value></data>
+  <data name="Definitions_EditorFieldCommentV2AndLegacy" xml:space="preserve"><value>Field comment · v2 and Legacy</value></data>
+  <data name="Definitions_EditorEXDSchemaCommentBlankInheritsFieldComment" xml:space="preserve"><value>EXDSchema comment · blank inherits field comment</value></data>
+  <data name="Definitions_EditorObject" xml:space="preserve"><value>Object</value></data>
+  <data name="Definitions_EditorObjectName" xml:space="preserve"><value>object name</value></data>
+  <data name="Definitions_EditorRenameObject" xml:space="preserve"><value>Rename object</value></data>
+  <data name="Definitions_EditorDetails" xml:space="preserve"><value>Details</value></data>
+  <data name="Definitions_SettingsOldData" xml:space="preserve"><value>Previous client or sample for migration</value></data>
+  <data name="Definitions_SettingsReferences" xml:space="preserve"><value>Code reference index (references.json)</value></data>
+  <data name="Definitions_SettingsExd" xml:space="preserve"><value>Local EXDSchema repository</value></data>
+  <data name="Definitions_SettingsCheck" xml:space="preserve"><value>Check updates</value></data>
+  <data name="Definitions_SettingsReview" xml:space="preserve"><value>Review names</value></data>
+  <data name="Definitions_SettingsKeep" xml:space="preserve"><value>Keep ours</value></data>
+  <data name="Definitions_SettingsApply" xml:space="preserve"><value>Save settings</value></data>
+  <data name="Definitions_SettingsSaved" xml:space="preserve"><value>Definition settings saved</value></data>
+  <data name="Definitions_SettingsSaveAll" xml:space="preserve"><value>Save all</value></data>
+  <data name="Definitions_SettingsClose" xml:space="preserve"><value>Close</value></data>
+  <data name="Definitions_SettingsSample" xml:space="preserve"><value>Sample file</value></data>
+  <data name="Definitions_SettingsAutoOld" xml:space="preserve"><value>Automatic (previous client)</value></data>
+  <data name="Definitions_SettingsDiscard" xml:space="preserve"><value>Discard changes</value></data>
+  <data name="Definitions_SettingsFailed" xml:space="preserve"><value>Could not save definition settings.</value></data>
+  <data name="Workspace_ShowReviewCenter" xml:space="preserve">
+    <value>Show Review Center</value>
+  </data>
+  <data name="Workspace_ShowDefinitions" xml:space="preserve">
+    <value>Show Definitions</value>
+  </data>
+  <data name="Paths_ShowApproved" xml:space="preserve">
+    <value>Show approved</value>
+  </data>
+  <data name="Paths_UpdateProject" xml:space="preserve">
+    <value>Update from project</value>
+  </data>
+  <data name="Paths_ImportObserved" xml:space="preserve">
+    <value>Import observed paths</value>
+  </data>
+  <data name="Paths_SignedUpdateHint" xml:space="preserve">
+    <value>Download changed path packs from the signed GitHub release. No Git checkout required.</value>
+  </data>
+  <data name="Paths_GitUpdateHint" xml:space="preserve">
+    <value>Update the public data checkout configured in Git data.</value>
+  </data>
+  <data name="Paths_VerificationHint" xml:space="preserve">
+    <value>Scanned and imported paths are checked against the active client. Confirmed paths are merged locally.</value>
+  </data>
+  <data name="Workspace_General" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="Workspace_Updates" xml:space="preserve">
+    <value>Updates</value>
+  </data>
+  <data name="Workspace_Log" xml:space="preserve">
+    <value>Application log</value>
+  </data>
+  <data name="Workspace_Editor" xml:space="preserve">
+    <value>Definition editor</value>
+  </data>
+  <data name="Workspace_Repositories" xml:space="preserve">
+    <value>Git repositories</value>
+  </data>
+  <data name="Workspace_History" xml:space="preserve">
+    <value>Import or export version history</value>
+  </data>
+  <data name="Workspace_AdvancedSources" xml:space="preserve">
+    <value>Advanced sources and storage</value>
+  </data>
+  <data name="Workspace_Sidebar" xml:space="preserve">
+    <value>Sidebar</value>
+  </data>
+  <data name="Workspace_ClientDefinitions" xml:space="preserve">
+    <value>Custom definitions for this client</value>
+  </data>
+  <data name="Workspace_UseAutomatic" xml:space="preserve">
+    <value>Use automatic selection</value>
+  </data>
+  <data name="Workspace_GitPublicSource" xml:space="preserve">
+    <value>Public data  ·  {0}</value>
+  </data>
+  <data name="Workspace_GitDefinitionSource" xml:space="preserve">
+    <value>Definitions  ·  {0}</value>
+  </data>
+  <data name="Paths_UseBundled" xml:space="preserve">
+    <value>Use bundled database</value>
+  </data>
+  <data name="Paths_CustomDatabase" xml:space="preserve">
+    <value>Custom path database</value>
+  </data>
+  <data name="Paths_BundledDatabase" xml:space="preserve">
+    <value>Bundled path database</value>
+  </data>
+  <data name="Paths_SelectDatabase" xml:space="preserve">
+    <value>Select hashlist.db</value>
+  </data>
+  <data name="Paths_LocalTools" xml:space="preserve">
+    <value>Scan and import</value>
+  </data>
+  <data name="Paths_NoKey" xml:space="preserve">
+    <value>A trusted public key is required for signed updates. See Updates → Advanced sources and storage.</value>
+  </data>
+  <data name="Paths_ScanDestination" xml:space="preserve">
+    <value>Verified scans are saved to the bundled hashlist.db. The custom database is read-only.</value>
+  </data>
+  <data name="Paths_CloneProject" xml:space="preserve">
+    <value>Clone Paths</value>
+  </data>
+  <data name="Paths_ImportCheckout" xml:space="preserve">
+    <value>Import checkout</value>
+  </data>
+  <data name="Paths_CopyCheckout" xml:space="preserve">
+    <value>Copy folder path</value>
+  </data>
+  <data name="Paths_ExportDatabase" xml:space="preserve">
+    <value>Merge hashlist.db into checkout…</value>
+  </data>
+  <data name="Paths_ExportHint" xml:space="preserve">
+    <value>Export the bundled database into a local Paths working tree. Only path lists are changed.</value>
+  </data>
+  <data name="Paths_PublicData" xml:space="preserve">
+    <value>Paths repository</value>
+  </data>
+  <data name="Paths_RepositoryHint" xml:space="preserve">
+    <value>Import paths, icon set remarks and version history. Personal remarks take priority.</value>
+  </data>
+  <data name="Paths_ExportingDatabase" xml:space="preserve">
+    <value>Checking database paths and merging text files…</value>
+  </data>
+  <data name="Paths_ExportSummary" xml:space="preserve">
+    <value>{0:N0} paths added in {1:N0} packs, {2:N0} invalid or conflicting entries skipped. Review changes in {3}. Nothing committed or pushed.</value>
+  </data>
+  <data name="Paths_SyncRepository" xml:space="preserve">
+    <value>Updating paths, icon set remarks and version history…</value>
+  </data>
+  <data name="Paths_ImportSummary" xml:space="preserve">
+    <value>{0:N0} paths added to the bundled database in {1:N0} packs, {2:N0} conflicts skipped. Icon set remarks and version history refreshed.</value>
+  </data>
+  <data name="Workspace_LegacyPathUpdates" xml:space="preserve">
+    <value>Update legacy signed feed on startup (only when Paths Git is disabled)</value>
+  </data>
+  <data name="Paths_ExportCustom" xml:space="preserve">
+    <value>Merge custom database…</value>
+  </data>
+</root>
