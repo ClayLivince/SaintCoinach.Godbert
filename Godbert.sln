@@ -13,15 +13,15 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SaintCoinach.Definitions", 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DotSquish", "..\SaintCoinach.V2\DotSquish\DotSquish.csproj", "{F9681545-4BEA-4FD3-9AB9-A67BD37AB36D}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SaintCoinach.Paths", "..\SaintCoinach.Paths\Core\SaintCoinach.Paths.csproj", "{B5C2D011-8AEC-4E67-81C9-833A990D1466}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SaintCoinach.Paths", "PathTools\Core\SaintCoinach.Paths.csproj", "{B5C2D011-8AEC-4E67-81C9-833A990D1466}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Scan", "..\SaintCoinach.Paths\Scan\Scan.csproj", "{A958CB01-D3EF-4303-8524-1F07734510E2}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Scan", "PathTools\Scan\Scan.csproj", "{A958CB01-D3EF-4303-8524-1F07734510E2}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SaintCoinach.Schema", "..\..\Projects\FFXIV\SaintCoinach.Schema\src\SaintCoinach.Schema\SaintCoinach.Schema.csproj", "{98B6C1C0-4B5D-4E21-9C0C-FD79F3CF883B}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SaintCoinach.Schema.Editor", "..\..\Projects\FFXIV\SaintCoinach.Schema\src\SaintCoinach.Schema.Editor\SaintCoinach.Schema.Editor.csproj", "{46265741-7266-4457-9947-F041C00BEFA7}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SaintCoinach.Distribution", "..\SaintCoinach.Paths\SaintCoinach.Distribution\SaintCoinach.Distribution.csproj", "{BE34B3B3-1376-47F6-A346-A17A42A65242}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SaintCoinach.Distribution", "PathTools\SaintCoinach.Distribution\SaintCoinach.Distribution.csproj", "{BE34B3B3-1376-47F6-A346-A17A42A65242}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <SaintCoinachRoot Condition="'$(SaintCoinachRoot)' == ''"
+      >$(MSBuildThisFileDirectory)../../../SaintCoinach.V2</SaintCoinachRoot
+    >
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="ScanTests" />
+    <ProjectReference Include="$(SaintCoinachRoot)/SaintCoinach/SaintCoinach.csproj" />
+    <ProjectReference Include="../Core/SaintCoinach.Paths.csproj" />
+  </ItemGroup>
+</Project>

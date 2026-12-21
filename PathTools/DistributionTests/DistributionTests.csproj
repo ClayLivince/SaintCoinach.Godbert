@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <SchemaRoot Condition="'$(SchemaRoot)' == ''">D:/Projects/FFXIV/SaintCoinach.Schema</SchemaRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Core/SaintCoinach.Paths.csproj" />
+    <ProjectReference Include="../SaintCoinach.Distribution/SaintCoinach.Distribution.csproj" />
+    <ProjectReference Include="$(SchemaRoot)/src/SaintCoinach.Definitions/SaintCoinach.Definitions.csproj" />
+  </ItemGroup>
+</Project>
