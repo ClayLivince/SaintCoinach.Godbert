@@ -7,13 +7,20 @@ namespace Godbert.Explorer;
 sealed class UldLayoutView : UserControl, IDisposable
 {
     readonly Dictionary<Pixels, Bitmap> bitmaps = new();
-    readonly UldElement[] elements;
+    UldElement[] elements;
+    CancellationTokenSource? reload;
     readonly ComboBox selection;
     readonly Surface surface;
     readonly Shell owner;
     readonly string name;
 
-    public UldLayoutView(Shell owner, string path, UldLayout layout)
+    public UldLayoutView(
+        Shell owner,
+        string path,
+        UldLayout layout,
+        CheckBox highResolution,
+        Func<bool, CancellationToken, UldLayout> buildLayout
+    )
     {
         this.owner = owner;
         name = Path.GetFileNameWithoutExtension(path);
@@ -44,7 +51,7 @@ sealed class UldLayoutView : UserControl, IDisposable
         };
         surface.RightTapped += (_, e) =>
         {
-            if (selection.SelectedItem is not UldElement element)
+            if (reload != null || selection.SelectedItem is not UldElement element)
                 return;
             var save = new MenuItem { Header = UiText.Explorer_ExportPNG };
             save.Click += (_, _) => owner.RunTask(() => Export(element));
@@ -61,10 +68,45 @@ sealed class UldLayoutView : UserControl, IDisposable
             }
         );
         export.IsEnabled = false;
-        selection.SelectionChanged += (_, _) => export.IsEnabled = selection.SelectedItem != null;
+        selection.SelectionChanged += (_, _) =>
+            export.IsEnabled = reload == null && selection.SelectedItem != null;
+        highResolution.IsCheckedChanged += async (_, _) =>
+        {
+            reload?.Cancel();
+            using var request = new CancellationTokenSource();
+            reload = request;
+            bool preferHighResolution = highResolution.IsChecked == true;
+            var token = request.Token;
+            export.IsEnabled = false;
+            try
+            {
+                var updated = await Task.Run(() => buildLayout(preferHighResolution, token), token);
+                token.ThrowIfCancellationRequested();
+                var selectedPath = (selection.SelectedItem as UldElement)?.Path;
+                elements = updated.Elements.Where(ValidBounds).ToArray();
+                selection.ItemsSource = elements;
+                selection.SelectedItem = elements.FirstOrDefault(element => element.Path == selectedPath);
+                ClearBitmaps();
+                surface.SetLayers(elements);
+            }
+            catch (OperationCanceledException) when (token.IsCancellationRequested) { }
+            catch (Exception error)
+            {
+                if (!token.IsCancellationRequested)
+                    owner.SetStatus(error.Message);
+            }
+            finally
+            {
+                if (reload == request)
+                {
+                    reload = null;
+                    export.IsEnabled = selection.SelectedItem != null;
+                }
+            }
+        };
         Content = GridWithRows(
             "Auto,*",
-            GridWithColumns("*,Auto,Auto", selection, viewer.ZoomSelector, export),
+            GridWithColumns("*,Auto,Auto,Auto", selection, highResolution, viewer.ZoomSelector, export),
             viewer
         );
     }
@@ -130,6 +172,14 @@ sealed class UldLayoutView : UserControl, IDisposable
             )
             .ToArray();
         var content = new Surface(this, children, true);
+        // Keep widget geometry in ULD units and rasterize the export at the highest source density.
+        int density = children
+            .Select(element =>
+                Math.Max(element.TextureScale, element.GridCells?.Max(cell => cell.Scale) ?? 1)
+            )
+            .DefaultIfEmpty(1)
+            .Max();
+        content.ScaleTo(density);
         var size = new Size(content.Width, content.Height);
         if (size.Width * size.Height > 16777216)
             throw new InvalidDataException(UiText.Explorer_LayoutTooLarge);
@@ -143,25 +193,30 @@ sealed class UldLayoutView : UserControl, IDisposable
     sealed class Surface : UldSurface
     {
         readonly UldLayoutView view;
-        readonly UldElement[] layers;
+        UldElement[] layers = [];
         readonly bool exporting;
-        readonly Rect area;
+        Rect area;
         protected override Size NaturalSize => area.Size;
 
         public Surface(UldLayoutView view, UldElement[] layers, bool exporting = false)
         {
             this.view = view;
-            this.layers = layers;
             this.exporting = exporting;
+            HorizontalAlignment = HorizontalAlignment.Left;
+            VerticalAlignment = VerticalAlignment.Top;
+            SetLayers(layers);
+        }
+
+        public void SetLayers(UldElement[] elements)
+        {
+            layers = elements;
             area = layers
                 .Select(BoundsOf)
                 .DefaultIfEmpty(new Rect(0, 0, 1, 1))
                 .Aggregate((bounds, next) => bounds.Union(next));
             if (!exporting)
                 area = area.Inflate(10);
-            HorizontalAlignment = HorizontalAlignment.Left;
-            VerticalAlignment = VerticalAlignment.Top;
-            ScaleTo(1);
+            ScaleTo(Zoom > 0 ? Zoom : 1);
         }
 
         public Point Position(Point point) => new(point.X / Zoom + area.X, point.Y / Zoom + area.Y);
@@ -284,6 +339,13 @@ sealed class UldLayoutView : UserControl, IDisposable
     }
 
     public void Dispose()
+    {
+        reload?.Cancel();
+        reload = null;
+        ClearBitmaps();
+    }
+
+    void ClearBitmaps()
     {
         foreach (var bitmap in bitmaps.Values)
             bitmap.Dispose();

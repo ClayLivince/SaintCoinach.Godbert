@@ -8,13 +8,15 @@ sealed class UldAtlas : UserControl, IDisposable
     readonly UldViewport viewer = new();
     readonly TextBlock info = CreateLabel("", 12, Muted);
     readonly Shell shell;
+    readonly CheckBox? highResolution;
     CancellationTokenSource? request;
     UldCanvas? canvas;
     bool disposed;
 
-    public UldAtlas(Shell owner, UldPage[] pages)
+    public UldAtlas(Shell owner, UldPage[] pages, CheckBox? highResolution)
     {
         shell = owner;
+        this.highResolution = highResolution;
         var page = CreateComboBox(pages);
         var presets = ViewerBackgrounds.Presets;
         var background = CreateComboBox(
@@ -33,15 +35,20 @@ sealed class UldAtlas : UserControl, IDisposable
         UpdateBackground();
         Content = GridWithRows(
             "Auto,*,Auto",
-            GridWithColumns("*,Auto,Auto", page, background, viewer.ZoomSelector),
+            highResolution == null
+                ? GridWithColumns("*,Auto,Auto", page, background, viewer.ZoomSelector)
+                : GridWithColumns("*,Auto,Auto,Auto", page, highResolution, background, viewer.ZoomSelector),
             viewer,
             info
         );
-        page.SelectionChanged += (_, _) =>
+        void Reload()
         {
-            if (page.SelectedItem is UldPage p)
-                Load(p);
-        };
+            if (page.SelectedItem is UldPage selected)
+                Load(selected);
+        }
+        page.SelectionChanged += (_, _) => Reload();
+        if (highResolution != null)
+            highResolution.IsCheckedChanged += (_, _) => Reload();
         Load(pages[0]);
     }
 
@@ -66,6 +73,7 @@ sealed class UldAtlas : UserControl, IDisposable
         if (disposed)
             return;
         Clear();
+        page = page with { PreferHighResolution = highResolution?.IsChecked == true };
         info.Text = string.Format(UiText.Common_LoadingItem, page.Path);
         request = new();
         var ct = request.Token;

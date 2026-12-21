@@ -11,6 +11,16 @@ sealed partial class ExplorerPage
     ScdFile? sound;
     AudioTrackList? tracks;
     UldAtlas? atlas;
+    bool preferHighResolutionUld;
+
+    CheckBox CreateUldResolutionSelector() =>
+        new()
+        {
+            Content = UiText.Icons_Hr1,
+            IsChecked = preferHighResolutionUld,
+            VerticalAlignment = VerticalAlignment.Center,
+        };
+
     UldLayoutView? layoutView;
     ModelViewport? model;
     PicturePane? picture;
@@ -441,30 +451,53 @@ sealed partial class ExplorerPage
                             if (font)
                                 format = "FDT";
                             ct.ThrowIfCancellationRequested();
+                            var atlasResolution =
+                                kind == AssetKind.Uld ? CreateUldResolutionSelector() : null;
+                            if (atlasResolution != null)
+                                atlasResolution.IsCheckedChanged += (_, _) =>
+                                    preferHighResolutionUld = atlasResolution.IsChecked == true;
                             if (pages.Length > 0)
                             {
-                                atlas = new UldAtlas(OwnerWindow, pages);
+                                atlas = new UldAtlas(OwnerWindow, pages, atlasResolution);
                                 Add(UiText.Explorer_Atlas, atlas);
                             }
-                            if (kind == AssetKind.Uld)
+                            if (atlasResolution != null)
                             {
                                 try
                                 {
+                                    var session = ClientSession;
+                                    var document = await Task.Run(() => UldFile.Read(bytes), ct);
+                                    UldLayout BuildLayout(bool highResolution, CancellationToken token) =>
+                                        UldLayout.Build(
+                                            document,
+                                            highResolution
+                                                ? pages
+                                                    .Select(page => page with { PreferHighResolution = true })
+                                                    .ToArray()
+                                                : pages,
+                                            session.Packs,
+                                            session.GameData,
+                                            token
+                                        );
                                     var layout = await Task.Run(
-                                        () =>
-                                            UldLayout.Build(
-                                                UldFile.Read(bytes),
-                                                pages,
-                                                ClientSession.Packs,
-                                                ClientSession.GameData,
-                                                ct
-                                            ),
+                                        () => BuildLayout(preferHighResolutionUld, ct),
                                         ct
                                     );
                                     ct.ThrowIfCancellationRequested();
                                     if (layout.Elements.Length > 0)
                                     {
-                                        layoutView = new UldLayoutView(OwnerWindow, displayPath, layout);
+                                        var layoutResolution = CreateUldResolutionSelector();
+                                        atlasResolution.IsCheckedChanged += (_, _) =>
+                                            layoutResolution.IsChecked = atlasResolution.IsChecked;
+                                        layoutResolution.IsCheckedChanged += (_, _) =>
+                                            atlasResolution.IsChecked = layoutResolution.IsChecked;
+                                        layoutView = new UldLayoutView(
+                                            OwnerWindow,
+                                            displayPath,
+                                            layout,
+                                            layoutResolution,
+                                            BuildLayout
+                                        );
                                         entries.Insert(
                                             0,
                                             new TabItem

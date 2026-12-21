@@ -313,13 +313,43 @@ sealed partial class Checks
                 selection.SelectedItem == null,
                 "Click in the layout margin clears selection after pan and zoom"
             );
-            Log("ULD layout pan, zoom, selection and component PNG OK");
+            var layoutResolution = layout
+                .GetVisualDescendants()
+                .OfType<CheckBox>()
+                .Single(box => Equals(box.Content, UiText.Icons_Hr1));
+            selection.SelectedItem = grid;
+            layoutResolution.IsChecked = true;
+            using (var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(15)))
+            {
+                while (ReferenceEquals(selection.Items[0], elements[0]))
+                    await Task.Delay(50, deadline.Token);
+            }
+            var highResolutionElements = selection.Items.OfType<UldElement>().ToArray();
+            Require(
+                elements
+                    .Select(element => (element.Path, element.Size, element.Transform))
+                    .SequenceEqual(
+                        highResolutionElements.Select(element =>
+                            (element.Path, element.Size, element.Transform)
+                        )
+                    ),
+                "HR1 changed layout geometry"
+            );
+            Require((selection.SelectedItem as UldElement)?.Path == grid.Path, "HR1 lost selected element");
+            Log("ULD layout pan, zoom, selection, HR1 geometry and component PNG OK");
             var previewTabs = layout.GetVisualAncestors().OfType<TabControl>().First();
             previewTabs.SelectedItem = previewTabs
                 .Items.OfType<TabItem>()
                 .Single(tab => tab.Header as string == UiText.Explorer_Atlas);
             for (int attempt = 0; attempt < 100 && !controls.OfType<UldCanvas>().Any(); attempt++)
                 await Task.Delay(50);
+            var atlasResolution = controls
+                .OfType<UldAtlas>()
+                .Single()
+                .GetVisualDescendants()
+                .OfType<CheckBox>()
+                .Single(box => Equals(box.Content, UiText.Icons_Hr1));
+            Require(atlasResolution.IsChecked == true, "Atlas did not follow layout resolution");
             var uldCanvas = controls.OfType<UldCanvas>().Single();
             var point = uldCanvas.TranslatePoint(new Point(50, 50), window)!.Value;
             uldCanvas.RaiseEvent(
@@ -335,8 +365,17 @@ sealed partial class Checks
                 )
             );
             Require(uldCanvas.Zoom == 0.75, "ULD zoom out");
-            Log("ULD atlas wheel OK");
+            atlasResolution.IsChecked = false;
+            Require(layoutResolution.IsChecked == false, "Layout did not follow atlas resolution");
+            Log("ULD atlas wheel and shared resolution OK");
             var atlas = await OpenPreview<UldAtlas>("common/font/axis_14.fdt");
+            Require(
+                !atlas
+                    .GetVisualDescendants()
+                    .OfType<CheckBox>()
+                    .Any(box => Equals(box.Content, UiText.Icons_Hr1)),
+                "ULD texture selector appeared on a font atlas"
+            );
             var background = atlas
                 .GetVisualDescendants()
                 .OfType<ComboBox>()
