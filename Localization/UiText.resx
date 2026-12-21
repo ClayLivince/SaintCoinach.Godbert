@@ -1371,8 +1371,8 @@ Tracks   {0}</value>
   <data name="Icons_IconsTotalCtrlToToggleShiftFor" xml:space="preserve">
     <value>{0:N0} icons    /    {1:N0} total    ·    Ctrl to toggle, Shift for range    ·    {2} selected</value>
   </data>
-  <data name="Icons_IndexedIconsHR1AndHQFallBack" xml:space="preserve">
-    <value>Indexed {0:N0} icons. HR1 and HQ fall back to the standard texture when unavailable.</value>
+  <data name="Icons_IndexedIcons" xml:space="preserve">
+    <value>Indexed {0:N0} icons.</value>
   </data>
   <data name="Icons_IndexingUIIconFolders" xml:space="preserve">
     <value>Indexing UI icon folders…</value>

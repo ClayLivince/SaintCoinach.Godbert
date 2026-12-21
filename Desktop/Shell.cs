@@ -32,8 +32,8 @@ sealed partial class Shell : Window
         cancel;
     int running;
     readonly StackPanel nav = VerticalStack();
-    readonly ComboBox clients = new() { Width = 160 };
-    readonly ComboBox languages = new() { MinWidth = 145 };
+    readonly ComboBox clients = new() { HorizontalAlignment = HorizontalAlignment.Stretch };
+    readonly ComboBox languages = new() { HorizontalAlignment = HorizontalAlignment.Stretch };
     readonly Dictionary<PageId, Button> menu = new();
     readonly CancellationTokenSource closed = new();
     PageBase? current;

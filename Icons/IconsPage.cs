@@ -188,21 +188,22 @@ sealed partial class IconsPage : PageBase
         };
         copyImage = CreateButton(UiText.Icons_CopyImage, () => RunOperation(CopyPreview));
         copyImage.IsEnabled = false;
+        var savePng = CreateButton(UiText.Common_SavePNG, () => RunOperation(() => Export(false)), true);
+        var copyId = CreateButton(UiText.Common_CopyID, () => OwnerWindow.Copy(picked.ToString()));
+        var actions = HorizontalStack(savePng, copyImage, copyId);
+        actions.Spacing = 6;
+        foreach (var button in actions.Children.OfType<Button>())
+            button.Padding = new Thickness(6, 4);
         var previewPanel = CreateCard(
             GridWithRows(
                 "Auto,*,Auto",
                 heading,
                 pane.View,
-                new WrapPanel
+                new Viewbox
                 {
-                    ItemSpacing = 6,
-                    LineSpacing = 4,
-                    Children =
-                    {
-                        CreateButton(UiText.Common_SavePNG, () => RunOperation(() => Export(false)), true),
-                        copyImage,
-                        CreateButton(UiText.Common_CopyID, () => OwnerWindow.Copy(picked.ToString())),
-                    },
+                    HorizontalAlignment = HorizontalAlignment.Left,
+                    StretchDirection = StretchDirection.DownOnly,
+                    Child = actions,
                 }
             )
         );
@@ -360,7 +361,7 @@ sealed partial class IconsPage : PageBase
             }
             if (int.TryParse(target, out int id))
                 Pick(id);
-            OwnerWindow.SetStatus(string.Format(UiText.Icons_IndexedIconsHR1AndHQFallBack, ids.Length));
+            OwnerWindow.SetStatus(string.Format(UiText.Icons_IndexedIcons, ids.Length));
         });
     }
 

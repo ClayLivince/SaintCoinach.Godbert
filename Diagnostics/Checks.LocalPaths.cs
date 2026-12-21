@@ -31,6 +31,19 @@ sealed partial class Checks
                     .Single(button => Avalonia.Automation.AutomationProperties.GetName(button) == name);
             CheckBox Toggle(string name) =>
                 controls.OfType<CheckBox>().Single(box => Equals(box.Content, name));
+            var sidebarSelectors = controls
+                .OfType<ComboBox>()
+                .Where(box =>
+                    box.GetVisualParent() is StackPanel stack
+                    && stack.Children.OfType<TextBlock>().Any(label => label.Text == UiText.Shell_GAMECLIENT)
+                )
+                .ToArray();
+            Require(
+                sidebarSelectors.Length == 2
+                    && sidebarSelectors[0].Bounds.Width > 0
+                    && sidebarSelectors[0].Bounds.Width == sidebarSelectors[1].Bounds.Width,
+                "Sidebar selector widths"
+            );
             var review = Menu(UiText.Shell_ReviewCenter);
             var definitions = Menu(UiText.Common_Definitions);
             Require(!review.IsVisible && definitions.IsVisible, "Default visibility");
