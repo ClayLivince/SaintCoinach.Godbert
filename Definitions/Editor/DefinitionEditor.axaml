@@ -1,0 +1,239 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Godbert.Definitions.Editor"
+        xmlns:local="using:Godbert.Definitions.Editor"
+        x:Class="Godbert.Definitions.Editor.DefinitionEditor"
+        x:DataType="vm:MainViewModel">
+
+  <!-- Ctrl+Z etc. inside a text box stay with the text box: it handles them first. -->
+  <UserControl.KeyBindings>
+    <KeyBinding Gesture="Ctrl+Z" Command="{Binding UndoCommand}" />
+    <KeyBinding Gesture="Ctrl+Y" Command="{Binding RedoCommand}" />
+    <KeyBinding Gesture="Ctrl+Shift+Z" Command="{Binding RedoCommand}" />
+    <KeyBinding Gesture="Ctrl+S" Command="{Binding SaveCommand}" />
+    <KeyBinding Gesture="Ctrl+Shift+S" Command="{Binding SaveAllCommand}" />
+    <KeyBinding Gesture="Alt+Up" Command="{Binding MoveUpCommand}" />
+    <KeyBinding Gesture="Alt+Down" Command="{Binding MoveDownCommand}" />
+    <KeyBinding Gesture="Ctrl+Insert" Command="{Binding InsertSlotCommand}" />
+    <KeyBinding Gesture="Ctrl+Delete" Command="{Binding DeleteSlotCommand}" />
+    <!-- Ctrl+G (new object) and Ctrl+R (new array) open dialogs: handled in code -->
+  </UserControl.KeyBindings>
+
+  <UserControl.Styles>
+    <!-- sheets without a version or with validation issues -->
+    <Style Selector="TextBlock.problem">
+      <Setter Property="Foreground" Value="#E53935" />
+    </Style>
+    <Style Selector="StackPanel.toolbar > Button">
+      <Setter Property="Padding" Value="8,3" />
+    </Style>
+    <Style Selector="TextBlock.label">
+      <Setter Property="FontSize" Value="11" />
+      <Setter Property="Opacity" Value="0.6" />
+    </Style>
+    <Style Selector="TextBlock.hint">
+      <Setter Property="FontSize" Value="11" />
+      <Setter Property="Opacity" Value="0.6" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <!-- section headers of the edit panel -->
+    <Style Selector="Border.section">
+      <Setter Property="BorderBrush" Value="#808080" />
+      <Setter Property="BorderThickness" Value="0,0,0,1" />
+      <Setter Property="Margin" Value="0,12,0,4" />
+      <Setter Property="Padding" Value="0,0,0,2" />
+    </Style>
+    <Style Selector="Border.section > TextBlock">
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="FontSize" Value="14" />
+    </Style>
+    <Style Selector="WrapPanel.buttons > Button">
+      <Setter Property="Padding" Value="8,3" />
+      <Setter Property="Margin" Value="0,0,4,4" />
+    </Style>
+  </UserControl.Styles>
+
+    <Grid ColumnDefinitions="246,6,*,Auto">
+      <!-- Sheet list -->
+      <DockPanel Grid.Column="0" Margin="0,0,6,0">
+        <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" ColumnSpacing="6" Margin="0,0,0,4">
+          <TextBox Text="{Binding Filter}" PlaceholderText="{local:EditorText Definitions_EditorFilterSheets}" />
+          <Button Grid.Column="1" x:Name="SheetFiltersButton" Classes.accent="{Binding HasSheetFilters}">
+            <Button.Flyout>
+              <Flyout Placement="BottomEdgeAlignedRight">
+                <StackPanel>
+                  <CheckBox Content="{local:EditorText Definitions_EditorEXHChangesAndNewSheets}" IsChecked="{Binding OnlyExh}" />
+                  <CheckBox Content="{local:EditorText Definitions_EditorOnlySheetsNeedingAttention}" IsChecked="{Binding OnlyNeedingAttention}" />
+                  <CheckBox Content="{local:EditorText Definitions_EditorMarkedUnknown}" IsChecked="{Binding OnlyUnknown}"
+                            ToolTip.Tip="{local:EditorText Definitions_EditorShowOnlySheetsAndColumnsMarked}" />
+                  <CheckBox Content="{local:EditorText Definitions_EditorUnknownFields}" IsChecked="{Binding UnknownFields}" />
+                  <CheckBox Content="{local:EditorText Definitions_EditorObjectPlaceholders}" IsChecked="{Binding ObjectNames}" />
+                </StackPanel>
+              </Flyout>
+            </Button.Flyout>
+          </Button>
+        </Grid>
+        <ListBox ItemsSource="{Binding Sheets}" SelectedItem="{Binding SelectedSheetItem}">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="vm:SheetItemViewModel">
+              <StackPanel>
+                <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding Badges}" FontSize="11" Opacity="0.75"
+                           Classes.problem="{Binding HasProblems}" />
+              </StackPanel>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </DockPanel>
+
+      <GridSplitter Grid.Column="1" ResizeDirection="Columns" />
+
+      <!-- Columns of the selected sheet -->
+      <DockPanel Grid.Column="2">
+        <StackPanel DockPanel.Dock="Top" Margin="4,0,4,6" Spacing="2">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <TextBlock Text="{Binding Sheet.Title, FallbackValue=''}" FontSize="18" FontWeight="SemiBold" />
+            <TextBlock Text="{local:EditorText Definitions_EditorUnsaved}" Foreground="#FB8C00" VerticalAlignment="Bottom"
+                       IsVisible="{Binding Sheet.IsDirty, FallbackValue=False}" />
+          </StackPanel>
+          <DockPanel IsVisible="{Binding HasEditError}" Margin="0,4">
+            <Button DockPanel.Dock="Right" Content="{local:EditorText Definitions_EditorDismissError}" Command="{Binding DismissErrorCommand}" />
+            <SelectableTextBlock Text="{Binding EditError}" Foreground="#EF5350" FontWeight="SemiBold" TextWrapping="Wrap" />
+          </DockPanel>
+          <TextBlock Text="{Binding Sheet.Summary, FallbackValue=''}" Opacity="0.75" TextWrapping="Wrap" />
+          <ItemsControl ItemsSource="{Binding Sheet.SheetIssues, FallbackValue={x:Null}}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="x:String">
+                <TextBlock Text="{Binding}" Foreground="#E53935" TextWrapping="Wrap" />
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <Expander Header="{local:EditorText Definitions_EditorChangedColumnsAndOffsets}" IsVisible="{Binding Sheet.HasLayoutChanges, FallbackValue=False}"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Padding="6,2">
+            <TextBox Text="{Binding Sheet.LayoutChanges, Mode=OneWay}" IsReadOnly="True" AcceptsReturn="True"
+                     FontFamily="Cascadia Mono,Consolas,monospace" Height="130" />
+          </Expander>
+          <Button Content="{local:EditorText Definitions_EditorMigrateFromEarlierVersion}" Command="{Binding MigrateCommand}" Margin="0,4,0,0"
+                  IsVisible="{Binding Sheet.CanMigrate, FallbackValue=False}"
+                  ToolTip.Tip="{local:EditorText Definitions_EditorBuildThisClientSVersionFrom}" />
+          <Border IsVisible="{Binding Sheet.HasReview, FallbackValue=False}" BorderBrush="#FB8C00" BorderThickness="1"
+                  CornerRadius="3" Padding="6,4" Margin="0,4,0,0">
+            <DockPanel>
+              <Button DockPanel.Dock="Right" VerticalAlignment="Top" Content="{local:EditorText Definitions_EditorClearReviewNotes}" Command="{Binding MarkReviewedCommand}" ToolTip.Tip="{local:EditorText Definitions_EditorClearsMigrationNotesOnlyUseThe}" />
+              <ScrollViewer MaxHeight="140">
+                <ItemsControl ItemsSource="{Binding Sheet.ReviewNotes, FallbackValue={x:Null}}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="x:String">
+                      <SelectableTextBlock Text="{Binding}" Foreground="#FB8C00" TextWrapping="Wrap" />
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </ScrollViewer>
+            </DockPanel>
+          </Border>
+          <WrapPanel Classes="buttons" Margin="0,4,0,0">
+            <Button x:Name="UndoButton" Command="{Binding UndoCommand}" />
+            <Button x:Name="RedoButton" Command="{Binding RedoCommand}" Margin="0,0,10,4" />
+            <Button x:Name="SaveSheetButton" Command="{Binding SaveCommand}" />
+            <Button x:Name="SaveAllButton" Command="{Binding SaveAllCommand}" Margin="0,0,10,4" />
+            <Button Content="{local:EditorText Definitions_EditorAutoDetect}" Command="{Binding AutoDetectCommand}"
+                    ToolTip.Tip="{local:EditorText Definitions_EditorGroupParallelArraysIntoArraysOf}" />
+            <Button Content="{Binding Sheet.ReferenceSummary, FallbackValue=''}" Click="SheetReferences"
+                    IsVisible="{Binding Sheet.HasReferences, FallbackValue=False}" />
+          </WrapPanel>
+        </StackPanel>
+        <Grid RowDefinitions="*,6,*">
+          <!-- Definition: one row per EXH column -->
+          <DataGrid Grid.Row="0" x:Name="ColumnsGrid" IsReadOnly="True" CanUserSortColumns="False" FrozenColumnCount="4"
+                    SelectionMode="Extended"
+                    GridLinesVisibility="Vertical" HeadersVisibility="Column"
+                    ItemsSource="{Binding Sheet.DisplayRows, FallbackValue={x:Null}}"
+                    SelectedItem="{Binding Sheet.SelectedRow, FallbackValue={x:Null}}" />
+
+          <GridSplitter Grid.Row="1" ResizeDirection="Rows" />
+
+          <!-- Data: one row per sheet row, headers are our names; the selected row as JSON beside it -->
+          <Grid Grid.Row="2" ColumnDefinitions="*,6,365">
+          <DockPanel Grid.Column="0">
+            <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,120,*" ColumnSpacing="6" Margin="4,2">
+              <TextBlock Grid.Column="0" Text="{local:EditorText Definitions_EditorGoToRow}" VerticalAlignment="Center" />
+              <TextBox Grid.Column="1" x:Name="GoToRowBox" PlaceholderText="{local:EditorText Definitions_EditorRowIdEnter}" />
+              <SelectableTextBlock Grid.Column="2" Text="{Binding Sheet.CellText, FallbackValue=''}"
+                                   VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+            </Grid>
+            <local:DataTableView x:Name="DataView"
+                                 Formatter="{Binding Sheet.Formatter, FallbackValue={x:Null}}"
+                                 Headers="{Binding Sheet.Headers, FallbackValue={x:Null}}"
+                                 SelectedColumn="{Binding Sheet.SelectedDataColumn, FallbackValue=-1}"
+                                 SelectedRow="{Binding Sheet.SelectedDataRow, FallbackValue=-1}" />
+          </DockPanel>
+          <GridSplitter Grid.Column="1" ResizeDirection="Columns" />
+          <DockPanel Grid.Column="2">
+            <WrapPanel DockPanel.Dock="Top" Orientation="Horizontal" ItemSpacing="6" Margin="4,2">
+              <TextBlock Text="{local:EditorText Definitions_EditorRowAsObjectBy}" VerticalAlignment="Center" />
+              <ComboBox ItemsSource="{Binding Sheet.JsonSources, FallbackValue={x:Null}}"
+                        SelectedItem="{Binding Sheet.SelectedJsonSource, FallbackValue={x:Null}}" MinWidth="110"
+                        ToolTip.Tip="{local:EditorText Definitions_EditorOursThisDefinitionExdschemaLegacyHow}" />
+              <CheckBox Content="{local:EditorText Definitions_EditorUnnamed}" IsChecked="{Binding Sheet.JsonIncludesUnnamed, FallbackValue=True}"
+                        ToolTip.Tip="{local:EditorText Definitions_EditorAlsoShowColumnsWithoutAName}" />
+            </WrapPanel>
+            <TextBox Text="{Binding Sheet.RowJson, FallbackValue=''}" IsReadOnly="True" AcceptsReturn="True"
+                     FontFamily="Cascadia Mono,Consolas,monospace" FontSize="12" TextWrapping="NoWrap"
+                     ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto" />
+          </DockPanel>
+          </Grid>
+        </Grid>
+      </DockPanel>
+
+      <!-- Edit panel: opened from the context menu ("Edit…"), closed with × -->
+      <Border Grid.Column="3" Width="330" IsVisible="{Binding ShowEditPanel}" BorderBrush="#808080" BorderThickness="1,0,0,0" Margin="6,0,0,0">
+      <ScrollViewer Margin="8,0,8,0">
+        <StackPanel Spacing="4">
+          <DockPanel>
+            <Button DockPanel.Dock="Right" Content="{local:EditorText Definitions_EditorDismissError}" Command="{Binding CloseEditPanelCommand}" Padding="8,0" ToolTip.Tip="{local:EditorText Definitions_EditorCloseTheEditPanel}" />
+            <TextBlock Text="{Binding EditTarget}" TextWrapping="Wrap" FontWeight="SemiBold" VerticalAlignment="Center" />
+          </DockPanel>
+
+          <Border Classes="section"><TextBlock Text="{local:EditorText Definitions_EditorField}" /></Border>
+          <TextBlock Classes="label" Text="{local:EditorText Definitions_EditorNameEnterApplies}" />
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="4">
+            <TextBox x:Name="NameBox" Text="{Binding EditName}" />
+            <Button Grid.Column="1" Content="{local:EditorText Definitions_EditorApply}" Command="{Binding ApplyNameCommand}" />
+          </Grid>
+          <TextBlock Classes="label" Text="{local:EditorText Definitions_EditorConverter}" />
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="4">
+            <TextBlock Text="{Binding ConverterDescription}" TextWrapping="Wrap"
+                       FontFamily="Cascadia Mono,Consolas,monospace" VerticalAlignment="Center" />
+            <Button Grid.Column="1" x:Name="ChooseConverterButton" Content="{local:EditorText Definitions_EditorEdit}" VerticalAlignment="Top" />
+          </Grid>
+          <TextBlock Classes="label" Text="{local:EditorText Definitions_EditorFieldCommentV2AndLegacy}" />
+          <TextBox Text="{Binding EditComment}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="48" />
+          <TextBlock Classes="label" Text="{local:EditorText Definitions_EditorEXDSchemaCommentBlankInheritsFieldComment}" />
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="4">
+            <TextBox Text="{Binding EditExdComment}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="48" />
+            <Button Grid.Column="1" Content="{local:EditorText Definitions_EditorApply}" Command="{Binding ApplyCommentCommand}" VerticalAlignment="Top" />
+          </Grid>
+
+          <Border Classes="section"><TextBlock Text="{local:EditorText Definitions_EditorObject}" /></Border>
+          <TextBlock Text="{Binding CurrentGroup}" TextWrapping="Wrap" />
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="4" IsVisible="{Binding IsInGroup}">
+            <TextBox Text="{Binding EditGroupName}" PlaceholderText="{local:EditorText Definitions_EditorObjectName}" />
+            <Button Grid.Column="1" Content="{local:EditorText Definitions_EditorRenameObject}" Command="{Binding RenameGroupCommand}" />
+          </Grid>
+
+          <Border Classes="section"><TextBlock Text="{local:EditorText Definitions_EditorDetails}" /></Border>
+          <ItemsControl ItemsSource="{Binding Sheet.Details, FallbackValue={x:Null}}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:DetailLine">
+                <StackPanel Margin="0,0,0,8">
+                  <TextBlock Text="{Binding Label}" FontSize="11" Opacity="0.6" />
+                  <SelectableTextBlock Text="{Binding Value}" TextWrapping="Wrap" />
+                </StackPanel>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </ScrollViewer>
+      </Border>
+    </Grid>
+</UserControl>

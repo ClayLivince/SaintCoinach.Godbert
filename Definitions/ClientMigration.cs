@@ -1,20 +1,29 @@
-using SaintCoinach.Schema.Editing;
+using Godbert.Workspace;
 using SaintCoinach.Schema.Formats.V2;
 using SaintCoinach.Schema.GameData;
 using SaintCoinach.Schema.Layout;
 using SaintCoinach.Schema.Migration;
 using SaintCoinach.Schema.Model;
 
-namespace Godbert;
+namespace Godbert.Definitions;
 
 internal sealed record ClientMigration(string Folder, int Migrated, int Pending, int NewSheets)
 {
-    public static ClientMigration Create(string client, string source, string oldPath, ExcelLanguage language,
-        CancellationToken token, IProgress<string> progress)
+    public static ClientMigration Create(
+        string client,
+        string source,
+        string oldPath,
+        ExcelLanguage language,
+        CancellationToken token,
+        IProgress<string> progress
+    )
     {
         var parent = Path.Combine(Settings.Folder, "Migrations");
         Directory.CreateDirectory(parent);
-        var folder = Path.Combine(parent, $"{Path.GetFileName(client)}-{DateTime.UtcNow:yyyyMMdd-HHmmss}-{Guid.NewGuid():N}");
+        var folder = Path.Combine(
+            parent,
+            $"{Path.GetFileName(client)}-{DateTime.UtcNow:yyyyMMdd-HHmmss}-{Guid.NewGuid():N}"
+        );
         var staging = folder + ".partial";
         Directory.CreateDirectory(staging);
         try
@@ -22,7 +31,8 @@ internal sealed record ClientMigration(string Folder, int Migrated, int Pending,
             foreach (var sub in new[] { "", "layouts", "config" })
             {
                 var from = Path.Combine(source, sub);
-                if (!Directory.Exists(from)) continue;
+                if (!Directory.Exists(from))
+                    continue;
                 var to = Path.Combine(staging, sub);
                 Directory.CreateDirectory(to);
                 foreach (var file in Directory.EnumerateFiles(from, "*.json"))
@@ -31,16 +41,22 @@ internal sealed record ClientMigration(string Folder, int Migrated, int Pending,
                     File.Copy(file, Path.Combine(to, Path.GetFileName(file)));
                 }
             }
-            int migrated = 0, pending = 0, added = 0;
+            int migrated = 0,
+                pending = 0,
+                added = 0;
             var report = new List<string> { "Sheet\tResult\tEXH\tDetails" };
-            using var ws = Workspace.Open(client, staging, clientView: true);
+            using var ws = SaintCoinach.Schema.Editing.Workspace.Open(client, staging, clientView: true);
             GameExcel? OpenPrevious()
             {
-                if (!Directory.Exists(oldPath)) return null;
-                try { return new GameExcel(oldPath); }
+                if (!Directory.Exists(oldPath))
+                    return null;
+                try
+                {
+                    return new GameExcel(oldPath);
+                }
                 catch (Exception e) when (e is not (OperationCanceledException or OutOfMemoryException))
                 {
-                    Settings.Log($"Cannot sample previous client: {e.Message}");
+                    Settings.Log(string.Format(UiText.Definitions_CannotSamplePreviousClient, e.Message));
                     return null;
                 }
             }
@@ -51,23 +67,32 @@ internal sealed record ClientMigration(string Folder, int Migrated, int Pending,
             {
                 token.ThrowIfCancellationRequested();
                 void Record(string state, string details) =>
-                    report.Add($"{name}\t{state}\t{layout.Fingerprint}\t{details.ReplaceLineEndings(" ").Replace('\t',' ')}");
+                    report.Add(
+                        $"{name}\t{state}\t{layout.Fingerprint}\t{details.ReplaceLineEndings(" ").Replace('\t', ' ')}"
+                    );
                 try
                 {
                     if (!ws.Definitions.TryGetValue(name, out var definition))
                     {
-                        added++; Record("New", "Raw columns"); continue;
+                        added++;
+                        Record("New", "Raw columns");
+                        continue;
                     }
                     if (definition.FindVersion(layout.Fingerprint) != null)
                     {
                         var check = DefinitionCheck.Inspect(staging, layout, definition);
-                        if (!check.Compatible) pending++;
+                        if (!check.Compatible)
+                            pending++;
                         Record(check.Status.ToString(), check.Difference?.Summary ?? "");
                         continue;
                     }
-                    progress.Report("Migrating " + name);
+                    progress.Report(string.Format(UiText.Definitions_Migrating, name));
                     DataSample? old = samples?.GetValueOrDefault(name);
-                    if (previous != null && previous.AllSheetNames.Contains(name) && previous.GetHeader(name) is {} h)
+                    if (
+                        previous != null
+                        && previous.AllSheetNames.Contains(name)
+                        && previous.GetHeader(name) is { } h
+                    )
                     {
                         var baseline = SheetLayout.FromHeader(h);
                         if (definition.FindVersion(baseline.Fingerprint) != null)
@@ -76,15 +101,26 @@ internal sealed record ClientMigration(string Folder, int Migrated, int Pending,
                             old = DataSample.FromGame(previous, name, language);
                         }
                     }
-                    var result = VersionMigrator.MigrateSheet(definition, layouts, layout,
-                        old == null ? null : new Dictionary<uint,DataSample> { [old.Fingerprint] = old },
-                        sample => DataSample.FromGame(ws.Excel, name, sample.Language, sample.Keys))
-                        ?? throw new InvalidDataException("No matching baseline. Supply the previous client under Old data.");
+                    var result =
+                        VersionMigrator.MigrateSheet(
+                            definition,
+                            layouts,
+                            layout,
+                            old == null ? null : new Dictionary<uint, DataSample> { [old.Fingerprint] = old },
+                            sample => DataSample.FromGame(ws.Excel, name, sample.Language, sample.Keys)
+                        ) ?? throw new InvalidDataException(UiText.Definitions_MigrationBaselineRequired);
                     if (result.Version.Fields.Count == 0 && definition.Versions.Any(v => v.Fields.Count > 0))
-                        throw new InvalidDataException("No fields could be aligned.");
+                        throw new InvalidDataException(UiText.Definitions_NoFieldsCouldBeAligned);
                     var issues = DefinitionResolver.ValidateDetailed(name, result.Version, layout);
-                    if (issues.Count > 0) throw new InvalidDataException(issues[0].Message);
-                    string note = $"Migrated from EXH {result.FromFingerprint}. {result.Mapping.RowsCompared} shared rows, {result.FieldsKept} fields kept, {result.FieldsRemoved} removed. Review before publishing.";
+                    if (issues.Count > 0)
+                        throw new InvalidDataException(issues[0].Message);
+                    string note = string.Format(
+                        UiText.Definitions_MigrationSummary,
+                        result.FromFingerprint,
+                        result.Mapping.RowsCompared,
+                        result.FieldsKept,
+                        result.FieldsRemoved
+                    );
                     result.Version.Review.Insert(0, note);
                     definition.Versions.Add(result.Version);
                     LayoutSnapshot.Write(layouts, layout);
@@ -96,9 +132,18 @@ internal sealed record ClientMigration(string Folder, int Migrated, int Pending,
                     migrated++;
                     Record("Review", note);
                 }
-                catch (Exception ex) when (ex is not (OutOfMemoryException or OperationCanceledException or UnauthorizedAccessException or IOException))
+                catch (Exception ex)
+                    when (ex
+                            is not (
+                                OutOfMemoryException
+                                or OperationCanceledException
+                                or UnauthorizedAccessException
+                                or IOException
+                            )
+                    )
                 {
-                    pending++; Record("Skipped", ex.Message);
+                    pending++;
+                    Record("Skipped", ex.Message);
                 }
             }
             token.ThrowIfCancellationRequested();
@@ -106,6 +151,10 @@ internal sealed record ClientMigration(string Folder, int Migrated, int Pending,
             Directory.Move(staging, folder);
             return new(folder, migrated, pending, added);
         }
-        finally { if (Directory.Exists(staging)) Directory.Delete(staging, true); }
+        finally
+        {
+            if (Directory.Exists(staging))
+                Directory.Delete(staging, true);
+        }
     }
 }
