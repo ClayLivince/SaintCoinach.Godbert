@@ -1,5 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+    <DefaultItemExcludes>$(DefaultItemExcludes);PathTools/**</DefaultItemExcludes>
     <TargetFramework>net10.0</TargetFramework>
     <ApplicationIcon>Godbert.ico</ApplicationIcon>
     <OutputType>WinExe</OutputType>
@@ -7,24 +8,59 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
-    <SaintCoinachRoot Condition="'$(SaintCoinachRoot)' == ''">$(MSBuildThisFileDirectory)../SaintCoinach.V2</SaintCoinachRoot>
-    <SchemaRoot Condition="'$(SchemaRoot)' == '' and Exists('$(MSBuildThisFileDirectory)../SaintCoinach.Schema/src')">$(MSBuildThisFileDirectory)../SaintCoinach.Schema</SchemaRoot>
+    <SaintCoinachRoot Condition="'$(SaintCoinachRoot)' == ''"
+      >$(MSBuildThisFileDirectory)../SaintCoinach.V2</SaintCoinachRoot
+    >
+    <SchemaRoot
+      Condition="'$(SchemaRoot)' == '' and Exists('$(MSBuildThisFileDirectory)../SaintCoinach.Schema/src')"
+      >$(MSBuildThisFileDirectory)../SaintCoinach.Schema</SchemaRoot
+    >
     <SchemaRoot Condition="'$(SchemaRoot)' == ''">D:/Projects/FFXIV/SaintCoinach.Schema</SchemaRoot>
-    <RestoreFallbackFolders Condition="Exists('$(MSBuildThisFileDirectory)../nuget/nvorbis')">$(MSBuildThisFileDirectory)../nuget</RestoreFallbackFolders>
+    <RestoreFallbackFolders Condition="Exists('$(MSBuildThisFileDirectory)../nuget/nvorbis')"
+      >$(MSBuildThisFileDirectory)../nuget</RestoreFallbackFolders
+    >
+    <GodbertBuilt Condition="'$(GodbertBuilt)' == ''"
+      >$([System.DateTime]::Now.ToString('yyMMdd-HHmm'))</GodbertBuilt
+    >
     <NuGetAudit>false</NuGetAudit>
   </PropertyGroup>
   <ItemGroup>
+    <EmbeddedResource Update="Localization/UiText.resx">
+      <StronglyTypedLanguage>C#</StronglyTypedLanguage>
+      <StronglyTypedNamespace>Godbert.Localization</StronglyTypedNamespace>
+      <StronglyTypedClassName>UiText</StronglyTypedClassName>
+      <StronglyTypedFileName>$(IntermediateOutputPath)UiText.g.cs</StronglyTypedFileName>
+    </EmbeddedResource>
+    <AvaloniaResource Include="res/*.png;res/main_hand;res/off_hand;res/head;res/body;res/gloves;res/lower_body;res/feet;res/ear;res/neck;res/bracelet;res/rings" />
     <AvaloniaResource Include="Assets/fa-solid-900.ttf" />
-    <None Update="Assets/FontAwesome-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-    <AssemblyMetadata Include="GodbertBuilt" Value="$([System.DateTime]::Now.ToString('yyMMdd-HHmm'))" />
+    <None
+      Update="Assets/FontAwesome-LICENSE.txt"
+      CopyToOutputDirectory="PreserveNewest"
+      CopyToPublishDirectory="PreserveNewest"
+    />
+    <AssemblyMetadata Include="GodbertBuilt" Value="$(GodbertBuilt)" />
     <EmbeddedResource Include="Godbert.ico" LogicalName="Godbert.ico" />
-    <None Update="IconRemarks.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-    <None Update="Godbert.local.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Never" />
-    <ProjectReference Include="../SaintCoinach.Paths/SaintCoinach.Distribution/SaintCoinach.Distribution.csproj" />
-    <ProjectReference Include="../SaintCoinach.Paths/Core/SaintCoinach.Paths.csproj" />
-    <ProjectReference Include="../SaintCoinach.Paths/Scan/Scan.csproj" />
+    <None
+      Update="hashlist.db"
+      CopyToOutputDirectory="PreserveNewest"
+      CopyToPublishDirectory="PreserveNewest"
+    />
+    <None
+      Update="IconRemarks.json"
+      CopyToOutputDirectory="PreserveNewest"
+      CopyToPublishDirectory="PreserveNewest"
+    />
+    <None
+      Update="Godbert.local.json"
+      CopyToOutputDirectory="PreserveNewest"
+      CopyToPublishDirectory="Never"
+    />
+    <ProjectReference Include="PathTools/SaintCoinach.Distribution/SaintCoinach.Distribution.csproj" />
+    <ProjectReference Include="PathTools/Core/SaintCoinach.Paths.csproj" />
+    <ProjectReference Include="PathTools/Scan/Scan.csproj" />
     <ProjectReference Include="$(SaintCoinachRoot)/SaintCoinach/SaintCoinach.csproj" />
-    <ProjectReference Include="$(SchemaRoot)/src/SaintCoinach.Schema.Editor/SaintCoinach.Schema.Editor.csproj" />
+    <ProjectReference Include="$(SchemaRoot)/src/SaintCoinach.Schema/SaintCoinach.Schema.csproj" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
     <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="6.0.0" />
     <PackageReference Include="SharpDX.Direct3D11" Version="4.2.0" />
     <PackageReference Include="SharpDX.D3DCompiler" Version="4.2.0" />
@@ -35,8 +71,33 @@
     <PackageReference Include="Microsoft.Data.Sqlite.Core" Version="8.0.10" />
     <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="2.1.6" />
   </ItemGroup>
-  <Target Name="CreatePortableZip" AfterTargets="Build"
-          Condition="'$(OS)' == 'Windows_NT' and '$(DesignTimeBuild)' != 'true' and '$(AutoPackage)' != 'false' and '$(IsCrossTargetingBuild)' != 'true' and '$(RuntimeIdentifier)' != 'win-arm64'">
-    <Exec WorkingDirectory="$(MSBuildProjectDirectory)" Command="powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)/Package.ps1&quot; -Configuration &quot;$(Configuration)&quot;" />
+  <!-- The portable apphost resolves the managed entry point and runtime relative to the launcher. -->
+  <Target
+    Name="CreatePortableLauncher"
+    AfterTargets="Publish"
+    Condition="'$(PortableLauncher)' != ''"
+  >
+    <CreateAppHost
+      AppHostSourcePath="$(AppHostSourcePath)"
+      AppHostDestinationPath="$(PortableLauncher)"
+      AppBinaryName="lib\$(AssemblyName)$(TargetExt)"
+      IntermediateAssembly="@(IntermediateAssembly->'%(FullPath)')"
+      WindowsGraphicalUserInterface="true"
+      Retries="$(CopyRetryCount)"
+      RetryDelayMilliseconds="$(CopyRetryDelayMilliseconds)"
+    />
+  </Target>
+  <Target
+    Name="CreatePortableZip"
+    AfterTargets="Build"
+    Condition="'$(Configuration)' == 'Release' and '$(OS)' == 'Windows_NT' and '$(DesignTimeBuild)' != 'true' and '$(AutoPackage)' != 'false' and '$(IsCrossTargetingBuild)' != 'true' and '$(RuntimeIdentifier)' != 'win-arm64'"
+  >
+    <Exec
+      WorkingDirectory="$(MSBuildProjectDirectory)"
+      UseUtf8Encoding="Never"
+      StdOutEncoding="utf-8"
+      StdErrEncoding="utf-8"
+      Command="powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File Package.ps1 -Configuration &quot;$(Configuration)&quot; -BuildVersion &quot;$(GodbertBuilt)&quot; -FromMSBuild"
+    />
   </Target>
 </Project>
