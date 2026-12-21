@@ -207,7 +207,7 @@ sealed class PathsPage : PageBase
         var token = BeginOperation(UiText.Paths_SyncRepository);
         using var operationProgress = OwnerWindow.TrackProgress(token);
         details.Text = UiText.Paths_SyncRepository;
-        var result = await settings.Git.SyncPaths(settings, token);
+        var result = await settings.Git.SyncPaths(settings, token, operationProgress.ReportStage);
         if (!settings.TrySave())
             throw new IOException(UiText.Definitions_SettingsFailed);
         Refresh();

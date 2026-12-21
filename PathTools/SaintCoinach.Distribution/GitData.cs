@@ -6,7 +6,54 @@ namespace SaintCoinach.Distribution;
 // Only managed clones are updated. A supplied checkout is always read as-is.
 public static class GitData
 {
-    static async Task<string> Git(string cwd, CancellationToken ct, params string[] args)
+    static Task<string> Git(string cwd, CancellationToken ct, params string[] args) =>
+        RunGit(cwd, ct, null, args);
+
+    // Git writes progress to stderr, using carriage returns between updates. Keep
+    // diagnostic messages for failures without including every percentage in the error.
+    static async Task<string> ReadMessages(StreamReader reader, Action<int, int> report)
+    {
+        var messages = new StringBuilder();
+        const string receiving = "Receiving objects:";
+        while (await reader.ReadLineAsync().ConfigureAwait(false) is { } line)
+        {
+            if (line.StartsWith(receiving, StringComparison.Ordinal))
+            {
+                int start = line.IndexOf('(');
+                int end = line.IndexOf(')');
+                if (start >= 0 && end > start)
+                {
+                    var counts = line[(start + 1)..end].Split('/');
+                    if (
+                        counts.Length == 2
+                        && int.TryParse(counts[0], out int received)
+                        && int.TryParse(counts[1], out int total)
+                        && total > 0
+                        && received >= 0
+                        && received <= total
+                    )
+                    {
+                        report(received, total);
+                        continue;
+                    }
+                }
+            }
+            if (
+                !line.Contains("% (", StringComparison.Ordinal)
+                || line.StartsWith("fatal:", StringComparison.Ordinal)
+                || line.StartsWith("error:", StringComparison.Ordinal)
+            )
+                messages.AppendLine(line);
+        }
+        return messages.ToString();
+    }
+
+    static async Task<string> RunGit(
+        string cwd,
+        CancellationToken ct,
+        Action<int, int>? report,
+        params string[] args
+    )
     {
         var start = new ProcessStartInfo(
             GitRuntime.Find() ?? throw new FileNotFoundException("Install Git or use MinGit.")
@@ -40,9 +87,18 @@ public static class GitData
                 "core.autocrlf=false",
                 "-c",
                 "protocol.ext.allow=never",
-            }.Concat(args)
+            }
         )
             start.ArgumentList.Add(arg);
+        start.ArgumentList.Add(args[0]);
+        if (report != null)
+        {
+            start.Environment["LC_ALL"] = "C";
+            start.ArgumentList.Add("--progress");
+            report(0, 0);
+        }
+        foreach (var argument in args.Skip(1))
+            start.ArgumentList.Add(argument);
         using var p = Process.Start(start) ?? throw new IOException("Install Git to fetch data.");
         using var stop = ct.Register(() =>
         {
@@ -53,11 +109,13 @@ public static class GitData
             catch (InvalidOperationException) { }
         });
         var output = p.StandardOutput.ReadToEndAsync();
-        var errors = p.StandardError.ReadToEndAsync();
+        var errors =
+            report == null ? p.StandardError.ReadToEndAsync() : ReadMessages(p.StandardError, report);
         await p.WaitForExitAsync();
         ct.ThrowIfCancellationRequested();
+        var diagnostics = await errors;
         if (p.ExitCode != 0)
-            throw new IOException((await errors).Trim());
+            throw new IOException(diagnostics.Trim());
         return (await output).Trim();
     }
 
@@ -65,7 +123,8 @@ public static class GitData
         string source,
         string root,
         CancellationToken ct,
-        string? branch = null
+        string? branch = null,
+        Action<int, int>? report = null
     )
     {
         if (Path.IsPathFullyQualified(source))
@@ -104,7 +163,7 @@ public static class GitData
                 if (branch != null)
                     args.AddRange(["--branch", branch]);
                 args.AddRange(["--", source, tmp]);
-                await Git(root, token, args.ToArray());
+                await RunGit(root, token, report, args.ToArray());
                 Directory.Move(tmp, folder);
             }
             finally
@@ -124,7 +183,7 @@ public static class GitData
             if (await Git(folder, token, "status", "--porcelain") != "")
                 throw new IOException("Local edits detected. Git update skipped: " + folder);
             var head = await Git(folder, token, "rev-parse", "HEAD");
-            await Git(folder, token, "fetch", "--no-tags", "origin");
+            await RunGit(folder, token, report, "fetch", "--no-tags", "origin");
             var target = await Git(folder, token, "rev-parse", "@{upstream}");
             if (head != target)
             {
@@ -134,9 +193,10 @@ public static class GitData
             }
         }
         if (branch == "v2")
-            await Git(
+            await RunGit(
                 folder,
                 token,
+                report,
                 "fetch",
                 "--prune",
                 "--no-tags",

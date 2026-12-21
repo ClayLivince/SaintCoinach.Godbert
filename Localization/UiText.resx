@@ -406,6 +406,15 @@ Missing · incomplete outfit or missing base body</value>
   <data name="Common_UnknownExVersion" xml:space="preserve">
     <value>Unknown ExVersion</value>
   </data>
+  <data name="Workspace_GitDefinitions" xml:space="preserve">
+    <value>Git · Definitions</value>
+  </data>
+  <data name="Workspace_GitPaths" xml:space="preserve">
+    <value>Git · Paths</value>
+  </data>
+  <data name="Workspace_PathPacks" xml:space="preserve">
+    <value>Path packs</value>
+  </data>
   <data name="Common_UpdatingGitData" xml:space="preserve">
     <value>Updating Git data…</value>
   </data>

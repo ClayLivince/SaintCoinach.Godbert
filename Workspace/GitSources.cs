@@ -55,27 +55,28 @@ sealed class GitSources
             AutoUpdate = true,
         };
 
-    internal async Task<PathMergeResult> SyncPaths(Settings settings, CancellationToken token)
+    internal async Task<PathMergeResult> SyncPaths(
+        Settings settings,
+        CancellationToken token,
+        Action<string, int, int>? progress = null
+    )
     {
-        var source = Paths == "" ? ProjectPaths : Paths;
-        var checkout = await GitData.Sync(source, Cache, token, "main");
-        var paths = settings.Paths ??= new();
-        var result = await Task.Run(
-            () =>
-            {
-                PathFeed.FromCheckout(checkout);
-                var versions = GitVersion.List(checkout);
-                var merged = HashListDatabase.ImportRepository(checkout, HashListDatabase.BundledPath, token);
-                foreach (var version in versions)
-                {
-                    token.ThrowIfCancellationRequested();
-                    VersionStore.Import(settings.VersionDirectory, version, token);
-                }
-                return merged;
-            },
-            token
+        var configuredSource = Paths;
+        var source = configuredSource == "" ? ProjectPaths : configuredSource;
+        var checkout = await GitData.Sync(
+            source,
+            Cache,
+            token,
+            "main",
+            (done, total) => progress?.Invoke(UiText.Workspace_GitPaths, done, total)
         );
+        if (Paths != configuredSource)
+            throw new OperationCanceledException();
+        var result = await ImportPaths(settings, checkout, token, progress);
+        if (Paths != configuredSource)
+            return result;
         Paths = source;
+        var paths = settings.Paths ??= new();
         paths.GitRoot = checkout;
         VersionRoot = checkout;
         settings.LoadPublicRemarks();
@@ -83,7 +84,43 @@ sealed class GitSources
         return result;
     }
 
-    public async Task<string> Sync(Settings p, CancellationToken ct)
+    static Task<PathMergeResult> ImportPaths(
+        Settings settings,
+        string checkout,
+        CancellationToken token,
+        Action<string, int, int>? progress
+    )
+    {
+        return Task.Run(
+            () =>
+            {
+                PathFeed.FromCheckout(checkout);
+                var versions = GitVersion.List(checkout);
+                var merged = HashListDatabase.ImportRepository(
+                    checkout,
+                    HashListDatabase.BundledPath,
+                    token,
+                    (done, total) => progress?.Invoke(UiText.Workspace_PathPacks, done, total)
+                );
+                for (int index = 0; index < versions.Length; index++)
+                {
+                    token.ThrowIfCancellationRequested();
+                    progress?.Invoke(UiText.Common_Versions, index, versions.Length);
+                    VersionStore.Import(settings.VersionDirectory, versions[index], token);
+                }
+                if (versions.Length > 0)
+                    progress?.Invoke(UiText.Common_Versions, versions.Length, versions.Length);
+                return merged;
+            },
+            token
+        );
+    }
+
+    public async Task<string> Sync(
+        Settings p,
+        CancellationToken ct,
+        Action<string, int, int>? progress = null
+    )
     {
         var notes = new System.Collections.Concurrent.ConcurrentQueue<string>();
         var updates = new List<Task>();
@@ -101,14 +138,22 @@ sealed class GitSources
                 Settings.Log(message);
             }
         }
-        if (Definitions != "")
+        var definitionSource = Definitions;
+        if (definitionSource != "")
             updates.Add(
                 Update(
                     UiText.Common_Definitions,
                     async () =>
                     {
                         var root = Path.Combine(
-                            await GitData.Sync(Definitions, Cache, ct, "v2"),
+                            await GitData.Sync(
+                                definitionSource,
+                                Cache,
+                                ct,
+                                "v2",
+                                (done, total) =>
+                                    progress?.Invoke(UiText.Workspace_GitDefinitions, done, total)
+                            ),
                             "Definitions"
                         );
                         await Task.Run(
@@ -119,12 +164,13 @@ sealed class GitSources
                             },
                             ct
                         );
-                        DefinitionRoot = root;
+                        if (Definitions == definitionSource)
+                            DefinitionRoot = root;
                     }
                 )
             );
         if (Paths != "")
-            updates.Add(Update(UiText.Workspace_PublicData, () => SyncPaths(p, ct)));
+            updates.Add(Update(UiText.Workspace_PublicData, () => SyncPaths(p, ct, progress)));
         await Task.WhenAll(updates);
         ct.ThrowIfCancellationRequested();
         p.Save();

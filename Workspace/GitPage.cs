@@ -122,7 +122,9 @@ sealed class GitPage : PageBase
                 return;
             }
             sync.Text = UiText.Workspace_ReadingGitSources;
-            sync.Text = await git.Sync(p, BeginOperation(UiText.Common_UpdatingGitData));
+            var token = BeginOperation(UiText.Common_UpdatingGitData);
+            using var progress = w.TrackProgress(token);
+            sync.Text = await git.Sync(p, token, progress.ReportStage);
             if (d != "" && p.Definitions != "")
                 sync.Text += UiText.Workspace_LocalDefinitionOverrideActive;
             Reload();

@@ -11,7 +11,7 @@ sealed partial class Shell
         VerticalAlignment = VerticalAlignment.Center,
         IsVisible = false,
     };
-    StatusProgress? activeProgress;
+    readonly List<StatusProgress> progressOperations = new();
 
     Grid CreateStatusBar()
     {
@@ -32,9 +32,10 @@ sealed partial class Shell
     internal StatusProgress TrackProgress(CancellationToken token, bool background = false)
     {
         var operation = new StatusProgress(this, token);
-        if (background && activeProgress != null)
-            return operation;
-        activeProgress = operation;
+        if (background)
+            progressOperations.Insert(0, operation);
+        else
+            progressOperations.Add(operation);
         operation.Update(0, 0);
         return operation;
     }
@@ -42,32 +43,48 @@ sealed partial class Shell
     // Worker callbacks can arrive after cancellation or after a new scan has replaced this one.
     internal sealed class StatusProgress(Shell shell, CancellationToken token) : IDisposable
     {
-        public void Report(int completed, int total)
+        bool IsCancelled => token.IsCancellationRequested;
+        int lastCompleted;
+        int lastTotal;
+        string lastLabel = "";
+
+        public void Report(int completed, int total) => ReportStage("", completed, total);
+
+        public void ReportStage(string label, int completed, int total)
         {
             if (!token.IsCancellationRequested)
-                Dispatcher.UIThread.Post(() => Update(completed, total));
+                Dispatcher.UIThread.Post(() => Update(completed, total, label));
         }
 
-        internal void Update(int completed, int total)
+        internal void Update(int completed, int total, string label = "")
         {
-            if (shell.activeProgress != this || token.IsCancellationRequested)
+            lastCompleted = completed;
+            lastTotal = total;
+            lastLabel = label;
+            if (shell.progressOperations.LastOrDefault() != this || token.IsCancellationRequested)
                 return;
             var progress = shell.operationProgress;
             progress.IsVisible = true;
             progress.IsIndeterminate = total <= 0;
-            shell.progressCount.IsVisible = total > 0;
+            shell.progressCount.IsVisible = total > 0 || label.Length != 0;
+            shell.progressCount.Text = label;
             if (total > 0)
             {
                 progress.Value = 100d * completed / total;
-                shell.progressCount.Text = $"{completed:N0} / {total:N0}";
+                shell.progressCount.Text = $"{label}  {completed:N0} / {total:N0}".TrimStart();
             }
         }
 
         public void Dispose()
         {
-            if (shell.activeProgress != this)
+            if (!shell.progressOperations.Remove(this))
                 return;
-            shell.activeProgress = null;
+            shell.progressOperations.RemoveAll(operation => operation.IsCancelled);
+            if (shell.progressOperations.LastOrDefault() is { } previous)
+            {
+                previous.Update(previous.lastCompleted, previous.lastTotal, previous.lastLabel);
+                return;
+            }
             shell.operationProgress.IsIndeterminate = false;
             shell.operationProgress.IsVisible = shell.progressCount.IsVisible = false;
         }
