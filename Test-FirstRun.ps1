@@ -1,11 +1,25 @@
 param([switch]$PrepareOnly)
 
 $ErrorActionPreference = 'Stop'
-$package = Get-ChildItem -LiteralPath (Split-Path $PSScriptRoot -Parent) -File -Filter 'Godbert-win-x64-??????-????.zip' |
-    Where-Object { $_.Name -match '^Godbert-win-x64-[0-9]{6}-[0-9]{4}\.zip$' } |
-    Sort-Object Name -Descending |
-    Select-Object -First 1
-if (!$package) { throw 'Build the portable Godbert package first.' }
+$archive = Join-Path (Split-Path $PSScriptRoot -Parent) 'Godbert-archive'
+function Get-LatestWindowsPackage {
+    if (!(Test-Path -LiteralPath $archive -PathType Container)) { return }
+    $versions = Get-ChildItem -LiteralPath $archive -Directory |
+        Where-Object { $_.Name -match '^[0-9]{6}-[0-9]{4}$' } |
+        Sort-Object Name -Descending
+    foreach ($version in $versions) {
+        $stem = "Godbert-win-x64-$($version.Name)"
+        $package = Get-ChildItem -LiteralPath $version.FullName -File -Filter "$stem*.zip" |
+            Where-Object { $_.BaseName -match "^$stem(-r[0-9]+)?$" } |
+            Sort-Object -Property {
+                if ($_.BaseName -match '-r([0-9]+)$') { [int]$Matches[1] } else { 1 }
+            } -Descending |
+            Select-Object -First 1
+        if ($package) { return $package }
+    }
+}
+$package = Get-LatestWindowsPackage
+if (!$package) { throw "No Windows x64 package in $archive. Build Godbert in Release first." }
 
 # Each run gets its own executable, database, Git checkout and profile.
 $folder = Join-Path ([IO.Path]::GetTempPath()) ('GB-' + [guid]::NewGuid().ToString('N').Substring(0, 10))
@@ -25,7 +39,7 @@ if (![Text.Encoding]::ASCII.GetString($assembly).Contains($marker)) {
     throw 'This package predates isolated profiles. Rebuild Godbert first.'
 }
 $null = New-Item -ItemType File -Path (Join-Path $folder 'test-profile.enabled')
-Write-Host "Testing $($package.Name)"
+Write-Host "Testing $($package.FullName)"
 Write-Host "Test directory: $folder"
 if ($PrepareOnly) { return $program }
 

@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <DefaultItemExcludes>$(DefaultItemExcludes);PathTools/**</DefaultItemExcludes>
+    <DefaultItemExcludes>$(DefaultItemExcludes);PathTools/**;DefinitionTools/**</DefaultItemExcludes>
     <TargetFramework>net10.0</TargetFramework>
     <ApplicationIcon>Godbert.ico</ApplicationIcon>
     <OutputType>WinExe</OutputType>
@@ -8,14 +8,6 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
-    <SaintCoinachRoot Condition="'$(SaintCoinachRoot)' == ''"
-      >$(MSBuildThisFileDirectory)../SaintCoinach.V2</SaintCoinachRoot
-    >
-    <SchemaRoot
-      Condition="'$(SchemaRoot)' == '' and Exists('$(MSBuildThisFileDirectory)../SaintCoinach.Schema/src')"
-      >$(MSBuildThisFileDirectory)../SaintCoinach.Schema</SchemaRoot
-    >
-    <SchemaRoot Condition="'$(SchemaRoot)' == ''">D:/Projects/FFXIV/SaintCoinach.Schema</SchemaRoot>
     <RestoreFallbackFolders Condition="Exists('$(MSBuildThisFileDirectory)../nuget/nvorbis')"
       >$(MSBuildThisFileDirectory)../nuget</RestoreFallbackFolders
     >
@@ -59,7 +51,7 @@
     <ProjectReference Include="PathTools/Core/SaintCoinach.Paths.csproj" />
     <ProjectReference Include="PathTools/Scan/Scan.csproj" />
     <ProjectReference Include="$(SaintCoinachRoot)/SaintCoinach/SaintCoinach.csproj" />
-    <ProjectReference Include="$(SchemaRoot)/src/SaintCoinach.Schema/SaintCoinach.Schema.csproj" />
+    <ProjectReference Include="DefinitionTools/Godbert.DefinitionTools.csproj" />
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
     <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="6.0.0" />
     <PackageReference Include="SharpDX.Direct3D11" Version="4.2.0" />

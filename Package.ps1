@@ -5,8 +5,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
-$zip = Join-Path $root "Godbert-win-x64-$BuildVersion.zip"
-$archive = Join-Path $root 'Godbert-archive'
+$versionDirectory = Join-Path (Join-Path $root 'Godbert-archive') $BuildVersion
 
 function Write-PackageMessage([string]$Message) {
     if (!$FromMSBuild) {
@@ -18,12 +17,13 @@ function Write-PackageMessage([string]$Message) {
     [Console]::OpenStandardOutput().Write($bytes, 0, $bytes.Length)
 }
 
-function Get-ArchiveDestination([string]$Name) {
-    $null = New-Item -ItemType Directory -Force -Path $archive
-    $destination = Join-Path $archive $Name
-    $stem = [IO.Path]::GetFileNameWithoutExtension($Name)
+function Get-PackageDestination([string]$RuntimeIdentifier) {
+    $null = New-Item -ItemType Directory -Force -Path $versionDirectory
+    $stem = "Godbert-$RuntimeIdentifier-$BuildVersion"
+    $destination = Join-Path $versionDirectory "$stem.zip"
+    # Builds in the same minute share a version. Preserve each completed ZIP.
     for ($revision = 2; Test-Path -LiteralPath $destination; $revision++) {
-        $destination = Join-Path $archive "$stem-r$revision.zip"
+        $destination = Join-Path $versionDirectory "$stem-r$revision.zip"
     }
     return $destination
 }
@@ -57,22 +57,8 @@ try {
     Get-ChildItem -LiteralPath $stage -Recurse -File -Filter '*.pdb' | Remove-Item -Force
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     [System.IO.Compression.ZipFile]::CreateFromDirectory($stage,$temp)
-    # Archive only recognized package names, and only after a complete zip exists.
-    if (Test-Path -LiteralPath $zip) {
-        $backup = Get-ArchiveDestination ([IO.Path]::GetFileName($zip))
-        [IO.File]::Replace($temp, $zip, $backup)
-    } else {
-        [IO.File]::Move($temp, $zip)
-    }
-    foreach ($old in Get-ChildItem -LiteralPath $root -File -Filter 'Godbert-win-x64*.zip') {
-        if ($old.FullName -eq $zip -or $old.Name -notmatch '^Godbert-win-x64(-([0-9]{6}-[0-9]{4}|[0-9]{8})(-r[0-9]+)?)?\.zip$') { continue }
-        try {
-            Move-Item -LiteralPath $old.FullName -Destination (Get-ArchiveDestination $old.Name)
-        } catch [System.IO.IOException], [System.UnauthorizedAccessException] {
-            # An older zip may still be open. The next release will try to archive it again.
-            Write-PackageMessage "Archive deferred for $($old.Name): $($_.Exception.Message)"
-        }
-    }
+    $zip = Get-PackageDestination 'win-x64'
+    [IO.File]::Move($temp, $zip)
     Write-PackageMessage "Godbert package: $zip"
 } finally {
     foreach ($log in @("$stage.log","$stage.out","$stage.err")) {

@@ -1,0 +1,5 @@
+<Project>
+  <PropertyGroup>
+    <SaintCoinachRoot Condition="'$(SaintCoinachRoot)' == ''">$(MSBuildThisFileDirectory)../SaintCoinach.V2</SaintCoinachRoot>
+  </PropertyGroup>
+</Project>
