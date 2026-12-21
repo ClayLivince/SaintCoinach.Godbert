@@ -357,6 +357,15 @@ sealed partial class Checks
             await Wait(() => gpu.Model?.IsTerrain == true, "Terrain");
             var flight = All<CheckBox>().First(b => b.Content as string == UiText.Viewport_Fly);
             flight.IsChecked = true;
+            w.UpdateLayout();
+            var flightCenter = flight.TranslatePoint(new Point(0, flight.Bounds.Height / 2), w)!.Value.Y;
+            foreach (var caption in new[] { UiText.Studio_BackgroundColor, UiText.Studio_WorldGridPlane })
+            {
+                var option = All<ComboBox>()
+                    .First(box => box.IsEffectivelyVisible && Equals(ToolTip.GetTip(box), caption));
+                var center = option.TranslatePoint(new Point(0, option.Bounds.Height / 2), w)!.Value.Y;
+                Require(Math.Abs(center - flightCenter) <= 1, "Flight toolbar alignment");
+            }
             var startEye = gpu.Eye;
             Require(startEye != null, "Fly camera");
             var surface = gpu.GetVisualAncestors().OfType<Border>().First(x => x.Focusable);

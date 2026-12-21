@@ -6,10 +6,16 @@ namespace Godbert.Studio.Viewport;
 
 sealed partial class ModelViewport
 {
-    readonly CheckBox fly = new() { Content = UiText.Viewport_Fly, IsVisible = false };
+    readonly CheckBox fly = new()
+    {
+        Content = UiText.Viewport_Fly,
+        IsVisible = false,
+        VerticalAlignment = VerticalAlignment.Center,
+    };
     readonly Slider speed = new()
     {
         Width = 115,
+        VerticalAlignment = VerticalAlignment.Center,
         Minimum = 0,
         Maximum = 3,
         Value = 1.6,
@@ -17,6 +23,7 @@ sealed partial class ModelViewport
     };
     readonly DispatcherTimer travel = new() { Interval = TimeSpan.FromMilliseconds(16) };
     readonly HashSet<Key> held = [];
+    bool accelerating;
     readonly System.Diagnostics.Stopwatch elapsed = new();
     Camera orbit;
     GpuBatch[]? overview;
@@ -166,6 +173,7 @@ sealed partial class ModelViewport
     void StopMoving()
     {
         held.Clear();
+        accelerating = false;
         travel.Stop();
         elapsed.Reset();
     }
@@ -210,6 +218,9 @@ sealed partial class ModelViewport
         {
             if (gpu.Eye == null)
                 return;
+            // Shift may already be down when the viewport gains focus.
+            accelerating =
+                e.Key is Key.LeftShift or Key.RightShift || e.KeyModifiers.HasFlag(KeyModifiers.Shift);
             if (e.Key == Key.Escape)
             {
                 fly.IsChecked = false;
@@ -227,6 +238,8 @@ sealed partial class ModelViewport
         };
         surface.KeyUp += (_, e) =>
         {
+            if (e.Key is Key.LeftShift or Key.RightShift)
+                accelerating = false;
             if (held.Remove(e.Key))
             {
                 e.Handled = true;
@@ -243,15 +256,16 @@ sealed partial class ModelViewport
             }
             float dt = (float)Math.Min(.1, elapsed.Elapsed.TotalSeconds);
             elapsed.Restart();
-            int K(Key key) => held.Contains(key) ? 1 : 0;
+            int Pressed(Key key) => held.Contains(key) ? 1 : 0;
             var delta = Vector3.TransformNormal(
-                new Vector3(K(Key.D) - K(Key.A), 0, K(Key.S) - K(Key.W)),
+                new Vector3(Pressed(Key.D) - Pressed(Key.A), 0, Pressed(Key.S) - Pressed(Key.W)),
                 Matrix4x4.Transpose(camera.Rotation)
             );
-            delta.Y += K(Key.Space) - Math.Max(K(Key.LeftCtrl), K(Key.RightCtrl));
+            delta.Y += Pressed(Key.Space) - Math.Max(Pressed(Key.LeftCtrl), Pressed(Key.RightCtrl));
             if (delta.LengthSquared() < 1e-6f)
                 return;
-            gpu.Eye = eye + Vector3.Normalize(delta) * (float)Math.Pow(10, speed.Value) * dt;
+            float metersPerSecond = (float)Math.Pow(10, speed.Value) * (accelerating ? 2f : 1f);
+            gpu.Eye = eye + Vector3.Normalize(delta) * metersPerSecond * dt;
             StreamDetail();
             Draw();
         };

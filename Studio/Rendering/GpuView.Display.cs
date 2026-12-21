@@ -15,6 +15,7 @@ sealed partial class GpuView
     {
         var bg = CreateComboBox(ViewerBackgrounds.Presets.Select(x => x.Name).ToArray());
         var plane = CreateComboBox(new[] { UiText.Studio_GridOff, UiText.Studio_GroundY0, UiText.Studio_Z0 });
+        bg.VerticalAlignment = plane.VerticalAlignment = VerticalAlignment.Center;
         ToolTip.SetTip(bg, UiText.Studio_BackgroundColor);
         ToolTip.SetTip(plane, UiText.Studio_WorldGridPlane);
         void Update()

@@ -2704,7 +2704,7 @@ Partial comparison. Missing entries may reflect incomplete data.</value>
     <value>Direct3D 11 fallback: {0}</value>
   </data>
   <data name="Viewport_DragToLookWASDToFlySpace" xml:space="preserve">
-    <value>Drag to look · WASD to fly · Space / Ctrl up / down · Esc to exit</value>
+    <value>Drag to look · WASD to fly · Space / Ctrl up / down · Hold Shift for 2× speed · Esc to exit</value>
   </data>
   <data name="Viewport_EstimatedPrecipitation" xml:space="preserve">
     <value>Estimated precipitation · </value>
